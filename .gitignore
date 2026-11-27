@@ -1,0 +1,9 @@
+# 캡처 원본 (이메일 · 이름이 가려지지 않은 그림) — 공개 저장소에 올리지 않는다
+tools/annot_base/
+tools/annot_preview/
+# 앱 내려받기 · 빌드 작업 폴더 (node_modules · zip 내용)
+app-export/
+node_modules/
+dist/
+__pycache__/
+.env*
