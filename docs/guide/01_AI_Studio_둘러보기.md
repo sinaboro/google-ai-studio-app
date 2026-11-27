@@ -1,5 +1,7 @@
 # 1장. AI Studio 둘러보기
 
+> **이 장 한눈에** — 할 일: AI Studio 에 들어가 Build(앱 만들기) 화면과 모드를 알아본다 · 걸리는 시간: 10분 · **다 되면**: "Build your ideas with Gemini" 화면이 열려 있다
+
 ## 개념: AI Studio 와 Build 는 무엇인가요
 
 **Google AI Studio** 는 Google 의 AI 모델 **Gemini** 를 브라우저에서 써 볼 수 있는 무료 작업실입니다. 왼쪽 메뉴에 크게 세 묶음이 있습니다.

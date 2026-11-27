@@ -1,5 +1,7 @@
 # 10장. GitHub Pages 로 배포하고 접속해서 실행하기
 
+> **이 장 한눈에** — 할 일: GitHub Pages 를 켜고 deploy.yml 을 만들어 자동 배포한 뒤, 주소로 접속해 실행한다 · 걸리는 시간: 20분 · **다 되면**: https://내아이디.github.io/저장소이름/ 이 PC · 휴대폰에서 열린다
+
 ## 개념: push 하면 GitHub 이 알아서 올려 준다
 
 ```text

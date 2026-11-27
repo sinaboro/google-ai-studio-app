@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10장. GitHub Pages 로 배포하고 접속해서 실행하기 - Google AI Studio 앱 만들기</title>
+<meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
+<meta property="og:title" content="10장. GitHub Pages 로 배포하고 접속해서 실행하기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
+<script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--link:#0969da;--pbg:#f2f7ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2012;--noteline:#c77a14;--code:#1b222b;--link:#58a6ff;--pbg:#14213a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .other{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+li.chk{list-style:none;margin-left:-18px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0;font-size:14px;line-height:1.55}
+.prompt{margin:18px 0;border:2px solid var(--acc);border-radius:10px;overflow:hidden;background:var(--pbg)}
+.prompt .ph{background:var(--acc);color:#fff;font-size:14px;padding:6px 12px}
+.prompt pre{margin:0;border:0;border-radius:0;background:var(--pbg);white-space:pre-wrap;word-break:break-all}
+.prompt pre code{font-family:"Malgun Gothic",sans-serif;font-size:15px;line-height:1.7}
+.copy{position:absolute;top:6px;right:6px;font-size:13px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--acc)}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.prompt .copy{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:36px;margin:0 0 10px;line-height:1.25}.hero p{margin:6px 0;color:#d6e2f0;max-width:800px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:#fff;color:var(--navy)}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:32px 0 6px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 16px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;list-style:none;padding:0}
+.toc a{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.toc a:hover{border-color:var(--acc)}
+.toc img,.toc .noimg{width:84px;height:50px;object-fit:cover;object-position:left top;border-radius:6px;border:1px solid var(--line);flex:none;background:var(--code)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+</style></head><body>
+<header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
+<a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html" class=on>10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html" selected>10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="10장-github-pages-로-배포하고-접속해서-실행하기">10장. GitHub Pages 로 배포하고 접속해서 실행하기</h1>
+<blockquote class="note">
+<p><strong>이 장 한눈에</strong> — 할 일: GitHub Pages 를 켜고 deploy.yml 을 만들어 자동 배포한 뒤, 주소로 접속해 실행한다 · 걸리는 시간: 20분 · <strong>다 되면</strong>: https://내아이디.github.io/저장소이름/ 이 PC · 휴대폰에서 열린다</p>
+</blockquote>
+<h2 id="개념-push-하면-github-이-알아서-올려-준다">개념: push 하면 GitHub 이 알아서 올려 준다</h2>
+<pre><code class="language-text">deploy.yml 을 커밋  →  GitHub Actions 가 깨어남  →  [build] npm install · npm run build  →  [deploy] dist 를 Pages 에 올림
+                                                                                      ↓
+                                                     https://내아이디.github.io/저장소이름/  에서 누구나 접속
+</code></pre>
+<ul>
+<li><strong>GitHub Pages</strong> : 저장소의 웹 파일을 무료 주소에 띄워 주는 기능</li>
+<li><strong>GitHub Actions</strong> : 저장소에 커밋이 생기면 정해진 일(설치 · 빌드 · 배포)을 GitHub 컴퓨터가 대신 해 주는 기능. 그 '정해진 일' 이 8장의 <code>deploy.yml</code> 입니다.</li>
+</ul>
+<p>그래서 이 장의 순서는 ① Pages 를 "Actions 로 배포" 로 켜고 ② <code>deploy.yml</code> 을 만들어 커밋하면 ③ 자동으로 배포가 돌고 ④ 주소로 접속하는 것입니다.</p>
+<h2 id="따라-하기-1-pages-켜기-source-github-actions">따라 하기 1: Pages 켜기 (Source: GitHub Actions)</h2>
+<p><strong>1단계.</strong> 저장소 위쪽 <strong>Settings</strong> → 왼쪽 아래 <strong>Pages</strong> 를 누릅니다. 처음에는 "GitHub Pages is currently disabled" 이고 Source 가 <strong>Deploy from a branch</strong> 입니다.</p>
+<figure><a href="../images/55_gh_pages_before.jpg" target="_blank"><img src="../images/55_gh_pages_before.jpg" alt="Settings → Pages 처음 화면. Source 가 Deploy from a branch (꺼져 있음)" loading="lazy"></a><figcaption>Settings → Pages 처음 화면. Source 가 Deploy from a branch (꺼져 있음)</figcaption></figure>
+<p><strong>2단계.</strong> <strong>Deploy from a branch</strong> 를 눌러 <strong>GitHub Actions</strong> 로 바꿉니다.</p>
+<figure><a href="../images/56_gh_pages_source.jpg" target="_blank"><img src="../images/56_gh_pages_source.jpg" alt="Source 고르기. GitHub Actions — 'Best for using frameworks and customizing your build process'" loading="lazy"></a><figcaption>Source 고르기. GitHub Actions — 'Best for using frameworks and customizing your build process'</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>고르기</th>
+<th>뜻</th>
+<th>우리 앱에 맞나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deploy from a branch</td>
+<td>저장소 파일을 <strong>그대로</strong> 보여 줌</td>
+<td>안 맞음. 우리 앱은 React 라 <strong>빌드한 결과(dist)</strong> 를 보여 줘야 한다</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td><code>deploy.yml</code> 이 빌드한 결과를 보여 줌</td>
+<td><strong>맞음</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>화면 위에 <strong>"GitHub Pages source saved."</strong> 가 나오면 저장된 것입니다. (따로 Save 버튼이 없습니다.)</p>
+<h2 id="따라-하기-2-deployyml-만들기">따라 하기 2: deploy.yml 만들기</h2>
+<p>9장에서 숨김 파일이라 빠진 <code>.github/workflows/deploy.yml</code> 을 GitHub 화면에서 만듭니다.</p>
+<p><strong>3단계.</strong> 같은 Pages 화면의 <strong>"Use a suggested workflow, browse all workflows, or create your own"</strong> 에서 <strong>create your own</strong> 을 누릅니다.</p>
+<figure><a href="../images/57_gh_pages_actions.jpg" target="_blank"><img src="../images/57_gh_pages_actions.jpg" alt="Source 가 GitHub Actions 로 바뀐 화면. 'create your own' 을 누른다 (Jekyll · Static HTML 은 우리 앱용이 아니다)" loading="lazy"></a><figcaption>Source 가 GitHub Actions 로 바뀐 화면. 'create your own' 을 누른다 (Jekyll · Static HTML 은 우리 앱용이 아니다)</figcaption></figure>
+<p><strong>4단계.</strong> 새 파일 편집 화면이 열립니다. 경로가 이미 <code>저장소이름 / .github / workflows /</code> 로 잡혀 있으니, 이름 칸에 <strong><code>deploy.yml</code></strong> 만 씁니다.</p>
+<p><strong>5단계.</strong> 편집 칸에 미리 들어 있는 예시 글(<code># This is a basic workflow ...</code>)을 <strong>모두 지우고</strong>(<code>Ctrl</code> + <code>A</code> → <code>Delete</code>), 8장의 deploy.yml 내용을 붙여 넣습니다.</p>
+<ul>
+<li><strong>복사하는 법</strong> : AI Studio 에서 내 앱 → <code>&lt; &gt;</code>(Code) → <code>.github/workflows/deploy.yml</code> 을 열고, 코드 칸을 한 번 누른 뒤 <code>Ctrl</code> + <code>A</code> → <code>Ctrl</code> + <code>C</code>.</li>
+<li>또는 압축 푼 폴더의 <code>.github\workflows\deploy.yml</code> 을 메모장으로 열어 전체 복사.</li>
+<li>GitHub 편집 칸에 <code>Ctrl</code> + <code>V</code>.</li>
+</ul>
+<figure><a href="../images/58_gh_new_workflow.jpg" target="_blank"><img src="../images/58_gh_new_workflow.jpg" alt="deploy.yml 을 붙여 넣은 모습. 맨 위 경로가 .github / workflows / deploy.yml 인지 확인하고 Commit changes..." loading="lazy"></a><figcaption>deploy.yml 을 붙여 넣은 모습. 맨 위 경로가 .github / workflows / deploy.yml 인지 확인하고 Commit changes...</figcaption></figure>
+<blockquote class="note">
+<p><strong>들여쓰기(빈칸)를 고치지 마세요.</strong> YAML 파일은 줄 앞 빈칸 수로 구조를 나눕니다. 손으로 치면 틀리기 쉬우니 반드시 <strong>복사 · 붙여넣기</strong> 합니다. 붙여 넣은 뒤 8장 캡처처럼 <code>run: npm install --legacy-peer-deps</code> 줄이 있는지 확인하세요.</p>
+</blockquote>
+<p><strong>6단계.</strong> 오른쪽 위 <strong>Commit changes...</strong> → 창이 뜨면 메시지를 확인하고(아래 예처럼 써도 되고 GitHub 이 제안한 글도 괜찮음) <strong>Commit directly to the main branch</strong> 가 선택된 채로 <strong>Commit changes</strong> 를 누릅니다.</p>
+<figure><a href="../images/59_gh_commit_dialog.jpg" target="_blank"><img src="../images/59_gh_commit_dialog.jpg" alt="커밋 창. 메시지 'Add GitHub Pages deploy workflow', main 에 바로 커밋" loading="lazy"></a><figcaption>커밋 창. 메시지 'Add GitHub Pages deploy workflow', main 에 바로 커밋</figcaption></figure>
+<h2 id="따라-하기-3-자동-배포-지켜보기">따라 하기 3: 자동 배포 지켜보기</h2>
+<p><strong>7단계.</strong> 저장소 위쪽 <strong>Actions</strong> 를 누릅니다. 방금 커밋 이름으로 실행 하나가 생기고 노란 동그라미(실행 중)가 돌고 있습니다. (10초쯤 지나야 나타날 수 있으니 안 보이면 새로 고침)</p>
+<figure><a href="../images/60_gh_actions_running.jpg" target="_blank"><img src="../images/60_gh_actions_running.jpg" alt="Actions 화면. 'Deploy to GitHub Pages #1' 이 In progress" loading="lazy"></a><figcaption>Actions 화면. 'Deploy to GitHub Pages #1' 이 In progress</figcaption></figure>
+<p><strong>8단계.</strong> 1분쯤 지나 초록 체크가 되면 실행 이름을 눌러 봅니다. <strong>build → deploy</strong> 두 상자가 모두 초록이고, deploy 상자 아래에 내 사이트 주소가 있습니다. 이 교안에서는 <strong>44초</strong> (build 25초 · deploy 11초) 걸렸습니다.</p>
+<figure><a href="../images/61_gh_run_success.jpg" target="_blank"><img src="../images/61_gh_run_success.jpg" alt="배포 성공. Status: Success, build · deploy 모두 초록, deploy 아래에 사이트 주소" loading="lazy"></a><figcaption>배포 성공. Status: Success, build · deploy 모두 초록, deploy 아래에 사이트 주소</figcaption></figure>
+<blockquote class="note">
+<p>아래 <strong>Annotations</strong> 의 노란 경고(<code>Node.js 20 is deprecated ...</code>)는 "GitHub 이 쓰는 부품이 곧 새 버전으로 바뀐다" 는 안내입니다. 초록 체크라면 <strong>무시해도 됩니다.</strong> 빨간 X 가 나오면 부록 A-11 을 보세요.</p>
+</blockquote>
+<h2 id="따라-하기-4-사이트-주소-확인하고-접속하기">따라 하기 4: 사이트 주소 확인하고 접속하기</h2>
+<p><strong>9단계.</strong> <strong>Settings → Pages</strong> 로 다시 가면 맨 위에 <strong>"Your site is live at https://내아이디.github.io/저장소이름/"</strong> 가 생겼습니다. <strong>Visit site</strong> 를 누릅니다.</p>
+<figure><a href="../images/62_gh_pages_live.jpg" target="_blank"><img src="../images/62_gh_pages_live.jpg" alt="Your site is live at ... 와 Visit site 버튼" loading="lazy"></a><figcaption>Your site is live at ... 와 Visit site 버튼</figcaption></figure>
+<p><strong>10단계.</strong> 내 앱이 인터넷 주소로 열립니다. AI Studio 미리보기와 똑같은 화면이고, 맨 위에 <strong>Gemini API 키</strong> 칸이 있습니다.</p>
+<figure><a href="../images/63_site_open.jpg" target="_blank"><img src="../images/63_site_open.jpg" alt="배포된 사이트 https://sinaboro.github.io/yeojeong-note-app/ (교안 작성 때 만든 주소)" loading="lazy"></a><figcaption>배포된 사이트 https://sinaboro.github.io/yeojeong-note-app/ (교안 작성 때 만든 주소)</figcaption></figure>
+<h2 id="따라-하기-5-실행하기-키-넣고-일정-만들기">따라 하기 5: 실행하기 (키 넣고 일정 만들기)</h2>
+<p><strong>11단계.</strong> 8장에서 만든 <strong>내 API 키</strong>를 맨 위 칸에 붙여 넣습니다. 내 PC 에서 다시 열 때 또 넣기 싫으면 <strong>이 브라우저에 기억</strong> 을 켭니다 (공용 PC 에서는 끔).</p>
+<p><strong>12단계.</strong> 도시 · 기간 · 스타일 · 예산을 고르고 <strong>일정 만들기</strong> 를 누릅니다. 10~30초 뒤 3장 · 4장과 같은 오전 · 오후 · 저녁 카드와 '지도에서 보기' 버튼이 나오면 <strong>배포 완료</strong>입니다.</p>
+<p>키가 틀리면 이렇게 나옵니다. 캡처는 일부러 가짜 키를 넣어 찍었고, 이 안내가 나왔다는 것은 배포된 사이트에서도 Google 의 Gemini 서버까지 연결된다는 뜻입니다.</p>
+<figure><a href="../images/64_site_badkey.jpg" target="_blank"><img src="../images/64_site_badkey.jpg" alt="틀린 키를 넣었을 때. (키 칸은 캡처 도구가 회색으로 가렸다)" loading="lazy"></a><figcaption>틀린 키를 넣었을 때. (키 칸은 캡처 도구가 회색으로 가렸다)</figcaption></figure>
+<blockquote class="note">
+<p>이 교안을 만들 때는 진짜 키로 끝까지 해 보지 못했습니다 (가짜 키로 연결까지만 확인). 수업 전에 선생님 키로 한 번 확인하세요.</p>
+</blockquote>
+<h2 id="따라-하기-6-휴대폰으로-접속하기">따라 하기 6: 휴대폰으로 접속하기</h2>
+<p><strong>13단계.</strong> 휴대폰 브라우저 주소창에 내 사이트 주소(<code>https://내아이디.github.io/저장소이름/</code>)를 그대로 칩니다. 카카오톡 '나와의 채팅' 에 주소를 보내 놓고 눌러도 됩니다. 2장 프롬프트의 "휴대폰에서도 보기 좋게" 덕분에 한 줄로 쌓인 화면이 나옵니다.</p>
+<figure><a href="../images/65_site_mobile.jpg" target="_blank"><img src="../images/65_site_mobile.jpg" alt="휴대폰 폭(375px)에서 본 배포 사이트. 키 칸 · 기억 체크 · 안내 글이 한 줄씩 쌓인다" loading="lazy"></a><figcaption>휴대폰 폭(375px)에서 본 배포 사이트. 키 칸 · 기억 체크 · 안내 글이 한 줄씩 쌓인다</figcaption></figure>
+<p>친구에게 주소를 알려 줘도 됩니다. 친구는 <strong>자기 API 키</strong>를 넣어야 쓸 수 있고, 친구가 쓰는 횟수는 <strong>친구 키의 한도</strong>에서 빠집니다. 내 키를 친구에게 주지 마세요.</p>
+<h2 id="앱을-고쳤을-때-다시-배포하기">앱을 고쳤을 때 다시 배포하기</h2>
+<p>배포 뒤에 AI Studio 에서 앱을 더 고쳤다면 이렇게 다시 올립니다.</p>
+<ol>
+<li>AI Studio 에서 수정 요청 → 미리보기로 확인</li>
+<li>Export → <strong>Download as .zip file</strong> → 압축 풀기</li>
+<li>GitHub 저장소 → <strong>Add file → Upload files</strong> → 폴더 안의 것들을 다시 끌어다 놓기 (이름이 같은 파일은 <strong>새 내용으로 덮어써짐</strong>) → Commit changes</li>
+<li>커밋이 생기면 <strong>Actions 가 저절로 다시 배포</strong>합니다. 1분쯤 뒤 사이트를 새로 고침 (<code>Ctrl</code> + <code>F5</code>)</li>
+</ol>
+<blockquote class="note">
+<p>업로드는 파일을 덮어쓰거나 더할 뿐 <strong>지우지는 않습니다.</strong> AI Studio 에서 지운 파일이 저장소에 남아 빌드를 방해하면, 저장소에서 그 파일을 열고 오른쪽 위 <code>...</code> → <strong>Delete file</strong> 로 지웁니다.</p>
+</blockquote>
+<h2 id="사이트를-내리고-싶을-때">사이트를 내리고 싶을 때</h2>
+<p><strong>Settings → Pages → Unpublish site</strong> 를 누르면 주소가 닫힙니다. 저장소까지 지우려면 <strong>Settings → General</strong> 맨 아래 <strong>Delete this repository</strong> 를 씁니다 (되돌릴 수 없으니 신중하게).</p>
+<h2 id="확인">확인</h2>
+<ul>
+<li class="chk">☐ Settings → Pages 의 Source 가 <strong>GitHub Actions</strong> 다.</li>
+<li class="chk">☐ 저장소에 <code>.github/workflows/deploy.yml</code> 이 있다.</li>
+<li class="chk">☐ Actions 의 실행이 초록 체크 (build · deploy 모두)다.</li>
+<li class="chk">☐ <code>https://내아이디.github.io/저장소이름/</code> 이 열리고, 내 키로 일정이 만들어진다.</li>
+<li class="chk">☐ 휴대폰에서도 같은 주소가 열린다.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li>Pages 의 Source 를 'Deploy from a branch' 가 아니라 'GitHub Actions' 로 고르는 까닭은 무엇인가요?</li>
+<li><code>deploy.yml</code> 을 손으로 치지 않고 복사 · 붙여넣기 하라는 까닭은 무엇인가요?</li>
+<li><code>deploy.yml</code> 을 커밋한 뒤 GitHub 안에서 무슨 일이 차례로 일어나나요?</li>
+<li>배포된 내 사이트 주소의 모양은 어떻게 되나요?</li>
+<li>친구가 내 사이트에서 일정을 만들면 누구의 한도가 쓰이나요?</li>
+<li>앱을 고친 뒤 다시 배포하려면 무엇을 하면 되나요?</li>
+</ol><nav class="pager"><a href="ch09.html"><small>← 이전</small>9장. 내 GitHub 저장소에 올리기</a><a class="next" href="ch11.html"><small>다음 →</small>11장. 키 없는 게임 만들어 Render 에 배포하기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';
+  b.onclick=function(){            // 상자 안 글을 그대로 클립보드에 복사한다
+    var t=el.textContent;
+    function done(){ b.textContent='복사됨!'; b.classList.add('ok'); setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(t).then(done,fallback); } else { fallback(); }
+    function fallback(){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select();
+      try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(a); }
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

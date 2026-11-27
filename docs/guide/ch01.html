@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1장. AI Studio 둘러보기 - Google AI Studio 앱 만들기</title>
+<meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
+<meta property="og:title" content="1장. AI Studio 둘러보기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
+<script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--link:#0969da;--pbg:#f2f7ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2012;--noteline:#c77a14;--code:#1b222b;--link:#58a6ff;--pbg:#14213a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .other{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+li.chk{list-style:none;margin-left:-18px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0;font-size:14px;line-height:1.55}
+.prompt{margin:18px 0;border:2px solid var(--acc);border-radius:10px;overflow:hidden;background:var(--pbg)}
+.prompt .ph{background:var(--acc);color:#fff;font-size:14px;padding:6px 12px}
+.prompt pre{margin:0;border:0;border-radius:0;background:var(--pbg);white-space:pre-wrap;word-break:break-all}
+.prompt pre code{font-family:"Malgun Gothic",sans-serif;font-size:15px;line-height:1.7}
+.copy{position:absolute;top:6px;right:6px;font-size:13px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--acc)}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.prompt .copy{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:36px;margin:0 0 10px;line-height:1.25}.hero p{margin:6px 0;color:#d6e2f0;max-width:800px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:#fff;color:var(--navy)}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:32px 0 6px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 16px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;list-style:none;padding:0}
+.toc a{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.toc a:hover{border-color:var(--acc)}
+.toc img,.toc .noimg{width:84px;height:50px;object-fit:cover;object-position:left top;border-radius:6px;border:1px solid var(--line);flex:none;background:var(--code)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+</style></head><body>
+<header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
+<a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html" class=on>1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html" selected>1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="1장-ai-studio-둘러보기">1장. AI Studio 둘러보기</h1>
+<blockquote class="note">
+<p><strong>이 장 한눈에</strong> — 할 일: AI Studio 에 들어가 Build(앱 만들기) 화면과 모드를 알아본다 · 걸리는 시간: 10분 · <strong>다 되면</strong>: "Build your ideas with Gemini" 화면이 열려 있다</p>
+</blockquote>
+<h2 id="개념-ai-studio-와-build-는-무엇인가요">개념: AI Studio 와 Build 는 무엇인가요</h2>
+<p><strong>Google AI Studio</strong> 는 Google 의 AI 모델 <strong>Gemini</strong> 를 브라우저에서 써 볼 수 있는 무료 작업실입니다. 왼쪽 메뉴에 크게 세 묶음이 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>메뉴 묶음</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EXPLORE (Playground · History)</td>
+<td>Gemini 와 채팅하듯 질문하고 답을 받아 보는 곳</td>
+</tr>
+<tr>
+<td><strong>BUILD (New app · My apps · Gallery)</strong></td>
+<td><strong>글로 설명하면 Gemini 가 웹 앱을 통째로 만들어 주는 곳 (이 교안의 주인공)</strong></td>
+</tr>
+<tr>
+<td>MANAGE (Dashboard · Documentation)</td>
+<td>API 키 · 사용량 · 한도 · 결제를 보는 곳 (7장)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Build 에서는 <strong>두 가지 Gemini</strong> 가 일합니다. 헷갈리기 쉬우니 그림으로 먼저 봅시다.</p>
+<figure><a href="../images/fig_build_flow.png" target="_blank"><img src="../images/fig_build_flow.png" alt="Build 의 흐름. 앱을 '만드는' Gemini 와, 완성된 앱 '안에서' 일정을 만드는 Gemini 는 다른 일을 한다" loading="lazy"></a><figcaption>Build 의 흐름. 앱을 '만드는' Gemini 와, 완성된 앱 '안에서' 일정을 만드는 Gemini 는 다른 일을 한다</figcaption></figure>
+<ol>
+<li><strong>앱을 만드는 Gemini</strong> : 내 프롬프트를 읽고 코드 파일(화면 · 서버)을 만들고 고칩니다. 왼쪽 채팅 창에서 대화합니다.</li>
+<li><strong>앱 안의 Gemini</strong> : 완성된 앱에서 '일정 만들기' 를 누를 때마다 불려서 여행 일정을 만들어 줍니다. 이것이 7장의 '하루 20번' 같은 한도에 걸리는 쪽입니다.</li>
+</ol>
+<h2 id="따라-하기-접속하고-build-화면-열기">따라 하기: 접속하고 Build 화면 열기</h2>
+<p><strong>1단계.</strong> Chrome 에서 주소창에 <code>aistudio.google.com</code> 을 치고 들어갑니다. 처음이면 Google 로그인과 약관 동의 화면이 나옵니다. <strong>약관은 직접 읽고 동의</strong>하세요.</p>
+<blockquote class="note">
+<p>쿠키 안내 띠(파란 띠)가 화면 아래에 나오면 <strong>'나중에'</strong> 를 눌러도 됩니다. '동의함' 은 광고 맞춤 쿠키까지 허락한다는 뜻입니다.</p>
+</blockquote>
+<p><strong>2단계.</strong> 왼쪽 메뉴 <strong>BUILD → New app</strong> 을 누릅니다. 가운데에 <strong>"Build your ideas with Gemini"</strong> 라는 큰 글자와 입력 상자가 보이면 맞게 온 것입니다.</p>
+<figure><a href="../images/01_home.jpg" target="_blank"><img src="../images/01_home.jpg" alt="Build 첫 화면. 왼쪽 New app, 가운데 입력 상자에 만들 앱을 설명한다 (왼쪽 아래 이메일은 가림)" loading="lazy"></a><figcaption>Build 첫 화면. 왼쪽 New app, 가운데 입력 상자에 만들 앱을 설명한다 (왼쪽 아래 이메일은 가림)</figcaption></figure>
+<p>입력 상자 주변의 버튼은 이런 뜻입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>버튼</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⊕ (왼쪽 아래)</td>
+<td>사진 · 파일을 함께 보낼 때 (이번에는 안 씀)</td>
+</tr>
+<tr>
+<td>Default mode</td>
+<td>일하는 방식 고르기 (아래 3단계)</td>
+</tr>
+<tr>
+<td>마이크 모양</td>
+<td>말로 입력</td>
+</tr>
+<tr>
+<td>I'm feeling lucky</td>
+<td>아무 아이디어나 골라 앱을 만들어 줌 (구경용)</td>
+</tr>
+<tr>
+<td>아래 둥근 버튼들 (Build an Android app · Google Maps · Create a game ...)</td>
+<td>자주 쓰는 앱 종류를 고르면 예시 프롬프트가 들어감</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>3단계.</strong> <strong>Default mode</strong> 를 눌러 봅니다. DEFAULT · PLAN · MAX 세 칸짜리 막대가 나옵니다.</p>
+<figure><a href="../images/02_mode.jpg" target="_blank"><img src="../images/02_mode.jpg" alt="모드 고르기. DEFAULT 는 'Make changes right away(바로 고침)'" loading="lazy"></a><figcaption>모드 고르기. DEFAULT 는 'Make changes right away(바로 고침)'</figcaption></figure>
+<ul>
+<li><strong>DEFAULT</strong> : 설명을 받자마자 바로 코드를 만들고 고칩니다. <strong>이 교안은 DEFAULT 를 씁니다.</strong> 빠르고, 초보에게 가장 덜 헷갈립니다.</li>
+<li><strong>PLAN / MAX</strong> : 이름으로 보면 PLAN 은 계획을 먼저 보여 주는 방식, MAX 는 더 많이 생각하는 방식으로 보입니다. 이 교안을 만들 때는 <strong>써 보지 않았습니다.</strong> 궁금하면 수업이 끝난 뒤 같은 프롬프트로 비교해 보세요.</li>
+</ul>
+<p>키보드 <code>Esc</code> 를 눌러 막대를 닫습니다.</p>
+<h2 id="확인">확인</h2>
+<ul>
+<li class="chk">☐ 왼쪽 메뉴에서 <strong>BUILD → New app</strong> 이 선택되어 있다.</li>
+<li class="chk">☐ 가운데에 "Build your ideas with Gemini" 와 입력 상자가 보인다.</li>
+<li class="chk">☐ 모드가 <strong>Default mode</strong> 로 되어 있다.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li>Build 에서 일하는 '두 가지 Gemini' 는 각각 무슨 일을 하나요?</li>
+<li>이 교안이 PLAN · MAX 대신 DEFAULT 모드를 쓰는 까닭은 무엇인가요?</li>
+<li>화면 아래 쿠키 띠에서 '동의함' 과 '나중에' 는 무엇이 다른가요?</li>
+</ol><nav class="pager"><a href="ch00.html"><small>← 이전</small>0장. 과정 안내</a><a class="next" href="ch02.html"><small>다음 →</small>2장. 프롬프트로 앱 만들기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';
+  b.onclick=function(){            // 상자 안 글을 그대로 클립보드에 복사한다
+    var t=el.textContent;
+    function done(){ b.textContent='복사됨!'; b.classList.add('ok'); setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(t).then(done,fallback); } else { fallback(); }
+    function fallback(){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select();
+      try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(a); }
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

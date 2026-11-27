@@ -158,6 +158,8 @@ S["h4"] = ParagraphStyle("h4", fontName="BodyB", fontSize=9.8, leading=15, textC
                          spaceBefore=5, spaceAfter=2, keepWithNext=1)
 S["where"] = ParagraphStyle("where", fontName="BodyB", fontSize=8.2, leading=11, spaceBefore=3,
                             spaceAfter=1.5, keepWithNext=1)
+S["prompt"] = ParagraphStyle("prompt", fontName="Body", fontSize=9.4, leading=14.5, textColor=colors.HexColor("#1f2937"))
+S["prompt_head"] = ParagraphStyle("prompt_head", fontName="Body", fontSize=8.3, leading=11.5)
 S["cell"] = ParagraphStyle("cell", fontName="Body", fontSize=8.6, leading=12.5)
 S["cellh"] = ParagraphStyle("cellh", parent=S["cell"], fontName="BodyB", textColor=colors.white)
 S["quote"] = ParagraphStyle("quote", parent=S["body"], fontSize=9.1, leading=14.2, spaceAfter=2)
@@ -297,6 +299,46 @@ def quote_box(lines):
     ]))
     t.spaceBefore, t.spaceAfter = 3, 7
     return [t]
+
+
+PROMPTS = []      # (번호, 장 제목, 글) — 부록 C 와 웹 교안 · prompts.txt 에 쓴다
+CUR_CHAPTER = [""]
+
+
+def prompt_box(text, number=None):
+    """```prompt 상자: 번호 이름표 + 자동 줄바꿈 문단 (한 줄씩 자르지 않아 PDF 에서 복사해도 문장이 이어진다)"""
+    if number is None:
+        PROMPTS.append((len(PROMPTS) + 1, CUR_CHAPTER[0], text))
+        number = len(PROMPTS)
+    head = Paragraph(f'<font name="BodyB" color="#ffffff">프롬프트 {number}</font>'
+                     f'<font color="#dce8ff">  ·  그대로 복사해서 AI Studio 채팅 칸에 붙여 넣기 '
+                     f'(웹 교안의 [복사] 단추가 가장 편합니다)</font>', S["prompt_head"])
+    paras = [Paragraph(fallback(escape(line), "Body", "Mono") if line.strip() else "&nbsp;", S["prompt"])
+             for line in text.split("\n")]
+    t = Table([[head], [paras]], colWidths=[TEXT_W])
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1a73e8")),
+        ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#f2f7ff")),
+        ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor("#1a73e8")),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9), ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("TOPPADDING", (0, 0), (-1, 0), 3), ("BOTTOMPADDING", (0, 0), (-1, 0), 4),
+        ("TOPPADDING", (0, 1), (-1, 1), 6), ("BOTTOMPADDING", (0, 1), (-1, 1), 7),
+    ]))
+    t.spaceBefore, t.spaceAfter = 4, 8
+    return t
+
+
+def appendix_prompts():
+    """부록 C: 교안의 모든 프롬프트를 번호 순서로 모은다"""
+    flow = [NextPageTemplate("body"), PageBreak(), ChapterBanner("부록 C. 프롬프트 모음"), Spacer(1, 10),
+            Paragraph(inline("교안에 나온 프롬프트를 번호 순서대로 모았습니다. 본문의 **프롬프트 번호**와 같습니다. "
+                             "PDF 에서 복사하면 줄바꿈이 섞일 수 있지만 그대로 붙여 넣어도 동작합니다. "
+                             "가장 편한 방법은 웹 교안의 **[복사]** 단추이고, 같은 내용이 저장소의 `docs/prompts.txt` 에도 있습니다."), S["body"])]
+    for n, ch, text in PROMPTS:
+        name = re.sub(r"^\d+장\.\s*", "", ch)   # '2장. 프롬프트로 앱 만들기' → '프롬프트로 앱 만들기'
+        flow += [CondPageBreak(30 * mm), Paragraph(inline(f"프롬프트 {n} · {name} ({ch.split('.')[0]})"), S["h3"]),
+                 prompt_box(text, n)]
+    return flow
 
 
 def md_table(rows):
@@ -482,6 +524,7 @@ def parse(text):
         elif m_img:
             flow.append(figure(m_img.group(2), m_img.group(1)))
         elif s.startswith("# "):
+            CUR_CHAPTER[0] = s[2:]
             flow += [NextPageTemplate("body"), PageBreak(), ChapterBanner(s[2:]), Spacer(1, 10)]
         elif s.startswith("## "):
             flow += [CondPageBreak(35 * mm), Paragraph(inline(s[3:]), S["h2"])]
@@ -510,7 +553,10 @@ def parse(text):
                 buf.append(lines[i])
                 i += 1
             indent = min((len(b) - len(b.lstrip()) for b in buf if b.strip()), default=0)
-            flow.append(code_table("\n".join(b[indent:] for b in buf), lang))
+            if lang == "prompt":   # 프롬프트 상자 (번호 · 복사용 문단)
+                flow.append(prompt_box("\n".join(b[indent:] for b in buf)))
+            else:
+                flow.append(code_table("\n".join(b[indent:] for b in buf), lang))
         elif s.startswith(">"):
             buf = []
             while i < len(lines) and lines[i].strip().startswith(">"):
@@ -571,7 +617,13 @@ def build(key, copy_to):
     global CFG
     CFG = GUIDES[key]
     MISSING.clear()
+    PROMPTS.clear()
     story = [NextPageTemplate("cover"), Spacer(1, 1)] + parse(manuscript())
+    story += appendix_prompts()
+    txt = ["Google AI Studio 앱 만들기 교안 - 프롬프트 모음", "(번호는 교안의 '프롬프트 n' 과 같습니다. 한 덩어리씩 복사해서 AI Studio 채팅 칸에 붙여 넣으세요.)", ""]
+    for n, ch, text in PROMPTS:
+        txt += ["=" * 60, f"프롬프트 {n}  ({ch})", "=" * 60, text, ""]
+    (ROOT / "docs" / "prompts.txt").write_text("\n".join(txt), encoding="utf-8-sig")
     doc = GuideDoc(CFG["out"])
     doc.multiBuild(story)
     print("완료:", CFG["out"].relative_to(ROOT), f"({doc.page}쪽)")

@@ -83,3 +83,5 @@
 4. 이 게임은 서버가 필요 없고 빌드한 파일만 보여 주면 되기 때문입니다. Web Service 는 서버를 계속 돌리는 앱용입니다.
 5. Build Command 에는 `npm install && npm run build` (부품 설치 후 빌드, 이 프로젝트는 npm 용), Publish Directory 에는 `dist` (vite 가 빌드 결과를 만드는 폴더)를 넣었습니다.
 6. AI Studio 에서 고친 뒤 zip 을 다시 받아 저장소에 Upload files 로 덮어 올리고 커밋하면, Render 가 자동으로 다시 배포합니다. 안 되면 Manual Deploy → Deploy latest commit.
+7. AI 가 매번 대사를 새로 짓게 하면 들킬 때마다 Gemini 를 불러 키와 비용이 필요해지기 때문입니다. 미리 써 둔 대사를 무작위로 고르면 비용 없이도 매번 다른 대사가 나옵니다.
+8. 그 브라우저의 localStorage 에 저장됩니다. 서버가 없어서 다른 사람 · 다른 기기의 기록과 비교하는 '전체 순위' 는 만들 수 없고, 브라우저 기록을 지우면 사라집니다.

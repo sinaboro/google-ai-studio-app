@@ -40,7 +40,7 @@ MASKS = {
     "81_game_repo.jpg": [(1472, 12, 1514, 52)],
     **{n: [(56, 6, 214, 38)] for n in ["82_render_dashboard.jpg", "83_render_new_menu.jpg", "84_render_pick_repo.jpg",
         "85_render_form_top.jpg", "86_render_build_settings.jpg", "87_render_deploy_btn.jpg", "88_render_building.jpg",
-        "89_render_live_log.jpg", "90_render_service.jpg"]},
+        "89_render_live_log.jpg", "90_render_service.jpg", "99_render_autodeploy.jpg"]},
 }
 
 # 그림 → 강조할 상자 목록
@@ -128,6 +128,16 @@ BOXES = {
     "90_render_service.jpg": [(279, 185, 500, 202), (572, 160, 617, 176)],
     "91_site_game_title.jpg": [(628, 507, 940, 549)],
     "92_site_game_play.jpg": [(496, 22, 601, 42), (418, 664, 1150, 716)],
+    # 11장 따라 하기 8 · 9: 기능 더하기 · 다시 배포
+    "94_game_feat1_request.jpg": [(8, 580, 430, 676)],
+    "95_game_feat1_done.jpg": [(8, 300, 415, 465), (845, 327, 1164, 520)],
+    "96_game_combo.jpg": [(715, 113, 895, 131), (898, 340, 1110, 440)],
+    "97_game_feat2_request.jpg": [(8, 565, 430, 676), (610, 350, 1060, 500)],
+    "98_game_feat2_done.jpg": [(8, 330, 415, 465), (845, 430, 1164, 525)],
+    "99_render_autodeploy.jpg": [(279, 388, 1516, 438)],
+    "100_site_stage2.jpg": [(490, 20, 526, 38), (970, 318, 1075, 350)],
+    "101_site_churu.jpg": [(598, 450, 695, 530), (365, 668, 1202, 718)],
+    "102_site_gameover_top5.jpg": [(621, 260, 946, 348), (621, 362, 946, 428)],
 }
 
 FONT = None
