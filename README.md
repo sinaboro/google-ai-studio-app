@@ -18,8 +18,10 @@
 
 ## 실습 결과물 (교안을 만들며 실제로 배포한 것)
 
-- 오늘 뭐 먹지? 점심 메뉴 룰렛 (Render, 키 없음): https://lunch-roulette-ccyq.onrender.com · 저장소 [sinaboro/lunch-roulette](https://github.com/sinaboro/lunch-roulette)
-- 집사 몰래 사고 치기 (Render, 키 없음): https://cat-mischief-game.onrender.com · 저장소 [sinaboro/cat-mischief-game](https://github.com/sinaboro/cat-mischief-game)
+- 오늘 뭐 먹지? 점심 메뉴 룰렛 (Render, 키 없음): https://lunch-roulette-ccyq.onrender.com · 코드 [apps/lunch-roulette](apps/lunch-roulette/)
+- 집사 몰래 사고 치기 (Render, 키 없음): https://cat-mischief-game.onrender.com · 코드 [apps/cat-mischief-game](apps/cat-mischief-game/)
+
+두 앱의 코드는 이 저장소의 [apps/](apps/) 에 있고, Render 는 Root Directory(`apps/앱폴더`)로 이 저장소에서 바로 배포한다. (학생은 교안대로 앱마다 자기 저장소를 따로 만든다.)
 
 > 예전 판(여행 일정 앱 '여정노트' — 실행에 API 키 필요, GitHub Actions 배포)의 원고는 `tools/old_chapters/v1_여행앱판/` 에 남겨 두었습니다.
 
