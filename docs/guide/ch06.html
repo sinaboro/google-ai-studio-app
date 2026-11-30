@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6장. 저장 · 공유 · 게시 · 내보내기 - Google AI Studio 앱 만들기</title>
+<title>6장. 앱 ② 고양이 게임 만들기 - Google AI Studio 앱 만들기</title>
 <meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
-<meta property="og:title" content="6장. 저장 · 공유 · 게시 · 내보내기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<meta property="og:title" content="6장. 앱 ② 고양이 게임 만들기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
 :root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
@@ -66,153 +66,216 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
 <a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
 <a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
-<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html" class=on>6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html" selected>6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="6장-저장-공유-게시-내보내기">6장. 저장 · 공유 · 게시 · 내보내기</h1>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 시작하기 전에</a><a href="ch01.html">1장. AI Studio 처음 열기</a><a href="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a href="ch03.html">3장. 말로 고치고 기능 더하기</a><a href="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</a><a href="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</a><a href="ch06.html" class=on>6장. 앱 ② 고양이 게임 만들기</a><a href="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</a><a href="ch08.html">8장. 이제 내 앱을 만들어 보세요</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 시작하기 전에</option><option value="ch01.html">1장. AI Studio 처음 열기</option><option value="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</option><option value="ch03.html">3장. 말로 고치고 기능 더하기</option><option value="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</option><option value="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</option><option value="ch06.html" selected>6장. 앱 ② 고양이 게임 만들기</option><option value="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</option><option value="ch08.html">8장. 이제 내 앱을 만들어 보세요</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="6장-앱-②-고양이-게임-만들기">6장. 앱 ② 고양이 게임 만들기</h1>
 <blockquote class="note">
-<p><strong>이 장 한눈에</strong> — 할 일: 저장 · 공유 · 게시 · 내보내기가 무엇이 다른지 화면으로 본다 (실제 게시는 안 함) · 걸리는 시간: 15분 · <strong>다 되면</strong>: My apps 에서 내 앱을 다시 열 수 있다</p>
+<p><strong>이 장 한눈에</strong> — 할 일: 고양이 게임을 만들고 두 번에 나눠 기능을 더한다 (프롬프트 5 · 6 · 7) · 걸리는 시간: 30분 (만들기 약 3분 + 고치기 약 2분 × 2) · <strong>다 되면</strong>: 사고 5가지 · 콤보 · 단계 · 츄르 · 최고 기록이 있는 게임을 미리보기에서 플레이한다</p>
 </blockquote>
-<h2 id="개념-만든-앱을-남에게-보여-주는-네-가지-길">개념: 만든 앱을 남에게 보여 주는 네 가지 길</h2>
+<h2 id="이번에는-게임이에요">이번에는 게임이에요</h2>
+<p>1 ~ 5장에서 앱 하나를 <strong>만들고 → 고치고 → 배포</strong>했습니다. 이번 장과 다음 장에서는 <strong>같은 순서를 한 번 더</strong> 합니다. 두 번 해 보면 혼자서도 할 수 있게 됩니다.</p>
+<p>만들 게임은 <strong>'집사 몰래 사고 치기'</strong> 입니다. 내가 고양이가 되어 집 안에서 사고를 치고, 집사(주인)에게 들키지 않게 조심합니다.</p>
+<p>게임 프롬프트에는 앱 프롬프트보다 <strong>숫자와 규칙</strong>이 더 많이 들어갑니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>길</th>
-<th>어디서</th>
-<th>누가 볼 수 있나</th>
-<th>돈</th>
-<th>이 교안에서</th>
+<th>넣을 것</th>
+<th>이 게임에서는</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>저장</strong></td>
-<td>자동 (My apps)</td>
-<td>나만</td>
-<td>무료</td>
-<td>확인함</td>
+<td>주인공 · 목표</td>
+<td>고양이가 되어 사고를 친다</td>
 </tr>
 <tr>
-<td><strong>공유(Share)</strong></td>
-<td>위쪽 Share</td>
-<td>내가 이메일로 고른 사람 (Google 계정 필요)</td>
-<td>무료</td>
-<td>화면만 봄</td>
+<td><strong>점수 규칙</strong></td>
+<td>컵 100점 · 휴지 200점 · 키보드 300점</td>
 </tr>
 <tr>
-<td><strong>게시(Publish)</strong></td>
-<td>위쪽 Publish</td>
-<td>주소를 아는 <strong>누구나</strong> (공개 주소)</td>
-<td>Google Cloud <strong>결제 계정 필요</strong>, 쓰는 만큼 요금 가능</td>
-<td>1단계 화면만 봄</td>
+<td><strong>끝나는 조건</strong></td>
+<td>'집사의 분노' 가 100% 가 되면 끝</td>
 </tr>
 <tr>
-<td><strong>내보내기(Export)</strong></td>
-<td>Code 화면 오른쪽 위 Export</td>
-<td>코드를 받은 사람</td>
-<td>무료 (실행은 내 몫)</td>
-<td>메뉴만 봄</td>
+<td>재미 장치</td>
+<td>집사가 가끔 돌아보고, 들키면 애교</td>
+</tr>
+<tr>
+<td>키 없는 게임</td>
+<td>Gemini API 나 서버는 쓰지 말고</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="따라-하기-1-저장-확인-my-apps">따라 하기 1: 저장 확인 (My apps)</h2>
-<p>Build 의 앱은 <strong>따로 저장 버튼이 없습니다.</strong> 수정할 때마다 자동으로 저장되고 판(Versions)이 쌓입니다.</p>
-<p><strong>1단계.</strong> 왼쪽 위 <strong>Back to start</strong> 를 누른 뒤 왼쪽 메뉴 <strong>BUILD → My apps</strong> 를 누릅니다. 방금 만든 앱이 목록에 있습니다. 누르면 다시 열려 이어서 고칠 수 있습니다.</p>
-<figure><a href="../images/29_my_apps.jpg" target="_blank"><img src="../images/29_my_apps.jpg" alt="My apps 목록. 앱 이름과 Gemini 가 쓴 한 줄 설명, 고친 시각이 나온다" loading="lazy"></a><figcaption>My apps 목록. 앱 이름과 Gemini 가 쓴 한 줄 설명, 고친 시각이 나온다</figcaption></figure>
-<h2 id="따라-하기-2-공유-share">따라 하기 2: 공유 (Share)</h2>
-<p><strong>2단계.</strong> 앱을 연 상태에서 위쪽 <strong>Share</strong> 를 누르면 오른쪽에 패널이 열립니다.</p>
-<figure><a href="../images/23_share.jpg" target="_blank"><img src="../images/23_share.jpg" alt="Share 패널. 처음에는 'Restricted(지정한 사람만)' 이다" loading="lazy"></a><figcaption>Share 패널. 처음에는 'Restricted(지정한 사람만)' 이다</figcaption></figure>
+<h2 id="따라-하기-1-게임-만들기-프롬프트-5">따라 하기 1: 게임 만들기 (프롬프트 5)</h2>
+<p><strong>1단계.</strong> AI Studio 왼쪽 메뉴 <strong>New app</strong> 을 누르고, 입력 칸에 <strong>프롬프트 5</strong> 를 붙여 넣어 보냅니다.</p>
+
+<div class="prompt" id="p5"><div class="ph"><b>프롬프트 5</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">&#x27;집사 몰래 사고 치기&#x27; 웹 게임을 만들어 줘. 사용자는 고양이가 되어 집 안에서 사고를 친다.
+- 컵을 바닥에 떨어뜨리면 100점, 휴지를 풀어헤치면 200점, 집사의 키보드 위에 올라가면 300점
+- 사고를 칠 때마다 &#x27;집사의 분노&#x27; 게이지가 오르고, 100% 가 되면 게임 종료와 최종 점수, 다시 하기 버튼을 보여 줘
+- 집사가 가끔 돌아보는데, 그때 사고를 치다 들키면 고양이가 귀여운 표정을 짓고 분노가 조금 내려간다
+- 그림은 SVG 로 직접 그리고, 화면 글자는 모두 한국어, 휴대폰 터치로도 할 수 있게
+- Gemini API 나 서버는 쓰지 말고, 브라우저 JavaScript 만으로 동작하게 해 줘. Render 의 Static Site 로 배포할 수 있게 vite.config.ts 의 base 는 &#x27;./&#x27; 로.</code></pre></div>
+
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>항목</th>
-<th>뜻</th>
+<th>줄</th>
+<th>무엇을</th>
+<th>왜</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>General access: <strong>Restricted</strong></td>
-<td>아래에 이메일로 넣은 사람만 열 수 있음 (처음 값, 가장 안전)</td>
+<td>1줄</td>
+<td>게임 이름 · 주인공</td>
+<td>무슨 게임인지 큰 그림</td>
 </tr>
 <tr>
-<td>People and groups with access</td>
-<td>함께 볼 사람의 Google 이메일을 넣는 칸</td>
+<td>2줄</td>
+<td><strong>점수 규칙</strong></td>
+<td>숫자를 정해 줘야 점수 계산이 정확하다</td>
 </tr>
 <tr>
-<td>Default to fullscreen</td>
-<td>받는 사람에게 앱만 크게 보여 줄지</td>
+<td>3줄</td>
+<td><strong>끝나는 조건</strong> · 끝난 뒤 화면</td>
+<td>끝나지 않는 게임, '다시 하기' 가 없는 게임을 막는다</td>
 </tr>
 <tr>
-<td>Include your Gemini chat history</td>
-<td><strong>내 채팅 기록까지</strong> 함께 보여 줄지 (처음엔 꺼짐)</td>
+<td>4줄</td>
+<td>재미 장치</td>
+<td>버튼만 누르는 게임이 되지 않게 '긴장' 을 넣는다</td>
 </tr>
 <tr>
-<td>Copy link</td>
-<td>링크 복사</td>
+<td>5줄</td>
+<td><code>SVG 로 직접 그리고</code></td>
+<td>SVG 는 <strong>코드로 그리는 그림</strong>이라 그림 파일 없이 앱 안에 들어간다</td>
+</tr>
+<tr>
+<td><strong>6줄</strong></td>
+<td><strong><code>Gemini API 나 서버는 쓰지 말고</code></strong></td>
+<td><strong>가장 중요한 줄.</strong> 빠지면 Gemini 가 'AI 집사 대사' 같은 기능을 스스로 넣어 <strong>키가 필요한 게임</strong>이 될 수 있다. 끝의 <code>base 는 './'</code> 는 4장 프롬프트 4 의 (3) 과 같은 설정이다</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote class="note">
-<p><strong>공유하기 전에 생각할 것</strong> : 공유한 사람이 앱을 쓰면 '일정 만들기' 가 Gemini 를 부릅니다. 채팅 기록 포함을 켜면 내가 Gemini 와 나눈 대화가 모두 보이니, 대화에 개인 정보를 쓴 적이 있다면 켜지 마세요. 이 교안에서는 실제로 공유하지 않았기 때문에, 받는 사람 화면에서 누구의 한도가 쓰이는지는 확인하지 못했습니다.</p>
-</blockquote>
-<h2 id="따라-하기-3-게시-publish-화면만-보기">따라 하기 3: 게시 (Publish) — 화면만 보기</h2>
-<p><strong>3단계.</strong> 같은 패널의 <strong>Publish</strong> 탭(또는 위쪽 Publish 버튼)을 누릅니다.</p>
-<figure><a href="../images/24_publish_intro.jpg" target="_blank"><img src="../images/24_publish_intro.jpg" alt="Publish 안내. 'Chat history &amp; code will stay private(대화와 코드는 비공개)', 'Your app will be accessible via a public URL(앱은 공개 주소로 열림)'" loading="lazy"></a><figcaption>Publish 안내. 'Chat history &amp; code will stay private(대화와 코드는 비공개)', 'Your app will be accessible via a public URL(앱은 공개 주소로 열림)'</figcaption></figure>
+<figure><a href="../images/70_game_prompt.jpg" target="_blank"><img src="../images/70_game_prompt.jpg" alt="프롬프트 5 를 붙여 넣은 모습. 맨 아래 'Gemini API 나 서버는 쓰지 말고' 줄이 핵심 (왼쪽 아래 이메일은 가림)" loading="lazy"></a><figcaption>프롬프트 5 를 붙여 넣은 모습. 맨 아래 'Gemini API 나 서버는 쓰지 말고' 줄이 핵심 (왼쪽 아래 이메일은 가림)</figcaption></figure>
+<p><strong>2단계.</strong> 보내고 기다립니다. 이 교안에서는 <strong>약 3분</strong>(Ran for 3m 13s) 걸렸습니다.</p>
+<figure><a href="../images/71_game_generating.jpg" target="_blank"><img src="../images/71_game_generating.jpg" alt="만드는 중. 왼쪽에 파일이 하나씩 생긴다" loading="lazy"></a><figcaption>만드는 중. 왼쪽에 파일이 하나씩 생긴다</figcaption></figure>
+<p><strong>3단계.</strong> 완성되면 제목 화면이 나옵니다. Gemini 의 정리 글에 <strong>"서버나 외부 API 없이 브라우저 JavaScript 와 직접 그린 SVG 일러스트만으로 동작"</strong> 같은 말이 있으면 부탁이 잘 들어간 것입니다.</p>
+<figure><a href="../images/72_game_title.jpg" target="_blank"><img src="../images/72_game_title.jpg" alt="완성된 제목 화면. 점수 규칙이 정리돼 있고 '게임 시작하기' 버튼이 있다" loading="lazy"></a><figcaption>완성된 제목 화면. 점수 규칙이 정리돼 있고 '게임 시작하기' 버튼이 있다</figcaption></figure>
+<h2 id="따라-하기-2-플레이해-보기">따라 하기 2: 플레이해 보기</h2>
+<p><strong>4단계.</strong> <strong>게임 시작하기</strong> 를 누르고, 아래 버튼(또는 PC 키보드 <code>1</code> · <code>2</code> · <code>3</code>)으로 사고를 칩니다.</p>
+<figure><a href="../images/73_game_play.jpg" target="_blank"><img src="../images/73_game_play.jpg" alt="플레이 화면. 위쪽 점수와 '집사의 분노' 게이지, 아래 세 버튼(컵 떨어뜨리기 · 휴지 풀기 · 키보드 밟기)" loading="lazy"></a><figcaption>플레이 화면. 위쪽 점수와 '집사의 분노' 게이지, 아래 세 버튼(컵 떨어뜨리기 · 휴지 풀기 · 키보드 밟기)</figcaption></figure>
 <ul>
-<li>게시하면 <strong>앱이 공개 주소(URL)를 얻어</strong> 링크를 아는 누구나 쓸 수 있습니다. 대화 기록과 코드는 공개되지 않습니다.</li>
-<li><strong>Get started</strong> 를 누르면 1단계 <strong>Confirm project and billing(프로젝트와 결제 확인)</strong> 이 나옵니다.</li>
+<li>컵 +100 · 휴지 +200 처럼 점수가 규칙대로 오르는지 봅니다.</li>
+<li>한 번 누른 버튼은 잠깐 <strong>'준비 중'</strong> 으로 잠깁니다. 같은 사고를 연달아 못 치게 Gemini 가 넣은 규칙입니다.</li>
 </ul>
-<figure><a href="../images/25_publish_billing.jpg" target="_blank"><img src="../images/25_publish_billing.jpg" alt="게시 1단계. 앱을 올릴 Google Cloud 프로젝트와 결제 계정을 고른다" loading="lazy"></a><figcaption>게시 1단계. 앱을 올릴 Google Cloud 프로젝트와 결제 계정을 고른다</figcaption></figure>
-<p><strong>여기서 멈춥니다.</strong> 게시는 Google Cloud 에 앱을 올리는 일이라 <strong>결제 계정이 연결된 Cloud 프로젝트</strong>가 있어야 하고, 공개 주소로 많은 사람이 쓰면 요금이 생길 수 있습니다. 또 공개 앱은 낯선 사람이 버튼을 마구 눌러 <strong>내 Gemini 한도와 요금</strong>을 쓸 수 있습니다. 수업에서는 <strong>Continue 를 누르지 말고</strong> 오른쪽 위 X 로 패널을 닫으세요.</p>
-<blockquote class="note">
-<p>이 교안은 게시를 끝까지 하지 않았습니다. 2단계 이후 화면, 실제 요금, 공개 주소의 모양은 확인하지 못했습니다. 게시가 필요하면 선생님과 함께 요금 안내를 먼저 읽고 하세요.</p>
-</blockquote>
-<h2 id="따라-하기-4-내보내기-export-메뉴만-보기">따라 하기 4: 내보내기 (Export) — 메뉴만 보기</h2>
-<p><strong>4단계.</strong> <code>&lt; &gt;</code> 를 눌러 Code 화면으로 간 뒤 오른쪽 위 <strong>Export</strong> 를 누릅니다.</p>
-<figure><a href="../images/22_export_menu.jpg" target="_blank"><img src="../images/22_export_menu.jpg" alt="Export 메뉴. Antigravity 로 보내기 · GitHub 에 올리기 · zip 파일로 받기" loading="lazy"></a><figcaption>Export 메뉴. Antigravity 로 보내기 · GitHub 에 올리기 · zip 파일로 받기</figcaption></figure>
+<p><strong>5단계.</strong> 집사가 돌아보면 말풍선이 뜨고 버튼이 <strong>"들켜서 애교 쓰기!"</strong> 로 바뀝니다. 이때 누르면 분노가 내려갑니다.</p>
+<figure><a href="../images/74_game_caught.jpg" target="_blank"><img src="../images/74_game_caught.jpg" alt="집사가 돌아본 순간. '뭐 하는 거야?!' 말풍선, 버튼이 '들켜서 애교 쓰기!' 로 바뀌었다" loading="lazy"></a><figcaption>집사가 돌아본 순간. '뭐 하는 거야?!' 말풍선, 버튼이 '들켜서 애교 쓰기!' 로 바뀌었다</figcaption></figure>
+<p><strong>6단계.</strong> 분노가 100% 가 되면 게임이 끝나고 최종 점수가 나옵니다. <strong>다시 하기</strong> 로 한 판 더!</p>
+<figure><a href="../images/75_game_over.jpg" target="_blank"><img src="../images/75_game_over.jpg" alt="게임 끝 화면. '오늘 간식은 압수다냥!', 최종 점수와 사고 횟수, 다시 하기 버튼" loading="lazy"></a><figcaption>게임 끝 화면. '오늘 간식은 압수다냥!', 최종 점수와 사고 횟수, 다시 하기 버튼</figcaption></figure>
+<h2 id="따라-하기-3-기능-더하기-①-사고-2가지-콤보-프롬프트-6">따라 하기 3: 기능 더하기 ① 사고 2가지 + 콤보 (프롬프트 6)</h2>
+<p>처음 게임은 사고가 세 가지뿐이라 금방 심심해집니다. 3장처럼 <strong>대화로 기능을 더합니다.</strong> 한 번에 너무 많이 부탁하지 않도록 <strong>두 번에 나눕니다.</strong></p>
+<p><strong>7단계.</strong> 채팅 입력 칸에 <strong>프롬프트 6</strong> 을 보냅니다.</p>
+
+<div class="prompt" id="p6"><div class="ph"><b>프롬프트 6</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">게임에 기능을 더해 줘. (1) 사고 종류 2가지 추가: 화분 넘어뜨리기 +150점(분노 +12%), 소파 긁기 +250점(분노 +18%). 방 그림에 화분과 소파를 SVG 로 그리고, 아래 버튼도 5개로 (PC 키 1~5). (2) 콤보: 3초 안에 사고를 연달아 치면 콤보 x2, x3 으로 점수가 곱해지고, 화면 가운데에 &#x27;콤보 x2!&#x27; 를 크게 보여 줘. 들키면 콤보는 초기화. Gemini API 나 서버는 쓰지 말고 브라우저 JavaScript 만으로.</code></pre></div>
+
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>메뉴</th>
-<th>하는 일</th>
-<th>언제 쓰나</th>
+<th>부분</th>
+<th>무엇</th>
+<th>왜</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Export to Antigravity</td>
-<td>Google 의 코딩 도구 Antigravity 에서 이어서 열기</td>
-<td>더 본격적으로 코드를 고칠 때</td>
+<td>(1) 점수 · 분노 숫자</td>
+<td>새 사고 2가지</td>
+<td>숫자를 정해 줘야 기존 세 가지와 균형이 맞는다</td>
 </tr>
 <tr>
-<td><strong>Push to GitHub</strong></td>
-<td>내 GitHub 저장소에 코드를 올리고 맞춰 둠(sync)</td>
-<td>코드를 보관 · 공유 · 다른 곳에 배포할 때</td>
+<td><code>버튼도 5개로 (PC 키 1~5)</code></td>
+<td>누르는 방법도 함께</td>
+<td>그림만 생기고 버튼이 없으면 휴대폰에서 못 누른다</td>
 </tr>
 <tr>
-<td><strong>Download as .zip file</strong></td>
-<td>코드 전체를 압축 파일로 받기</td>
-<td>내 컴퓨터에서 <code>npm install</code> → <code>npm run dev</code> 로 직접 실행해 볼 때 (Node.js 필요)</td>
+<td>(2) <code>3초 안에 ... x2, x3</code></td>
+<td><strong>콤보</strong></td>
+<td>빨리 연달아 칠수록 점수가 커진다</td>
+</tr>
+<tr>
+<td><code>들키면 콤보는 초기화</code></td>
+<td>위험</td>
+<td>욕심내다 들키면 손해 → 집사를 살피게 만든다</td>
 </tr>
 </tbody>
 </table></div>
-<p>같은 패널의 <strong>GitHub</strong> 탭을 열면 먼저 <strong>GitHub 에 로그인</strong> 하라고 나옵니다. GitHub 계정이 있는 학생만 해 보세요. 로그인과 권한 허락은 <strong>본인이 직접</strong> 읽고 결정해야 합니다.</p>
-<figure><a href="../images/27_github.jpg" target="_blank"><img src="../images/27_github.jpg" alt="GitHub 탭. 'GitHub에 로그인하여 계속하기' 를 눌러야 저장소에 올릴 수 있다" loading="lazy"></a><figcaption>GitHub 탭. 'GitHub에 로그인하여 계속하기' 를 눌러야 저장소에 올릴 수 있다</figcaption></figure>
+<figure><a href="../images/94_game_feat1_request.jpg" target="_blank"><img src="../images/94_game_feat1_request.jpg" alt="프롬프트 6 을 입력 칸에 넣은 모습" loading="lazy"></a><figcaption>프롬프트 6 을 입력 칸에 넣은 모습</figcaption></figure>
+<p><strong>8단계.</strong> 이 교안에서는 <strong>약 2분 30초</strong> 걸렸습니다. 제목 화면의 점수표가 <strong>다섯 줄</strong>로 늘고 콤보 설명이 생깁니다.</p>
+<figure><a href="../images/95_game_feat1_done.jpg" target="_blank"><img src="../images/95_game_feat1_done.jpg" alt="기능 추가 완료. 점수표에 화분 +150 · 소파 +250 이 생기고 콤보 안내가 붙었다" loading="lazy"></a><figcaption>기능 추가 완료. 점수표에 화분 +150 · 소파 +250 이 생기고 콤보 안내가 붙었다</figcaption></figure>
+<p><strong>9단계.</strong> 플레이하면서 버튼 세 개를 <strong>빠르게 연달아</strong> 눌러 봅니다. 화면 가운데에 <strong>'콤보 x3!'</strong> 이 크게 뜹니다.</p>
+<figure><a href="../images/96_game_combo.jpg" target="_blank"><img src="../images/96_game_combo.jpg" alt="콤보 x3. 컵 100 + 화분 150×2 + 휴지 200×3 = 1,000점" loading="lazy"></a><figcaption>콤보 x3. 컵 100 + 화분 150×2 + 휴지 200×3 = 1,000점</figcaption></figure>
+<h2 id="따라-하기-4-기능-더하기-②-단계-츄르-잔소리-최고-기록-프롬프트-7">따라 하기 4: 기능 더하기 ② 단계 · 츄르 · 잔소리 · 최고 기록 (프롬프트 7)</h2>
+<p><strong>10단계.</strong> 두 번째 요청 <strong>프롬프트 7</strong> 을 보냅니다.</p>
+
+<div class="prompt" id="p7"><div class="ph"><b>프롬프트 7</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">게임에 기능을 더 더해 줘. (1) 난이도: 30초마다 단계가 오르고(화면 위에 &#x27;1단계&#x27; 표시), 단계가 오를수록 집사가 더 자주·더 오래 돌아본다. (2) 츄르 아이템: 가끔 바닥에 츄르가 5초 동안 나타나고, 누르면 먹으면서 분노 -20%. (3) 집사 잔소리 대사를 미리 20개 써 두고, 들킬 때마다 무작위로 말풍선에 보여 줘. (4) 게임 끝 화면에 내 최고 기록 TOP 5 (점수·날짜, 이 브라우저 localStorage 에 저장). Gemini API 나 서버는 쓰지 말고 브라우저 JavaScript 만으로.</code></pre></div>
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>부분</th>
+<th>무엇</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1) 난이도</td>
+<td>30초마다 단계 ↑</td>
+<td>오래 버틸수록 어려워져야 '한 판 더' 하고 싶어진다</td>
+</tr>
+<tr>
+<td>(2) 츄르</td>
+<td>잠깐 나타나는 회복 아이템</td>
+<td>빨리 눌러야 하는 재미</td>
+</tr>
+<tr>
+<td>(3) <strong><code>미리 20개 써 두고, 무작위로</code></strong></td>
+<td>잔소리 대사</td>
+<td><strong>AI 가 매번 새로 짓게 하지 않는다.</strong> 그래서 키 · 비용 없이도 매번 다른 대사가 나온다</td>
+</tr>
+<tr>
+<td>(4) <code>localStorage</code></td>
+<td>최고 기록 TOP 5</td>
+<td>룰렛의 메뉴처럼 <strong>이 브라우저에만</strong> 저장하는 방법</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../images/97_game_feat2_request.jpg" target="_blank"><img src="../images/97_game_feat2_request.jpg" alt="프롬프트 7 을 입력 칸에 넣은 모습. 오른쪽 미리보기에 화분 · 소파가 그려진 방이 보인다" loading="lazy"></a><figcaption>프롬프트 7 을 입력 칸에 넣은 모습. 오른쪽 미리보기에 화분 · 소파가 그려진 방이 보인다</figcaption></figure>
+<p><strong>11단계.</strong> 이 교안에서는 <strong>약 2분 20초</strong> 걸렸습니다. 제목 화면에 츄르 안내와 '30초마다 단계가 오릅니다' 가 생겼습니다.</p>
+<figure><a href="../images/98_game_feat2_done.jpg" target="_blank"><img src="../images/98_game_feat2_done.jpg" alt="두 번째 기능 완료. 츄르 안내(분노 -20%)와 단계 안내가 생겼다" loading="lazy"></a><figcaption>두 번째 기능 완료. 츄르 안내(분노 -20%)와 단계 안내가 생겼다</figcaption></figure>
 <blockquote class="note">
-<p>내보낸 코드를 내 컴퓨터에서 실행하려면 5장에서 본 <strong>환경 변수 <code>GEMINI_API_KEY</code></strong> 를 직접 넣어야 합니다 (<code>.env.example</code> 을 본떠 <code>.env</code> 파일 만들기). API 키는 Dashboard → API 키에서 만들 수 있지만, <strong>키가 든 <code>.env</code> 파일은 GitHub 에 올리면 안 됩니다.</strong> (Gemini 가 만든 <code>.gitignore</code> 가 <code>.env</code> 를 빼 주는지 꼭 확인하세요.) zip 을 받아 <strong>내 GitHub 주소로 배포</strong>하는 방법은 <strong>8~10장</strong>에서 다룹니다.</p>
+<p>플레이해서 단계 · 츄르 · 잔소리 · TOP 5 가 모두 되는지 확인해 보세요. 배포한 뒤의 화면은 7장에 있습니다.</p>
 </blockquote>
+<h2 id="키가-다시-필요해지는-부탁-조심">키가 다시 필요해지는 부탁 (조심!)</h2>
+<p>아래처럼 부탁하면 게임이 Gemini 를 부르게 되어 <strong>키와 비용이 필요한 게임</strong>이 됩니다.</p>
+<ul>
+<li>"집사의 잔소리를 AI 가 매번 새로 만들어 줘"</li>
+<li>"AI 집사가 고양이를 쫓아다니게 해 줘"</li>
+<li>"게임 중에 새 그림을 그려 줘"</li>
+</ul>
+<p>대신 <strong>"미리 20~30개 써 두고 무작위로"</strong> 처럼 부탁하면 비용 없이 비슷한 재미를 낼 수 있습니다. 부탁 끝에는 늘 <strong>"Gemini API 나 서버는 쓰지 말고"</strong> 를 붙이세요.</p>
 <h2 id="확인">확인</h2>
 <ul>
-<li class="chk">☐ My apps 에서 내 앱을 찾아 다시 열 수 있다.</li>
-<li class="chk">☐ Share 의 처음 값이 Restricted 라는 것을 확인했다.</li>
-<li class="chk">☐ Publish 1단계에서 결제 계정이 필요하다는 것을 보고, Continue 를 누르지 않고 닫았다.</li>
-<li class="chk">☐ Export 메뉴 세 가지가 무엇인지 안다.</li>
+<li class="chk">☐ 사고 버튼이 5개다 (PC 키 1 ~ 5).</li>
+<li class="chk">☐ 빠르게 연달아 누르면 '콤보 x2!' · 'x3!' 이 뜬다.</li>
+<li class="chk">☐ 게임 끝 화면에 TOP 5 기록이 있다.</li>
 </ul>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
-<li>Build 앱은 언제 저장되나요? 다시 열려면 어디로 가나요?</li>
-<li>Share(공유)와 Publish(게시)는 '누가 볼 수 있나' 와 '돈' 에서 어떻게 다른가요?</li>
-<li>Share 에서 'Include your Gemini chat history' 를 켜면 무엇이 함께 보이나요?</li>
-<li>공개로 게시한 AI 앱이 내 요금과 한도에 위험할 수 있는 까닭은 무엇인가요?</li>
-<li>zip 으로 내보낸 코드를 내 컴퓨터에서 실행할 때 따로 해 주어야 하는 일은 무엇인가요?</li>
-</ol><nav class="pager"><a href="ch05.html"><small>← 이전</small>5장. 코드 들여다보기</a><a class="next" href="ch07.html"><small>다음 →</small>7장. 무료 한도와 요금</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<li>게임 프롬프트에 꼭 넣어야 할 두 가지 숫자 규칙은 무엇인가요? (힌트: 점수, 끝)</li>
+<li>그림을 "SVG 로 직접" 그리게 한 까닭은 무엇인가요?</li>
+<li>잔소리 대사를 "미리 20개 써 두고 무작위로" 고르게 한 까닭은 무엇인가요?</li>
+<li>기능을 프롬프트 6 · 7 두 번에 나눠 부탁한 까닭은 무엇인가요?</li>
+</ol><nav class="pager"><a href="ch05.html"><small>← 이전</small>5장. Render 로 배포하고 휴대폰으로 열기</a><a class="next" href="ch07.html"><small>다음 →</small>7장. 게임도 배포하기 (혼자 해 보기)</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
 <script>
 document.querySelectorAll('pre code').forEach(function(el){
   var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';

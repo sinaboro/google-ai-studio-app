@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7장. 무료 한도와 요금 - Google AI Studio 앱 만들기</title>
+<title>7장. 게임도 배포하기 (혼자 해 보기) - Google AI Studio 앱 만들기</title>
 <meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
-<meta property="og:title" content="7장. 무료 한도와 요금 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<meta property="og:title" content="7장. 게임도 배포하기 (혼자 해 보기) - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
 :root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
@@ -66,130 +66,153 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
 <a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
 <a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
-<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html" class=on>7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html" selected>7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="7장-무료-한도와-요금">7장. 무료 한도와 요금</h1>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 시작하기 전에</a><a href="ch01.html">1장. AI Studio 처음 열기</a><a href="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a href="ch03.html">3장. 말로 고치고 기능 더하기</a><a href="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</a><a href="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</a><a href="ch06.html">6장. 앱 ② 고양이 게임 만들기</a><a href="ch07.html" class=on>7장. 게임도 배포하기 (혼자 해 보기)</a><a href="ch08.html">8장. 이제 내 앱을 만들어 보세요</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 시작하기 전에</option><option value="ch01.html">1장. AI Studio 처음 열기</option><option value="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</option><option value="ch03.html">3장. 말로 고치고 기능 더하기</option><option value="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</option><option value="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</option><option value="ch06.html">6장. 앱 ② 고양이 게임 만들기</option><option value="ch07.html" selected>7장. 게임도 배포하기 (혼자 해 보기)</option><option value="ch08.html">8장. 이제 내 앱을 만들어 보세요</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="7장-게임도-배포하기-혼자-해-보기">7장. 게임도 배포하기 (혼자 해 보기)</h1>
 <blockquote class="note">
-<p><strong>이 장 한눈에</strong> — 할 일: 무료 한도(RPM · RPD)와 요금이 생기는 경우를 확인한다 · 걸리는 시간: 10분 · <strong>다 되면</strong>: 비율 제한 화면에서 내 등급과 모델 한도를 찾았다</p>
+<p><strong>이 장 한눈에</strong> — 할 일: 4 · 5장과 같은 순서로 게임을 배포하고(프롬프트 8), 고친 게임을 다시 배포한다 · 걸리는 시간: 25분 · <strong>다 되면</strong>: <code>https://게임이름.onrender.com</code> 에서 친구도 키 없이 플레이한다</p>
 </blockquote>
-<h2 id="개념-무료-에도-한도가-있다">개념: '무료' 에도 한도가 있다</h2>
-<p>Gemini API 는 <strong>무료 등급(Free tier)</strong> 과 <strong>유료 등급(결제 등록)</strong> 으로 나뉩니다. 무료 등급에서는 돈이 나가지 않는 대신, 모델마다 <strong>얼마나 자주 · 얼마나 많이</strong> 쓸 수 있는지 한도가 있습니다. 한도는 세 가지 숫자로 나타냅니다.</p>
+<h2 id="이번에는-표를-보며-혼자-해-보세요">이번에는 표를 보며 혼자 해 보세요</h2>
+<p>순서는 룰렛 때와 <strong>똑같습니다.</strong> 아래 표를 보며 먼저 혼자 해 보고, 막히면 따라 하기의 캡처를 보세요.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>줄임말</th>
-<th>풀이</th>
-<th>쉬운 말</th>
+<th>순서</th>
+<th>할 일</th>
+<th>어디서</th>
+<th>자세한 방법</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>RPM</strong></td>
-<td>Requests Per Minute</td>
-<td><strong>1분에</strong> 몇 번 부를 수 있나</td>
+<td>①</td>
+<td>배포 준비 프롬프트 보내기 (프롬프트 8 = 프롬프트 4 와 같은 글)</td>
+<td>AI Studio</td>
+<td>4장 따라 하기 1</td>
 </tr>
 <tr>
-<td><strong>TPM</strong></td>
-<td>Tokens Per Minute</td>
-<td>1분에 글자 조각(토큰)을 얼마나 보낼 수 있나</td>
+<td>②</td>
+<td>Export → Download as .zip file → 압축 풀기</td>
+<td>AI Studio</td>
+<td>4장 따라 하기 2</td>
 </tr>
 <tr>
-<td><strong>RPD</strong></td>
-<td>Requests Per Day</td>
-<td><strong>하루에</strong> 몇 번 부를 수 있나</td>
+<td>③</td>
+<td>새 저장소 <code>cat-mischief-game</code> 만들기 (Public · README Off)</td>
+<td>GitHub</td>
+<td>4장 따라 하기 3</td>
+</tr>
+<tr>
+<td>④</td>
+<td>uploading an existing file → 폴더 <strong>안의 것들</strong> 끌어다 놓기 → Commit changes</td>
+<td>GitHub</td>
+<td>4장 따라 하기 4</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>+ New → Static Site → 저장소 고르기 → Build Command · Publish Directory(<code>dist</code>) → Deploy</td>
+<td>Render</td>
+<td>5장 따라 하기 1 ~ 3</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td>서비스 이름 → 보라색 주소 열기 (Not Found 면 몇 분 기다리기)</td>
+<td>Render</td>
+<td>5장 따라 하기 4</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>토큰</strong>은 AI 가 글을 자르는 단위입니다. 한글은 대략 한두 글자가 토큰 하나쯤 됩니다. 이 앱의 프롬프트는 짧아서 TPM 보다는 <strong>RPM · RPD 에 먼저 걸립니다.</strong></p>
-<h2 id="따라-하기-내-한도-보기">따라 하기: 내 한도 보기</h2>
-<p><strong>1단계.</strong> 왼쪽 메뉴 <strong>MANAGE → Dashboard</strong> 를 누르고 <strong>사용량 및 결제 → 비율 제한(Rate Limit)</strong> 을 누릅니다.</p>
-<p><strong>2단계.</strong> 표 아래 <strong>더보기</strong> 를 누르거나 오른쪽 위 <strong>모든 모델</strong> 을 켜서 전체 모델을 봅니다.</p>
-<figure><a href="../images/30_rate_limit.jpg" target="_blank"><img src="../images/30_rate_limit.jpg" alt="비율 제한 화면. 제목 옆 '무료 등급', Gemini 4 Hydrogen 줄의 RPM 0/5 · TPM 0/250K · RPD 0/20 (왼쪽 아래 이메일은 가림)" loading="lazy"></a><figcaption>비율 제한 화면. 제목 옆 '무료 등급', Gemini 4 Hydrogen 줄의 RPM 0/5 · TPM 0/250K · RPD 0/20 (왼쪽 아래 이메일은 가림)</figcaption></figure>
-<p>'0 / 5' 는 <strong>"지금까지 가장 많이 쓴 양 / 한도"</strong> 입니다. 이 교안을 만든 날(2026-11-25) 무료 등급에서 읽은 값은 이렇습니다.</p>
+<h2 id="따라-하기-1-배포-준비-프롬프트-8">따라 하기 1: 배포 준비 (프롬프트 8)</h2>
+<p><strong>1단계.</strong> AI Studio 에서 게임을 연 채로 <strong>프롬프트 8</strong> 을 보냅니다. <strong>4장의 프롬프트 4 와 똑같은 글</strong>입니다.</p>
+
+<div class="prompt" id="p8"><div class="ph"><b>프롬프트 8</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">이 앱을 Render 의 Static Site 로 배포하려고 해. 배포 준비를 해 줘. (1) 이 앱은 Gemini 와 서버를 쓰지 않으니 package.json 에서 @google/genai, express, dotenv, tsx, esbuild, @types/express 를 지우고, npm install 이 버전 충돌(ERESOLVE) 없이 되게 해 줘. (2) .env.example 은 지워 줘. (3) vite.config.ts 의 base 는 &#x27;./&#x27; 로 해 줘. (4) README.md 는 이 앱 소개와 배포 방법(npm install &amp;&amp; npm run build, 결과는 dist 폴더)으로 바꿔 줘.</code></pre></div>
+
+<p><strong>2단계.</strong> "배포 준비를 마쳤습니다" 같은 정리 글이 나오면, 미리보기에서 게임이 그대로 되는지 한 판 해 봅니다.</p>
+<blockquote class="note">
+<p>이 교안을 만들 때 게임은 이보다 짧은 정리 부탁(package.json 의 부품만 지우기)으로 준비했고, 내려받은 코드를 <strong><code>npm install</code> → <code>npm run build</code></strong> 로 직접 빌드해 오류가 없는 것을 확인했습니다. 룰렛은 이 프롬프트 그대로 준비해서 Render 배포까지 성공했습니다.</p>
+</blockquote>
+<h2 id="따라-하기-2-zip-받아-github-에-올리기">따라 하기 2: zip 받아 GitHub 에 올리기</h2>
+<p><strong>3단계.</strong> Code → <strong>Export → Download as .zip file</strong> → 압축 풀기.</p>
+<p><strong>4단계.</strong> github.com/new 에서 이름 <strong><code>cat-mischief-game</code></strong>, <strong>Public</strong>, README <strong>Off</strong> 로 <strong>Create repository</strong>.</p>
+<figure><a href="../images/80_game_new_repo.jpg" target="_blank"><img src="../images/80_game_new_repo.jpg" alt="새 저장소 cat-mischief-game 만들기 (설정은 4장과 같다)" loading="lazy"></a><figcaption>새 저장소 cat-mischief-game 만들기 (설정은 4장과 같다)</figcaption></figure>
+<p><strong>5단계.</strong> <strong>uploading an existing file</strong> → 압축 푼 <strong>폴더 안의 것들</strong>을 끌어다 놓기 → <strong>Commit changes</strong>.</p>
+<figure><a href="../images/81_game_repo.jpg" target="_blank"><img src="../images/81_game_repo.jpg" alt="올라간 게임 파일. src 와 package.json · vite.config.ts 가 저장소 맨 위에 바로 있다" loading="lazy"></a><figcaption>올라간 게임 파일. src 와 package.json · vite.config.ts 가 저장소 맨 위에 바로 있다</figcaption></figure>
+<h2 id="따라-하기-3-render-에-배포하기">따라 하기 3: Render 에 배포하기</h2>
+<p><strong>6단계.</strong> Render 대시보드 → <strong>+ New → Static Site</strong> → 목록에서 <code>cat-mischief-game</code> 을 고릅니다.</p>
+<figure><a href="../images/84_render_pick_repo.jpg" target="_blank"><img src="../images/84_render_pick_repo.jpg" alt="저장소 고르기. 방금 만든 cat-mischief-game" loading="lazy"></a><figcaption>저장소 고르기. 방금 만든 cat-mischief-game</figcaption></figure>
+<p><strong>7단계.</strong> <strong>Build Command</strong> 와 <strong>Publish Directory</strong> 를 확인 · 입력하고 맨 아래 <strong>Deploy Static Site</strong> 를 누릅니다.</p>
+<figure><a href="../images/86_render_build_settings.jpg" target="_blank"><img src="../images/86_render_build_settings.jpg" alt="Build Command 는 npm install &amp;&amp; npm run build, Publish Directory 는 dist" loading="lazy"></a><figcaption>Build Command 는 npm install &amp;&amp; npm run build, Publish Directory 는 dist</figcaption></figure>
+<blockquote class="note">
+<p><strong>Build Command 에 <code>yarn install &amp;&amp; yarn build</code> 가 들어 있으면</strong> : 이 교안의 게임 때는 이 글이 미리 들어 있었습니다. <strong>지우고 <code>npm install &amp;&amp; npm run build</code> 로 바꿉니다.</strong> (우리 앱은 npm 용으로 만들어져 있습니다.)</p>
+</blockquote>
+<p><strong>8단계.</strong> 이 교안에서는 <strong>23초</strong> 만에 로그 끝에 "Your site is live" 가 나왔습니다.</p>
+<figure><a href="../images/89_render_live_log.jpg" target="_blank"><img src="../images/89_render_live_log.jpg" alt="배포 성공. Deploy succeeded, 로그 끝 'Your site is live'" loading="lazy"></a><figcaption>배포 성공. Deploy succeeded, 로그 끝 'Your site is live'</figcaption></figure>
+<p><strong>9단계.</strong> 서비스 이름을 눌러 <strong>보라색 주소</strong>를 엽니다.</p>
+<figure><a href="../images/90_render_service.jpg" target="_blank"><img src="../images/90_render_service.jpg" alt="서비스 화면. 저장소 · main · Live 와 주소 https://cat-mischief-game.onrender.com" loading="lazy"></a><figcaption>서비스 화면. 저장소 · main · Live 와 주소 https://cat-mischief-game.onrender.com</figcaption></figure>
+<h2 id="따라-하기-4-배포된-게임-플레이하기">따라 하기 4: 배포된 게임 플레이하기</h2>
+<p><strong>10단계.</strong> 주소를 열면 바로 <strong>게임 시작하기</strong> 를 누를 수 있습니다. <strong>키를 넣는 칸이 없습니다.</strong></p>
+<figure><a href="../images/91_site_game_title.jpg" target="_blank"><img src="../images/91_site_game_title.jpg" alt="배포된 게임 https://cat-mischief-game.onrender.com (교안 작성 때 만든 주소)" loading="lazy"></a><figcaption>배포된 게임 https://cat-mischief-game.onrender.com (교안 작성 때 만든 주소)</figcaption></figure>
+<figure><a href="../images/92_site_game_play.jpg" target="_blank"><img src="../images/92_site_game_play.jpg" alt="배포된 사이트에서 플레이" loading="lazy"></a><figcaption>배포된 사이트에서 플레이</figcaption></figure>
+<p><strong>11단계.</strong> 휴대폰으로도 열어 터치로 플레이해 봅니다.</p>
+<figure><a href="../images/93_site_game_mobile.jpg" target="_blank"><img src="../images/93_site_game_mobile.jpg" alt="휴대폰 폭에서 본 게임. 위 점수 · 분노 게이지, 가운데 방 그림, 아래 버튼" loading="lazy"></a><figcaption>휴대폰 폭에서 본 게임. 위 점수 · 분노 게이지, 가운데 방 그림, 아래 버튼</figcaption></figure>
+<blockquote class="note">
+<p>휴대폰 세로 화면에서는 방 그림이 작게 보일 수 있습니다. AI Studio 에 <strong>"휴대폰 세로 화면에서는 방 그림을 화면 폭에 꽉 차게 키우고 버튼을 크게 해 줘. Gemini API 나 서버는 쓰지 말고"</strong> 라고 부탁한 뒤 아래처럼 다시 배포하면 됩니다.</p>
+</blockquote>
+<h2 id="따라-하기-5-고친-게임-다시-배포하기">따라 하기 5: 고친 게임 다시 배포하기</h2>
+<p>6장의 기능(프롬프트 6 · 7)을 <strong>배포한 뒤에</strong> 더했다면, 사이트에도 반영해야 합니다. 이 교안에서는 처음 게임을 배포한 다음 기능을 더하고 다시 배포했습니다.</p>
+<p><strong>12단계.</strong> AI Studio → Code → <strong>Export → Download as .zip file</strong> → 새 zip 압축 풀기. (파일 이름 끝에 <code>(1)</code> · <code>(2)</code> 가 붙은 <strong>가장 새 파일</strong>인지 확인!)</p>
+<p><strong>13단계.</strong> GitHub 의 <code>cat-mischief-game</code> 저장소 → <strong>Add file → Upload files</strong> → 폴더 안의 것들 끌어다 놓기 → <strong>Commit changes</strong>. 이름이 같은 파일은 새 내용으로 <strong>덮어써집니다.</strong></p>
+<p><strong>14단계.</strong> Render 서비스 화면을 엽니다. 새 커밋을 보고 <strong>저절로 배포</strong>가 시작됩니다(TRIGGER: <strong>Auto-Deploy</strong>). 이 교안에서는 <strong>11초</strong> 만에 끝났습니다.</p>
+<figure><a href="../images/99_render_autodeploy.jpg" target="_blank"><img src="../images/99_render_autodeploy.jpg" alt="자동 재배포. 아래 줄 'First Deploy' 위에 새 배포가 'Auto-Deploy' 로 성공" loading="lazy"></a><figcaption>자동 재배포. 아래 줄 'First Deploy' 위에 새 배포가 'Auto-Deploy' 로 성공</figcaption></figure>
+<blockquote class="note">
+<p>자동 배포가 안 되면 서비스 화면 오른쪽 위 <strong>Manual Deploy → Deploy latest commit</strong> 을 누릅니다. 사이트가 예전 그대로면 <code>Ctrl</code> + <code>F5</code> (강력 새로 고침).</p>
+</blockquote>
+<p><strong>15단계.</strong> 사이트에서 새 기능을 확인합니다.</p>
+<figure><a href="../images/100_site_stage2.jpg" target="_blank"><img src="../images/100_site_stage2.jpg" alt="30초가 지나 '2단계'. 집사가 돌아보며 잔소리 (20개 중 무작위)" loading="lazy"></a><figcaption>30초가 지나 '2단계'. 집사가 돌아보며 잔소리 (20개 중 무작위)</figcaption></figure>
+<figure><a href="../images/101_site_churu.jpg" target="_blank"><img src="../images/101_site_churu.jpg" alt="바닥에 나타난 츄르(분노 -20%)" loading="lazy"></a><figcaption>바닥에 나타난 츄르(분노 -20%)</figcaption></figure>
+<figure><a href="../images/102_site_gameover_top5.jpg" target="_blank"><img src="../images/102_site_gameover_top5.jpg" alt="게임 끝 화면. 3단계에서 3,050점, '내 최고 기록 TOP 5' 와 최고 콤보 x4" loading="lazy"></a><figcaption>게임 끝 화면. 3단계에서 3,050점, '내 최고 기록 TOP 5' 와 최고 콤보 x4</figcaption></figure>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>모델</th>
-<th>RPM</th>
-<th>TPM</th>
-<th>RPD</th>
-<th>뜻</th>
+<th>확인할 것</th>
+<th>이렇게 보이면 성공</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Gemini 4 Hydrogen</strong> (이 앱이 쓰는 모델)</td>
-<td>5</td>
-<td>250K</td>
-<td><strong>20</strong></td>
-<td>1분에 5번, 하루 20번까지 무료</td>
+<td>사고 5가지</td>
+<td>아래 버튼 다섯 개, PC 키 1 ~ 5</td>
 </tr>
 <tr>
-<td>Gemini 4 Neon</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>무료 등급에서는 <strong>못 씀</strong> (유료 전용)</td>
+<td>콤보</td>
+<td>빠르게 연달아 누르면 '콤보 x2!' · 'x3!'</td>
 </tr>
 <tr>
-<td>Gemini 3.8 Flash TTS</td>
-<td>3</td>
-<td>10K</td>
-<td>10</td>
-<td>음성 만들기 모델, 하루 10번</td>
+<td>단계</td>
+<td>30초 뒤 화면 위 '2단계'</td>
+</tr>
+<tr>
+<td>츄르</td>
+<td>가끔 바닥에 츄르가 5초 동안 보인다</td>
+</tr>
+<tr>
+<td>TOP 5</td>
+<td>게임 끝 화면에 날짜와 점수가 쌓인다</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>이 숫자가 수업에 주는 뜻</strong></p>
-<ul>
-<li>학생 한 명이 '일정 만들기 · 다시 짜기' 를 <strong>하루 20번</strong> 넘게 누르면 그날은 <code>429</code> 오류가 날 수 있습니다. 실습은 꼭 필요한 만큼만 누르세요.</li>
-<li>1분에 5번이 넘게 빨리 누르면 잠깐 막힙니다. 1분 쉬면 풀립니다.</li>
-<li>표의 숫자는 <strong>Google 이 자주 바꿉니다.</strong> 수업 날 이 화면을 다시 보고 숫자를 확인하세요.</li>
-</ul>
-<blockquote class="note">
-<p><strong>확인하지 못한 것</strong> : 이 교안을 만들며 미리보기 앱에서 '일정 만들기 · 다시 시도하기' 를 세 번 눌렀는데, 위 화면('test' 프로젝트)의 사용량은 0 그대로였습니다. 미리보기 앱의 Gemini 호출은 AI Studio 가 따로 마련한 프로젝트 쪽에서 세는 것으로 보이지만, <strong>어느 한도에서 빠지는지는 확인하지 못했습니다.</strong> 또 앱을 '만드는' Gemini(1장 그림의 ①)에 대한 횟수 한도도 이 화면에는 나오지 않았습니다. 왼쪽 아래의 'Unlock Gemini 4 Neon — Access to higher quota' 안내처럼, 더 많이 쓰려면 Google AI Pro · Ultra 같은 유료 구독을 권하는 문구가 있습니다.</p>
-</blockquote>
-<h2 id="요금이-생기는-경우">요금이 생기는 경우</h2>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>하는 일</th>
-<th>요금</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Build 로 앱 만들기 · 고치기 · 미리보기</td>
-<td>무료 등급 안에서는 없음 (한도에 걸리면 멈출 뿐)</td>
-</tr>
-<tr>
-<td>Share 로 몇 사람에게 공유</td>
-<td>없음</td>
-</tr>
-<tr>
-<td>결제 계정을 연결해 <strong>유료 등급</strong>으로 올리기</td>
-<td><strong>쓴 만큼</strong> 요금 (모델 · 토큰 수에 따라)</td>
-</tr>
-<tr>
-<td><strong>Publish 로 공개 게시</strong></td>
-<td>Google Cloud 에서 앱을 돌리는 비용 + 앱이 부르는 Gemini 비용이 생길 수 있음</td>
-</tr>
-</tbody>
-</table></div>
-<p>모델별 정확한 가격은 Dashboard → <strong>결제</strong> · <strong>지출</strong> 화면과 Google 공식 가격표에서 확인하세요. 가격도 자주 바뀌므로 이 교안에는 숫자를 적지 않았습니다.</p>
-<blockquote class="note">
-<p><strong>학생 계정 안전 수칙</strong> : 수업 중에는 결제 계정을 연결하지 않습니다. 실수로 연결했다면 더 쓰기 전에 선생님께 알리고, Dashboard → <strong>결제</strong> · <strong>지출</strong> 화면에서 무엇이 연결되었는지 함께 확인하세요.</p>
-</blockquote>
+<p>친구에게 주소를 보내 누가 더 높은 점수를 받는지 겨뤄 보세요. (기록은 각자 브라우저에 따로 저장됩니다.)</p>
 <h2 id="확인">확인</h2>
 <ul>
-<li class="chk">☐ 비율 제한 화면에서 내 등급(무료 등급)을 확인했다.</li>
-<li class="chk">☐ 이 앱이 쓰는 모델의 RPM · RPD 숫자를 찾았다.</li>
+<li class="chk">☐ 게임의 Render 서비스가 Static Site · Live 다.</li>
+<li class="chk">☐ <code>onrender.com</code> 주소에서 키 없이 플레이된다.</li>
+<li class="chk">☐ 고친 게임을 다시 올리면 Auto-Deploy 로 사이트가 바뀐다.</li>
 </ul>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
-<li>RPM 과 RPD 는 각각 무엇을 세나요?</li>
-<li>이 교안을 만든 날 Gemini 4 Hydrogen 의 무료 RPD 는 몇이었나요? 이 숫자를 넘으면 앱에 어떤 일이 생기나요?</li>
-<li>무료 등급에서 Gemini 4 Neon 의 한도가 0 이라는 것은 무슨 뜻인가요?</li>
-<li>이 교안에서 요금이 생길 수 있는 일은 무엇이었고, 그래서 어디서 멈추었나요?</li>
-</ol><nav class="pager"><a href="ch06.html"><small>← 이전</small>6장. 저장 · 공유 · 게시 · 내보내기</a><a class="next" href="ch08.html"><small>다음 →</small>8장. 배포 준비: 서버 없는 앱으로 바꾸기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<li>게임을 배포할 때 보낸 프롬프트 8 은 4장의 어느 프롬프트와 같나요?</li>
+<li>Build Command 에 <code>yarn ...</code> 이 들어 있으면 어떻게 하나요?</li>
+<li>게임을 고친 뒤 사이트에 반영하는 순서를 말해 보세요.</li>
+<li>다시 올렸는데 사이트가 예전 그대로이면 무엇을 해 보나요?</li>
+</ol><nav class="pager"><a href="ch06.html"><small>← 이전</small>6장. 앱 ② 고양이 게임 만들기</a><a class="next" href="ch08.html"><small>다음 →</small>8장. 이제 내 앱을 만들어 보세요</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
 <script>
 document.querySelectorAll('pre code').forEach(function(el){
   var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';

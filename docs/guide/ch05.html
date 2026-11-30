@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5장. 코드 들여다보기 - Google AI Studio 앱 만들기</title>
+<title>5장. Render 로 배포하고 휴대폰으로 열기 - Google AI Studio 앱 만들기</title>
 <meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
-<meta property="og:title" content="5장. 코드 들여다보기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<meta property="og:title" content="5장. Render 로 배포하고 휴대폰으로 열기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
 :root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
@@ -66,140 +66,153 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
 <a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
 <a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
-<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html" class=on>5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html" selected>5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="5장-코드-들여다보기">5장. 코드 들여다보기</h1>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 시작하기 전에</a><a href="ch01.html">1장. AI Studio 처음 열기</a><a href="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a href="ch03.html">3장. 말로 고치고 기능 더하기</a><a href="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</a><a href="ch05.html" class=on>5장. Render 로 배포하고 휴대폰으로 열기</a><a href="ch06.html">6장. 앱 ② 고양이 게임 만들기</a><a href="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</a><a href="ch08.html">8장. 이제 내 앱을 만들어 보세요</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 시작하기 전에</option><option value="ch01.html">1장. AI Studio 처음 열기</option><option value="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</option><option value="ch03.html">3장. 말로 고치고 기능 더하기</option><option value="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</option><option value="ch05.html" selected>5장. Render 로 배포하고 휴대폰으로 열기</option><option value="ch06.html">6장. 앱 ② 고양이 게임 만들기</option><option value="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</option><option value="ch08.html">8장. 이제 내 앱을 만들어 보세요</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="5장-render-로-배포하고-휴대폰으로-열기">5장. Render 로 배포하고 휴대폰으로 열기</h1>
 <blockquote class="note">
-<p><strong>이 장 한눈에</strong> — 할 일: 코드 화면에서 파일 구조 · API 키 위치 · 앱 속 프롬프트를 찾는다 · 걸리는 시간: 15분 · <strong>다 되면</strong>: server.ts 에서 GEMINI_API_KEY 와 model 줄을 찾았다</p>
+<p><strong>이 장 한눈에</strong> — 할 일: Render 에 Static Site 를 만들어 내 앱의 인터넷 주소를 얻는다 · 걸리는 시간: 20분 (주소가 열리기까지 몇 분 기다릴 수 있음) · <strong>다 되면</strong>: <code>https://lunch-roulette-○○○○.onrender.com</code> 을 휴대폰으로 열어 룰렛을 돌린다</p>
 </blockquote>
-<h2 id="개념-코드를-다-읽을-필요는-없다">개념: 코드를 다 읽을 필요는 없다</h2>
-<p>Build 로 만든 앱도 결국 <strong>보통의 웹 앱 코드</strong>입니다. 다 이해할 필요는 없지만, 아래 세 가지만 알아 두면 앱을 고치고 지키는 데 큰 도움이 됩니다.</p>
+<h2 id="생각해-보기-render-가-해-주는-일">생각해 보기: Render 가 해 주는 일</h2>
+<p>GitHub 저장소에는 앱의 <strong>재료(코드)</strong> 가 들어 있습니다. 브라우저가 바로 열 수 있는 <strong>완성품</strong>으로 만드는 일을 <strong>빌드(build)</strong> 라고 합니다. Render 는 이 일을 대신 해 줍니다.</p>
 <ol>
-<li><strong>파일이 어떻게 나뉘어 있나</strong> (화면 파일 · 서버 파일)</li>
-<li><strong>API 키가 어디에 있나</strong> (보안)</li>
-<li><strong>앱이 Gemini 에게 무엇을 물어보나</strong> (앱 안의 프롬프트)</li>
+<li>GitHub 저장소에서 파일을 가져온다</li>
+<li><strong>빌드</strong>한다 (<code>npm install &amp;&amp; npm run build</code> → 완성품이 <code>dist</code> 폴더에 생김)</li>
+<li><code>dist</code> 폴더를 인터넷 주소(<code>https://이름.onrender.com</code>)에 올린다</li>
 </ol>
-<h2 id="따라-하기-1-코드-화면-열기">따라 하기 1: 코드 화면 열기</h2>
-<p><strong>1단계.</strong> 미리보기 위쪽 <strong>Preview 옆 <code>&lt; &gt;</code> 버튼</strong>을 누릅니다. 화면이 <strong>Code</strong> 로 바뀌고 왼쪽에 파일 목록(File explorer), 오른쪽에 코드가 나옵니다.</p>
-<figure><a href="../images/19_code_view.jpg" target="_blank"><img src="../images/19_code_view.jpg" alt="Code 화면. 왼쪽이 파일 목록, 오른쪽이 고른 파일의 코드" loading="lazy"></a><figcaption>Code 화면. 왼쪽이 파일 목록, 오른쪽이 고른 파일의 코드</figcaption></figure>
-<p>파일이 많아 보이지만 역할로 묶으면 단순합니다.</p>
+<p>우리는 Render 에게 <strong>"어느 저장소를, 어떤 명령으로 빌드해서, 어느 폴더를 올릴지"</strong> 만 알려 주면 됩니다.</p>
+<h2 id="따라-하기-1-render-가입-로그인">따라 하기 1: Render 가입 · 로그인</h2>
+<p><strong>1단계.</strong> <strong>render.com</strong> 에 들어가 오른쪽 위 <strong>Get Started</strong> (또는 Sign In)를 누르고, <strong>GitHub 로 가입(GitHub)</strong> 을 고릅니다. GitHub 화면에서 Render 에 <strong>권한을 허락(Authorize)</strong> 하는 창이 나오면 내용을 읽고 <strong>본인이 직접</strong> 누릅니다.</p>
+<blockquote class="note">
+<p>이 교안을 만든 계정은 이미 Render 와 GitHub 가 연결되어 있어서, <strong>처음 가입 · 권한 허락 화면은 캡처하지 못했습니다.</strong> 화면에 나오는 안내를 따라가면 됩니다. 가입할 때 카드 정보는 넣지 않습니다.</p>
+</blockquote>
+<p><strong>2단계.</strong> 가입하면 <strong>대시보드</strong>(Dashboard)가 나옵니다. 오른쪽 위 <strong>+ New</strong> 를 누릅니다.</p>
+<figure><a href="../images/r25_render_dashboard.jpg" target="_blank"><img src="../images/r25_render_dashboard.jpg" alt="Render 대시보드. 오른쪽 위 + New 를 누른다 (왼쪽 위 작업 공간 이름은 가림)" loading="lazy"></a><figcaption>Render 대시보드. 오른쪽 위 + New 를 누른다 (왼쪽 위 작업 공간 이름은 가림)</figcaption></figure>
+<p><strong>3단계.</strong> 메뉴 맨 위 <strong>Static Site</strong> 를 고릅니다.</p>
+<figure><a href="../images/r26_render_new_menu.jpg" target="_blank"><img src="../images/r26_render_new_menu.jpg" alt="New 메뉴. 맨 위 Static Site" loading="lazy"></a><figcaption>New 메뉴. 맨 위 Static Site</figcaption></figure>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>파일</th>
-<th>하는 일</th>
-<th>비유</th>
+<th>메뉴</th>
+<th>뜻</th>
+<th>우리 앱에</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>src/App.tsx</code></td>
-<td>앱 전체 화면을 묶는 뼈대</td>
-<td>건물 설계도</td>
+<td><strong>Static Site</strong></td>
+<td>완성된 HTML · 그림 · JS 파일만 올린다. <strong>서버 없음 · 무료</strong></td>
+<td><strong>맞음</strong> (키 · 서버 없는 앱)</td>
 </tr>
 <tr>
-<td><code>src/components/PlannerForm.tsx</code></td>
-<td>왼쪽 <strong>여행 조건 입력</strong> 칸</td>
-<td>주문서</td>
-</tr>
-<tr>
-<td><code>src/components/ItineraryView.tsx</code></td>
-<td>오른쪽 <strong>일정 카드</strong> 화면 (4장에서 고친 파일)</td>
-<td>영수증</td>
-</tr>
-<tr>
-<td><code>src/types/itinerary.ts</code></td>
-<td>일정 데이터의 모양(도시 · 요약 · 일차 · 장소 ...) 약속</td>
-<td>칸 이름표</td>
-</tr>
-<tr>
-<td><code>src/index.css</code></td>
-<td>색 · 글꼴 · 간격</td>
-<td>인테리어</td>
-</tr>
-<tr>
-<td><strong><code>server.ts</code></strong></td>
-<td><strong>앱의 서버.</strong> 화면에서 받은 조건으로 Gemini 에게 질문하고 답을 돌려준다</td>
-<td>주방</td>
-</tr>
-<tr>
-<td><code>package.json</code> · <code>vite.config.ts</code> · <code>tsconfig.json</code></td>
-<td>앱을 실행 · 빌드하는 설정</td>
-<td>가게 운영 규칙</td>
-</tr>
-<tr>
-<td><code>.env.example</code></td>
-<td>비밀 값(API 키) 이름만 적어 둔 <strong>견본</strong></td>
-<td>금고 사용 설명서</td>
+<td>Web Service</td>
+<td>서버 프로그램을 계속 켜 둔다</td>
+<td>서버가 있는 앱용. 이 교안에서는 쓰지 않음</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>.tsx</code> · <code>.ts</code> 는 <strong>TypeScript</strong>(자바스크립트에 '자료 모양 약속' 을 더한 말) 파일이고, 화면은 <strong>React</strong> 로 만들어져 있습니다. 이 교안에서는 이름만 알아 두면 됩니다.</p>
-<h2 id="따라-하기-2-api-키는-어디에-있나">따라 하기 2: API 키는 어디에 있나</h2>
-<p><strong>2단계.</strong> 파일 목록에서 <strong>server.ts</strong> 를 누릅니다. 25~29줄을 봅니다.</p>
-<figure><a href="../images/20_server_key.jpg" target="_blank"><img src="../images/20_server_key.jpg" alt="server.ts 의 getGeminiClient. API 키를 코드에 쓰지 않고 process.env.GEMINI_API_KEY 에서 읽는다" loading="lazy"></a><figcaption>server.ts 의 getGeminiClient. API 키를 코드에 쓰지 않고 process.env.GEMINI_API_KEY 에서 읽는다</figcaption></figure>
-<pre><code class="language-javascript">function getGeminiClient() {
-  // WARNING: Do not share code with API keys.  (AI Studio 가 보여 주는 경고: API 키가 든 코드는 공유하지 말 것)
-  const apiKey = process.env.GEMINI_API_KEY?.trim();  // 키를 코드가 아니라 '환경 변수' 라는 비밀 칸에서 읽는다
-  if (!apiKey) {           // 비밀 칸이 비어 있으면
-    return null;           //   Gemini 를 부르지 않고 멈춘다 (키 없이 실행해도 터지지 않게)
-  }
-  return new GoogleGenAI({ apiKey, ... });  // 키를 넣어 Gemini 와 이야기할 준비를 한다
-}
-</code></pre>
-<p><strong>왜 이렇게 하나요?</strong> API 키는 <strong>내 계정으로 Gemini 를 쓰는 비밀번호</strong>입니다. 코드에 키를 직접 적으면, 코드를 공유하거나 GitHub 에 올리는 순간 남이 내 한도와 요금을 쓸 수 있습니다. 그래서 Gemini 는</p>
+<h2 id="따라-하기-2-저장소-고르고-설정하기">따라 하기 2: 저장소 고르고 설정하기</h2>
+<p><strong>4단계.</strong> <strong>Git Provider</strong> 목록에서 <code>내아이디 / lunch-roulette</code> 를 누릅니다. 방금 만든 저장소라 맨 위에 있습니다.</p>
+<figure><a href="../images/r27_render_pick_repo.jpg" target="_blank"><img src="../images/r27_render_pick_repo.jpg" alt="저장소 고르기. 맨 위 lunch-roulette (seconds ago = 방금)" loading="lazy"></a><figcaption>저장소 고르기. 맨 위 lunch-roulette (seconds ago = 방금)</figcaption></figure>
+<blockquote class="note">
+<p><strong>목록에 저장소가 없으면</strong> : 오른쪽 <strong>Credentials</strong> 를 눌러 GitHub 를 연결하거나, 처음 연결할 때 'Only select repositories(고른 저장소만)' 를 골랐다면 새 저장소도 허락해 주어야 합니다.</p>
+</blockquote>
+<p><strong>5단계.</strong> 설정 화면이 나옵니다. 위쪽 <strong>Name</strong>(이름)과 <strong>Branch</strong>(main)는 그대로 둡니다.</p>
+<figure><a href="../images/r28_render_form_top.jpg" target="_blank"><img src="../images/r28_render_form_top.jpg" alt="설정 화면 위쪽. Name 은 lunch-roulette, Branch 는 main, Build Command 는 이미 채워져 있다" loading="lazy"></a><figcaption>설정 화면 위쪽. Name 은 lunch-roulette, Branch 는 main, Build Command 는 이미 채워져 있다</figcaption></figure>
+<p><strong>6단계.</strong> 아래 두 칸을 확인하고 채웁니다. <strong>Publish Directory</strong> 에 <code>dist</code> 를 칩니다.</p>
+<figure><a href="../images/r29_render_build_settings.jpg" target="_blank"><img src="../images/r29_render_build_settings.jpg" alt="Build Command 와 Publish Directory" loading="lazy"></a><figcaption>Build Command 와 Publish Directory</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>넣을 값</th>
+<th>쉬운 뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>lunch-roulette</code> (자동)</td>
+<td>주소 앞부분이 된다</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>main</code> (자동)</td>
+<td>저장소의 어느 가지를 쓸지. 그대로</td>
+</tr>
+<tr>
+<td><strong>Build Command</strong></td>
+<td><strong><code>npm install &amp;&amp; npm run build</code></strong></td>
+<td>"부품을 받고(install), 완성품을 만들어라(build)". 이 교안에서는 <strong>저절로 채워져</strong> 있었다. 다른 글(예: <code>yarn ...</code>)이 들어 있으면 지우고 이 글로 바꾼다</td>
+</tr>
+<tr>
+<td><strong>Publish Directory</strong></td>
+<td><strong><code>dist</code></strong></td>
+<td>완성품이 생기는 폴더 이름. <strong>비어 있으니 꼭 쳐 넣는다</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>7단계.</strong> 아래로 내리면 <strong>Environment Variables</strong>(환경 변수) 칸이 있습니다. API 키 같은 비밀 값을 넣는 곳인데, <strong>우리 앱은 키가 없으니 비워 둡니다.</strong> 맨 아래 <strong>Deploy Static Site</strong> 를 누릅니다.</p>
+<figure><a href="../images/r30_render_deploy_btn.jpg" target="_blank"><img src="../images/r30_render_deploy_btn.jpg" alt="환경 변수는 비워 두고 맨 아래 Deploy Static Site" loading="lazy"></a><figcaption>환경 변수는 비워 두고 맨 아래 Deploy Static Site</figcaption></figure>
+<blockquote class="note">
+<p>이 교안을 만들 때 Static Site 를 만들며 <strong>요금제 고르기나 카드 입력 화면은 나오지 않았습니다.</strong></p>
+</blockquote>
+<h2 id="따라-하기-3-배포-지켜보기">따라 하기 3: 배포 지켜보기</h2>
+<p><strong>8단계.</strong> 화면이 바뀌고 STATUS 가 <strong>Building...</strong>(빌드하는 중)이 됩니다. 아래 검은 글씨 칸(로그)에 Render 가 하는 일이 흘러갑니다.</p>
+<figure><a href="../images/r31_render_building.jpg" target="_blank"><img src="../images/r31_render_building.jpg" alt="빌드 시작. STATUS: Building, TRIGGER: First Deploy(첫 배포)" loading="lazy"></a><figcaption>빌드 시작. STATUS: Building, TRIGGER: First Deploy(첫 배포)</figcaption></figure>
+<p><strong>9단계.</strong> 로그 끝에 <strong>"Your site is live 🎉"</strong>(사이트가 열렸습니다) 가 나오고, STATUS 가 <strong>Deploy succeeded | Live</strong> 로 바뀌면 성공입니다. 이 교안에서는 <strong>18.6초</strong> 걸렸습니다.</p>
+<figure><a href="../images/r32_render_live_log.jpg" target="_blank"><img src="../images/r32_render_live_log.jpg" alt="배포 성공. STATUS: Deploy succeeded | Live, 로그 끝 'Your site is live'" loading="lazy"></a><figcaption>배포 성공. STATUS: Deploy succeeded | Live, 로그 끝 'Your site is live'</figcaption></figure>
+<blockquote class="note">
+<p>로그 중간의 노란 경고(<code>Your Vite config uses features ...</code>)는 "다음 버전에서 설정 방식이 바뀐다" 는 안내일 뿐입니다. <strong>배포가 성공했으면 무시해도 됩니다.</strong></p>
+<p>STATUS 가 계속 Building... 으로 멈춰 보이면 페이지를 <strong>새로 고침(F5)</strong> 해 보세요. 화면만 늦게 바뀌는 경우가 있습니다.</p>
+</blockquote>
+<h2 id="따라-하기-4-내-주소-찾아서-열기">따라 하기 4: 내 주소 찾아서 열기</h2>
+<p><strong>10단계.</strong> 왼쪽 위 서비스 이름(<strong>lunch-roulette</strong>)을 누르면 서비스 첫 화면에 <strong>보라색 주소</strong>가 있습니다.</p>
+<figure><a href="../images/r33_render_service.jpg" target="_blank"><img src="../images/r33_render_service.jpg" alt="서비스 첫 화면. 보라색 주소 https://lunch-roulette-ccyq.onrender.com 과 초록 Live" loading="lazy"></a><figcaption>서비스 첫 화면. 보라색 주소 https://lunch-roulette-ccyq.onrender.com 과 초록 Live</figcaption></figure>
+<blockquote class="note">
+<p><strong>주소 끝에 이상한 글자가 붙었어요 (<code>-ccyq</code>)</strong> : 이름 <code>lunch-roulette</code> 을 이미 다른 사람이 써서, Render 가 뒤에 글자를 붙여 겹치지 않게 한 것입니다. 정상입니다. 여러분 주소는 다른 글자일 수 있습니다.</p>
+</blockquote>
+<p><strong>11단계.</strong> 주소를 누릅니다. 내 룰렛이 인터넷에 열렸습니다! <strong>키를 넣는 칸도 없고, 바로 돌릴 수 있습니다.</strong></p>
+<figure><a href="../images/r34_site_open.jpg" target="_blank"><img src="../images/r34_site_open.jpg" alt="배포된 룰렛 https://lunch-roulette-ccyq.onrender.com (교안 작성 때 만든 주소)" loading="lazy"></a><figcaption>배포된 룰렛 https://lunch-roulette-ccyq.onrender.com (교안 작성 때 만든 주소)</figcaption></figure>
+<blockquote class="note">
+<p><strong>"Not Found" 나 빈 화면이 나와요</strong> : 이 교안을 만들 때 <strong>첫 배포 직후 약 5분 동안은 Not Found</strong> 가 나오다가 그 뒤에 열렸습니다. 새 주소가 인터넷에 퍼지는 데 시간이 걸리기 때문입니다. <strong>5분쯤 기다렸다가 새로 고침</strong>해 보세요. 10분이 지나도 안 되면 부록 A-7 을 보세요.</p>
+</blockquote>
+<p><strong>12단계.</strong> 간식 탭으로 바꿔 돌려 봅니다. AI Studio 미리보기와 똑같이 움직입니다.</p>
+<figure><a href="../images/r35_site_snack.jpg" target="_blank"><img src="../images/r35_site_snack.jpg" alt="배포된 사이트에서 간식 탭을 돌린 결과 &quot;오늘 간식은 와플!&quot;" loading="lazy"></a><figcaption>배포된 사이트에서 간식 탭을 돌린 결과 &quot;오늘 간식은 와플!&quot;</figcaption></figure>
+<blockquote class="note">
+<p><strong>정말 Gemini 를 안 부를까?</strong> 이 교안을 만들 때 배포된 룰렛을 열고 돌리며 브라우저가 주고받는 요청을 모두 기록해 보았습니다. 사이트 파일과 <strong>글꼴 파일(fonts.googleapis.com · fonts.gstatic.com)</strong> 만 받았고, <strong>Gemini 로 가는 요청은 하나도 없었습니다.</strong> 그래서 몇 명이 써도 키도, 비용도 필요 없습니다.</p>
+</blockquote>
+<h2 id="따라-하기-5-휴대폰으로-열기-친구에게-보내기">따라 하기 5: 휴대폰으로 열기 · 친구에게 보내기</h2>
+<p><strong>13단계.</strong> 주소를 휴대폰으로 보냅니다. 카카오톡 <strong>'나와의 채팅'</strong> 에 주소를 붙여 보내 두면 편합니다. 휴대폰에서 주소를 누르면 화면 폭에 맞춰 룰렛이 세로로 놓입니다.</p>
+<figure><a href="../images/r36_site_mobile.jpg" target="_blank"><img src="../images/r36_site_mobile.jpg" alt="휴대폰 폭에서 본 룰렛. 위에 탭, 가운데 룰렛, 아래 돌리기 버튼" loading="lazy"></a><figcaption>휴대폰 폭에서 본 룰렛. 위에 탭, 가운데 룰렛, 아래 돌리기 버튼</figcaption></figure>
+<blockquote class="note">
+<p>바꾼 메뉴 · 최근 기록은 <strong>각자의 브라우저에만</strong> 저장됩니다. 내가 PC 에서 마라탕을 넣어도 친구 휴대폰 룰렛에는 생기지 않습니다. (서버가 없어서 서로 나눠 쓰는 저장소가 없기 때문)</p>
+</blockquote>
+<h2 id="앱을-고친-뒤-다시-배포하려면">앱을 고친 뒤 다시 배포하려면</h2>
+<ol>
+<li>AI Studio 에서 고친다 (3장처럼 대화로)</li>
+<li>Export → <strong>Download as .zip file</strong> → 새 zip 압축 풀기 (파일 이름 끝 <code>(1)</code> 이 붙은 <strong>가장 새 파일</strong>인지 확인)</li>
+<li>GitHub 저장소 → <strong>Add file → Upload files</strong> → 폴더 안의 것들을 끌어다 놓기 → <strong>Commit changes</strong> (이름이 같은 파일은 새 것으로 바뀝니다)</li>
+<li>Render 가 새 커밋을 보고 <strong>저절로 다시 배포</strong>합니다 (TRIGGER 가 <strong>Auto-Deploy</strong> 로 표시). 몇십 초 뒤 사이트에서 <code>Ctrl</code> + <code>F5</code> 로 새로 고침</li>
+</ol>
+<p>7장에서 고양이 게임으로 이 과정을 직접 해 봅니다.</p>
+<h2 id="무료-static-site-에-대해">무료 Static Site 에 대해</h2>
 <ul>
-<li>키를 <strong>서버(server.ts)</strong> 쪽에만 두고 (화면 파일에는 없음)</li>
-<li>그것도 코드가 아닌 <strong>환경 변수 <code>GEMINI_API_KEY</code></strong> 에서 읽게 만들었습니다.</li>
-<li>미리보기에서는 AI Studio 가 이 값을 알아서 채워 주기 때문에 <strong>우리가 키를 넣을 필요가 없었습니다.</strong></li>
+<li>이 교안을 만들 때 Static Site 는 <strong>요금 없이</strong> 만들어졌고, 카드 정보를 묻지 않았습니다. 무료로 쓸 수 있는 범위(전송량 등)는 Render 의 요금 안내 페이지에서 확인하세요.</li>
+<li>다 쓴 사이트는 서비스 화면 <strong>Settings → 맨 아래 Delete</strong> 로 지울 수 있습니다.</li>
 </ul>
-<blockquote class="note">
-<p><strong>절대 하지 말 것</strong> : 채팅 창에 "내 API 키는 AIza... 야, 코드에 넣어 줘" 처럼 <strong>키를 직접 붙여 넣지 마세요.</strong> 키가 대화 기록과 코드에 남습니다. 6장의 내보내기로 내 컴퓨터에서 실행할 때는 <code>.env.example</code> 을 본떠 <code>.env</code> 파일을 만들고 거기에만 넣습니다.</p>
-</blockquote>
-<h2 id="따라-하기-3-앱이-gemini-에게-묻는-말-찾기">따라 하기 3: 앱이 Gemini 에게 묻는 말 찾기</h2>
-<p><strong>3단계.</strong> 코드 칸을 한 번 누르고 <code>Ctrl</code> + <code>F</code> 를 눌러 검색 칸에 <code>model:</code> 을 입력하고 <code>Enter</code> 를 누릅니다. 134줄 근처로 이동합니다.</p>
-<figure><a href="../images/21_server_prompt.jpg" target="_blank"><img src="../images/21_server_prompt.jpg" alt="server.ts 의 앱 속 프롬프트(113~129줄)와 사용하는 모델 이름(134줄)" loading="lazy"></a><figcaption>server.ts 의 앱 속 프롬프트(113~129줄)와 사용하는 모델 이름(134줄)</figcaption></figure>
-<p>여기가 2장의 프롬프트로 Gemini 가 <strong>스스로 써 넣은 '앱 속 프롬프트'</strong> 입니다. 사용자가 고른 조건이 <code>${city}</code> 같은 빈칸에 들어가 Gemini 에게 보내집니다. 주요 부분을 풀어 보면 이렇습니다.</p>
-<pre><code class="language-javascript">const prompt = [
-  `여행지: ${city}`,                   // 사용자가 고른 도시가 ${city} 자리에 들어간다
-  `여행 기간: ${days}일`,               // 고른 일수
-  `선호 스타일: ${styles.join(', ')}`,  // 여러 개 고른 스타일을 쉼표로 이어 붙인다 (예: 맛집, 자연)
-  '규칙:',
-  `1. 정확히 ${days}일치(1일차~${days}일차) 일정을 생성하세요.`,   // 일수를 틀리지 않게 못 박는다
-  '2. 하루마다 반드시 &quot;오전&quot;, &quot;오후&quot;, &quot;저녁&quot; 순서로 3개 장소를 추천하세요.',  // 카드 세 장 모양을 지키게
-  '4. placeName에는 실제 존재하는 대표적인 장소나 상권·식당명을 쓰고, ...',  // 지어낸 장소를 줄이려는 부탁
-  '6. estimatedCost는 한국 원화(예: &quot;약 18,000원&quot;, &quot;무료&quot;) 기준으로 1인 예상 비용을 표기하세요.',
-  // (3 · 5 · 7 · 8번 규칙은 생략: 스타일 고르게 · 설명 길이 · 팁 길이 · 한국어로)
-].join('\n');                          // 여러 줄을 하나의 글로 합친다
-
-ai.models.generateContent({
-  model: 'gemini-4-hydrogen',          // 앱 안에서 쓰는 모델. 7장의 한도표에서 이 모델의 한도를 본다
-  contents: prompt,                    // 위에서 만든 질문
-  config: {
-    systemInstruction: '당신은 동선과 예산을 꼼꼼하게 설계하는 베테랑 한국인 여행 플래너입니다. ...',
-                                       // Gemini 의 '역할' 을 정해 말투와 기준을 맞춘다
-    responseMimeType: 'application/json',  // 답을 글이 아니라 JSON(정해진 칸이 있는 데이터)으로 받는다
-    responseSchema: { ... },           // JSON 칸 이름과 모양(city · summary · totalEstimatedCost ...)을 정해 준다
-  },
-});
-</code></pre>
-<p><strong>왜 JSON 과 스키마(responseSchema)를 쓰나요?</strong> 카드 화면은 '장소 이름 칸', '비용 칸' 처럼 정해진 칸에 글을 넣어 그립니다. Gemini 가 자유롭게 글로 답하면 어디가 장소 이름인지 화면이 알 수 없습니다. 그래서 <strong>답의 모양을 미리 정해 주고</strong> 그 모양으로만 답하게 한 것입니다. 3장에서 매번 일정 내용은 달라도 <strong>카드 모양은 늘 같았던</strong> 까닭이 이것입니다.</p>
-<blockquote class="note">
-<p><strong>알아 두기</strong> : 3장 '확인' 에서 본 것처럼, 규칙 4번에 "실제 존재하는 장소" 라고 써 두어도 AI 가 두 가게를 섞어 쓰는 일은 생깁니다. <strong>프롬프트 규칙은 실수를 줄일 뿐 없애지는 못합니다.</strong> 그래서 4장의 지도 버튼과 안내 문구가 필요합니다.</p>
-</blockquote>
-<p>검색 칸은 <code>Esc</code> 로 닫습니다. 코드 줄을 누르면 채팅 입력 칸 위에 <strong><code>/server.ts #134</code></strong> 같은 꼬리표가 붙을 수 있습니다. "이 줄이 무슨 뜻이야?" 처럼 그 줄에 대해 물어볼 때 쓰는 것이니, 필요 없으면 꼬리표의 X 를 눌러 지웁니다.</p>
 <h2 id="확인">확인</h2>
 <ul>
-<li class="chk">☐ Preview ↔ Code 화면을 오갈 수 있다.</li>
-<li class="chk">☐ server.ts 에서 <code>process.env.GEMINI_API_KEY</code> 를 찾았다.</li>
-<li class="chk">☐ server.ts 에서 <code>model: 'gemini-...'</code> 줄과 앱 속 프롬프트를 찾았다.</li>
+<li class="chk">☐ Render 서비스가 <strong>Static Site</strong> 이고 STATUS 가 Live 다.</li>
+<li class="chk">☐ Build Command 는 <code>npm install &amp;&amp; npm run build</code>, Publish Directory 는 <code>dist</code> 다.</li>
+<li class="chk">☐ 내 <code>onrender.com</code> 주소에서 키 없이 룰렛이 돈다.</li>
+<li class="chk">☐ 휴대폰에서도 열린다.</li>
 </ul>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
-<li>일정 카드 화면을 그리는 파일과, Gemini 에게 질문을 보내는 파일은 각각 무엇인가요?</li>
-<li>API 키를 코드에 직접 쓰지 않고 환경 변수에서 읽는 까닭은 무엇인가요?</li>
-<li>미리보기에서 우리가 API 키를 넣지 않았는데도 앱이 Gemini 를 부를 수 있었던 까닭은 무엇인가요?</li>
-<li><code>responseMimeType: 'application/json'</code> 과 <code>responseSchema</code> 를 쓰면 무엇이 좋아지나요?</li>
-<li>앱 안에서 쓰는 모델 이름은 무엇이었나요? 이 이름을 알아야 하는 까닭은 무엇인가요?</li>
-</ol><nav class="pager"><a href="ch04.html"><small>← 이전</small>4장. 대화로 기능 더하기 · 되돌리기</a><a class="next" href="ch06.html"><small>다음 →</small>6장. 저장 · 공유 · 게시 · 내보내기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<li>Render 가 해 주는 세 가지 일은 무엇인가요?</li>
+<li>Publish Directory 에 <code>dist</code> 를 넣는 까닭은 무엇인가요?</li>
+<li>Environment Variables(환경 변수) 칸을 비워 두어도 되는 까닭은 무엇인가요?</li>
+<li>배포 직후 주소가 Not Found 이면 먼저 어떻게 하나요?</li>
+<li>내가 바꾼 메뉴가 친구 휴대폰에는 보이지 않는 까닭은 무엇인가요?</li>
+</ol><nav class="pager"><a href="ch04.html"><small>← 이전</small>4장. 배포 준비하고 GitHub 에 올리기</a><a class="next" href="ch06.html"><small>다음 →</small>6장. 앱 ② 고양이 게임 만들기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
 <script>
 document.querySelectorAll('pre code').forEach(function(el){
   var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';

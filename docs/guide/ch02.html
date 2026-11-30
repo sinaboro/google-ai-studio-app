@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2장. 프롬프트로 앱 만들기 - Google AI Studio 앱 만들기</title>
+<title>2장. 앱 ① 점심 메뉴 룰렛 만들기 - Google AI Studio 앱 만들기</title>
 <meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
-<meta property="og:title" content="2장. 프롬프트로 앱 만들기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<meta property="og:title" content="2장. 앱 ① 점심 메뉴 룰렛 만들기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
 :root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
@@ -66,116 +66,142 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
 <a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
 <a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
-<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html" class=on>2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html" selected>2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="2장-프롬프트로-앱-만들기">2장. 프롬프트로 앱 만들기</h1>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 시작하기 전에</a><a href="ch01.html">1장. AI Studio 처음 열기</a><a href="ch02.html" class=on>2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a href="ch03.html">3장. 말로 고치고 기능 더하기</a><a href="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</a><a href="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</a><a href="ch06.html">6장. 앱 ② 고양이 게임 만들기</a><a href="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</a><a href="ch08.html">8장. 이제 내 앱을 만들어 보세요</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 시작하기 전에</option><option value="ch01.html">1장. AI Studio 처음 열기</option><option value="ch02.html" selected>2장. 앱 ① 점심 메뉴 룰렛 만들기</option><option value="ch03.html">3장. 말로 고치고 기능 더하기</option><option value="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</option><option value="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</option><option value="ch06.html">6장. 앱 ② 고양이 게임 만들기</option><option value="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</option><option value="ch08.html">8장. 이제 내 앱을 만들어 보세요</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="2장-앱-①-점심-메뉴-룰렛-만들기">2장. 앱 ① 점심 메뉴 룰렛 만들기</h1>
 <blockquote class="note">
-<p><strong>이 장 한눈에</strong> — 할 일: 프롬프트 한 번으로 여행 일정 도우미 앱을 만든다 (프롬프트 1) · 걸리는 시간: 15분 (만드는 데 약 3분 기다림) · <strong>다 되면</strong>: 오른쪽 미리보기에 '맞춤 여행 일정 플래너' 가 보인다</p>
+<p><strong>이 장 한눈에</strong> — 할 일: 프롬프트 한 번으로 '오늘 뭐 먹지?' 룰렛 앱을 만들고 돌려 본다 (프롬프트 1) · 걸리는 시간: 15분 (만드는 데 약 2분 기다림) · <strong>다 되면</strong>: 미리보기에서 룰렛이 돌아가고 "오늘 점심은 ○○!" 이 나온다</p>
 </blockquote>
-<h2 id="개념-좋은-앱-프롬프트의-네-가지">개념: 좋은 앱 프롬프트의 네 가지</h2>
-<p>Build 에 보내는 프롬프트는 <strong>"가게 주인에게 주문서 쓰기"</strong> 와 비슷합니다. 대충 "여행 앱 만들어 줘" 라고 해도 앱은 나오지만, 무엇이 나올지 알 수 없습니다. 아래 네 가지를 넣으면 원하는 앱에 훨씬 가까워집니다.</p>
+<h2 id="생각해-보기-ai-에게-주문서-쓰기">생각해 보기: AI 에게 주문서 쓰기</h2>
+<p>AI 에게 "룰렛 앱 만들어 줘" 한 줄만 보내도 앱은 나옵니다. 하지만 무엇이 나올지 알 수 없습니다. 식당에서 "밥 주세요" 보다 "김치찌개 하나, 덜 맵게요" 라고 해야 원하는 음식이 나오는 것과 같습니다.</p>
+<p>앱 주문서(프롬프트)에는 이 네 가지를 넣으면 좋습니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th>넣을 것</th>
-<th>예</th>
-<th>왜 넣나요</th>
+<th>이번 앱에서는</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>① 무슨 앱인가</td>
-<td>여행 일정 짜기 도우미 웹 앱</td>
-<td>앱의 큰 그림. 이게 없으면 Gemini 가 주제부터 짐작한다</td>
+<td>① <strong>무슨 앱인가</strong></td>
+<td>점심 메뉴 룰렛 웹 앱</td>
 </tr>
 <tr>
-<td>② 무엇을 입력받나</td>
-<td>도시 · 기간 · 스타일 · 예산</td>
-<td>입력 칸이 정해져야 화면(폼)을 만들 수 있다</td>
+<td>② <strong>화면에 무엇이 있나</strong></td>
+<td>메뉴 8개가 든 동그란 룰렛</td>
 </tr>
 <tr>
-<td>③ 누르면 무엇이 나오나</td>
-<td>하루별 오전 · 오후 · 저녁 카드</td>
-<td>결과 모양을 정해 줘야 매번 비슷한 모양으로 나온다</td>
+<td>③ <strong>누르면 무엇이 되나</strong></td>
+<td>돌리기 → 3초 돌고 멈춤 → "오늘 점심은 ○○!"</td>
 </tr>
 <tr>
-<td>④ 지켜야 할 조건</td>
-<td>한국어로, 휴대폰에서도 보기 좋게</td>
-<td>말하지 않으면 영어 화면 · 컴퓨터 전용 화면이 나오기 쉽다</td>
+<td>④ <strong>꼭 지킬 것</strong></td>
+<td>한국어 화면 · 휴대폰에서도 잘 보이게 · <strong>AI 나 서버 쓰지 않기</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="따라-하기-프롬프트-입력하고-앱-만들기">따라 하기: 프롬프트 입력하고 앱 만들기</h2>
-<p><strong>1단계.</strong> 입력 상자를 누르고 아래 프롬프트를 그대로 입력합니다. 줄을 바꿀 때는 <strong><code>Shift</code> + <code>Enter</code></strong> 를 누르는 습관을 들이세요. 채팅 입력 칸은 대부분 그냥 <code>Enter</code> 를 '보내기' 로 쓰기 때문에, 덜 쓴 프롬프트가 보내질 수 있습니다. (메모장에 먼저 써 두고 통째로 붙여 넣어도 됩니다.)</p>
+<h2 id="따라-하기-1-프롬프트-보내기">따라 하기 1: 프롬프트 보내기</h2>
+<p><strong>1단계.</strong> 1장의 Build 화면(New app)에서 가운데 입력 칸을 누르고, 아래 <strong>프롬프트 1</strong> 을 복사해 붙여 넣습니다. (<code>Ctrl</code> + <code>V</code>)</p>
 
-<div class="prompt" id="p1"><div class="ph"><b>프롬프트 1</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">여행 일정 짜기 도우미 웹 앱을 만들어 줘.
-- 입력: 여행 도시, 여행 기간(1~5일), 여행 스타일(맛집, 자연, 박물관, 쇼핑 중 여러 개 선택), 예산(아끼기/보통/여유)
-- &#x27;일정 만들기&#x27; 버튼을 누르면 Gemini 가 하루별 일정을 오전/오후/저녁으로 나눠 카드로 보여 줘.
-- 각 장소에는 짧은 설명과 예상 비용을 붙여 줘.
-- 화면 글자는 모두 한국어로, 휴대폰에서도 보기 좋게 만들어 줘.</code></pre></div>
+<div class="prompt" id="p1"><div class="ph"><b>프롬프트 1</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">&#x27;오늘 뭐 먹지?&#x27; 점심 메뉴 룰렛 웹 앱을 만들어 줘.
+- 동그란 룰렛에 메뉴 8개(김치찌개, 돈가스, 짜장면, 비빔밥, 떡볶이, 초밥, 햄버거, 쌀국수)를 알록달록한 색으로 나눠 보여 줘.
+- &#x27;돌리기&#x27; 버튼을 누르면 룰렛이 3초 동안 빙글빙글 돌다가 멈추고, 뽑힌 메뉴를 &quot;오늘 점심은 ○○!&quot; 처럼 크게 보여 줘.
+- 화면 글자는 모두 한국어로, 휴대폰에서도 보기 좋게 만들어 줘.
+- AI(Gemini API)나 서버는 쓰지 말고, 브라우저 안에서만 돌아가게 해 줘.</code></pre></div>
 
-<p>줄마다 무엇을, 왜 썼는지 풀어 보면 이렇습니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th>줄</th>
-<th>무엇</th>
+<th>무엇을</th>
 <th>왜</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1줄</td>
-<td><strong>무슨 앱인가</strong> (①)</td>
-<td>"웹 앱" 이라고 해서 휴대폰 앱(안드로이드)이 아닌 브라우저 앱을 만들게 한다</td>
+<td>무슨 앱인가 (①)</td>
+<td>"웹 앱" 이라고 해야 브라우저에서 열리는 앱을 만든다</td>
 </tr>
 <tr>
 <td>2줄</td>
-<td><strong>입력 칸 네 개</strong> (②)</td>
-<td><code>1~5일</code> 처럼 범위를 주면 고르기 버튼으로 만들어 준다. <code>여러 개 선택</code> 이라고 해야 스타일을 둘 이상 고를 수 있다. 예산도 세 단계로 정해 줘서 자유 입력보다 고르기 쉽다</td>
+<td>화면 (②)</td>
+<td>메뉴 이름을 정해 주면 그대로 룰렛 칸에 들어간다. <strong>좋아하는 메뉴로 바꿔도 된다</strong></td>
 </tr>
 <tr>
 <td>3줄</td>
-<td><strong>버튼 이름과 결과 모양</strong> (③)</td>
-<td>버튼 글자를 '일정 만들기' 로 정했다. <code>오전/오후/저녁</code> · <code>카드</code> 를 넣어 결과가 표처럼 반듯하게 나오게 했다. <code>Gemini 가</code> 라고 써서 <strong>앱 안에서 AI 를 부르는 기능</strong>을 넣게 했다</td>
+<td>누르면 (③)</td>
+<td>버튼 이름 · 도는 시간 · 결과 문장을 정해 주면 그대로 만든다</td>
 </tr>
 <tr>
 <td>4줄</td>
-<td><strong>카드에 들어갈 내용</strong> (③)</td>
-<td>설명과 비용이 있어야 '쓸모 있는' 일정이 된다</td>
+<td>지킬 것 (④)</td>
+<td>말하지 않으면 영어 화면, 컴퓨터 전용 화면이 나오기 쉽다</td>
 </tr>
 <tr>
 <td>5줄</td>
-<td><strong>지킬 조건</strong> (④)</td>
-<td>한국어 화면 · 휴대폰 화면을 따로 요청하지 않으면 영어 · 컴퓨터 화면이 기본이 되기 쉽다</td>
+<td><strong>키 없는 앱</strong> (④)</td>
+<td><strong>가장 중요한 줄.</strong> 이 줄이 있어야 나중에 배포했을 때 키 · 비용 없이 누구나 쓸 수 있다 (0장)</td>
 </tr>
 </tbody>
 </table></div>
-<figure><a href="../images/03_prompt.jpg" target="_blank"><img src="../images/03_prompt.jpg" alt="프롬프트를 입력한 모습. 다 쓰면 오른쪽 아래 화살표(보내기)를 누른다" loading="lazy"></a><figcaption>프롬프트를 입력한 모습. 다 쓰면 오른쪽 아래 화살표(보내기)를 누른다</figcaption></figure>
-<p><strong>2단계.</strong> 오른쪽 아래 <strong>화살표(↑) 버튼</strong>을 누릅니다. 화면이 바뀌고 "Generating app — Enjoy these tips while you wait" 가 나옵니다. 왼쪽 채팅 창 아래에는 지금 하는 일이 짧게 보입니다 (예: Synthesizing, Refining the Specification, Defining the Output Schema).</p>
-<figure><a href="../images/04_generating.jpg" target="_blank"><img src="../images/04_generating.jpg" alt="만드는 중. 왼쪽 아래 'Gemini 4 Hydrogen · Running for ...' 줄에 진행 상황이 나온다" loading="lazy"></a><figcaption>만드는 중. 왼쪽 아래 'Gemini 4 Hydrogen · Running for ...' 줄에 진행 상황이 나온다</figcaption></figure>
-<p><strong>3단계.</strong> 조금 지나면 <strong>Editing files</strong> 로 바뀌고 파일 이름이 하나씩 초록 체크와 함께 늘어납니다. Gemini 가 코드 파일을 실제로 만들고 있는 것입니다.</p>
-<figure><a href="../images/05_editing_files.jpg" target="_blank"><img src="../images/05_editing_files.jpg" alt="파일을 만드는 중. metadata.json, index.html, package.json ... 이 차례로 생긴다" loading="lazy"></a><figcaption>파일을 만드는 중. metadata.json, index.html, package.json ... 이 차례로 생긴다</figcaption></figure>
 <blockquote class="note">
-<p><strong>얼마나 기다리나요?</strong> 이 교안을 만들 때는 <strong>약 3분</strong>(화면 표시 'Ran for 2m 50s') 걸렸습니다. 사람이 많은 시간에는 더 걸릴 수 있습니다. 기다리는 동안 다른 버튼을 누르지 마세요. 채팅 창 아래 동그란 정지 버튼을 누르면 만들기가 <strong>취소</strong>됩니다.</p>
+<p><strong>직접 칠 때는</strong> 줄을 바꿀 때 <code>Enter</code> 대신 <strong><code>Shift</code> + <code>Enter</code></strong> 를 누릅니다. 그냥 <code>Enter</code> 를 누르면 덜 쓴 글이 보내질 수 있습니다.</p>
 </blockquote>
-<p><strong>4단계.</strong> 다 되면 오른쪽에 앱이 나타나고, 왼쪽 채팅 창에 Gemini 가 무엇을 했는지 한국어로 정리해 줍니다. 위쪽 제목도 'Untitled' 에서 <strong>'여정노트 - AI 여행 일정 도우미'</strong> 로 바뀌었습니다. (앱 이름 '여정노트' 는 Gemini 가 스스로 지은 것입니다. 여러분 앱은 이름이 다를 수 있습니다.)</p>
-<figure><a href="../images/06_first_app.jpg" target="_blank"><img src="../images/06_first_app.jpg" alt="완성된 첫 화면. 왼쪽은 Gemini 의 정리, 오른쪽은 앱 미리보기. 위쪽 Preview / 코드(&lt; &gt;) 버튼으로 화면을 바꾼다" loading="lazy"></a><figcaption>완성된 첫 화면. 왼쪽은 Gemini 의 정리, 오른쪽은 앱 미리보기. 위쪽 Preview / 코드(&lt; &gt;) 버튼으로 화면을 바꾼다</figcaption></figure>
+<figure><a href="../images/r03_prompt.jpg" target="_blank"><img src="../images/r03_prompt.jpg" alt="프롬프트 1 을 붙여 넣은 모습. 다 넣었으면 오른쪽 아래 ↑ 버튼을 누른다" loading="lazy"></a><figcaption>프롬프트 1 을 붙여 넣은 모습. 다 넣었으면 오른쪽 아래 ↑ 버튼을 누른다</figcaption></figure>
+<p><strong>2단계.</strong> 오른쪽 아래 <strong>↑ 버튼</strong>을 누릅니다. 화면이 바뀌고 오른쪽에 <strong>"Generating app — Enjoy these tips while you wait"</strong>(앱을 만드는 중 · 기다리는 동안 팁을 보세요)가 나옵니다.</p>
+<figure><a href="../images/r04_generating.jpg" target="_blank"><img src="../images/r04_generating.jpg" alt="만드는 중. 왼쪽 아래에 'Running for 1s'(1초째 일하는 중) 처럼 시간이 올라간다" loading="lazy"></a><figcaption>만드는 중. 왼쪽 아래에 'Running for 1s'(1초째 일하는 중) 처럼 시간이 올라간다</figcaption></figure>
+<p><strong>3단계.</strong> 조금 지나면 왼쪽에 파일 이름이 하나씩 생기고 초록 ✓ 가 붙습니다. Gemini 가 앱 파일을 실제로 만들고 있는 것입니다. <strong>기다리는 동안 다른 버튼은 누르지 마세요.</strong> (입력 칸 오른쪽의 동그란 ■ 버튼을 누르면 만들기가 <strong>취소</strong>됩니다.)</p>
+<figure><a href="../images/r05_editing_files.jpg" target="_blank"><img src="../images/r05_editing_files.jpg" alt="파일이 하나씩 만들어지는 중 (metadata.json, index.html, src/index.css ...)" loading="lazy"></a><figcaption>파일이 하나씩 만들어지는 중 (metadata.json, index.html, src/index.css ...)</figcaption></figure>
+<h2 id="따라-하기-2-완성된-앱-살펴보기">따라 하기 2: 완성된 앱 살펴보기</h2>
+<p><strong>4단계.</strong> 이 교안에서는 <strong>약 2분</strong>(화면 표시 'Ran for 1m 47s') 만에 끝났습니다. 오른쪽에 룰렛 앱이 나타나고, 위쪽 제목이 'Untitled' 에서 <strong>'오늘 뭐 먹지? 점심 메뉴 룰렛'</strong> 으로 바뀝니다. 왼쪽에는 Gemini 가 무엇을 만들었는지 한국어로 정리해 줍니다.</p>
+<figure><a href="../images/r06_first_app.jpg" target="_blank"><img src="../images/r06_first_app.jpg" alt="완성! 왼쪽은 Gemini 의 정리 글, 오른쪽은 앱 미리보기(Preview)" loading="lazy"></a><figcaption>완성! 왼쪽은 Gemini 의 정리 글, 오른쪽은 앱 미리보기(Preview)</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>자리</th>
+<th>보이는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>왼쪽</td>
+<td>내가 보낸 프롬프트 · 만든 파일 목록 · Gemini 의 정리 글</td>
+</tr>
+<tr>
+<td>오른쪽 (Preview)</td>
+<td><strong>진짜로 눌러 볼 수 있는 내 앱</strong></td>
+</tr>
+<tr>
+<td>정리 글 아래 Restore</td>
+<td>이 판으로 되돌리기 (3장에서 씀)</td>
+</tr>
+<tr>
+<td>맨 아래 입력 칸</td>
+<td>고칠 점을 말하는 곳 (3장에서 씀)</td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="note">
-<p><strong>그림 속 사진에 대해</strong> : 오른쪽 큰 사진(창가의 여행 노트)은 Gemini 가 장식으로 넣은 사진입니다. 노트 표지에 'GREEK ISLANDS(그리스 섬)' 라고 쓰여 있듯 <strong>그리스 풍경</strong>이고, 고른 도시(서울 · 부산 ...)와는 상관이 없습니다. 장식이라 앱 기능에는 문제가 없지만, 4장처럼 대화로 바꿔 달라고 할 수 있습니다.</p>
+<p>AI 는 같은 프롬프트에도 매번 조금 다른 앱을 만듭니다. 내 룰렛의 색 · 글꼴 · 버튼 자리가 교안과 달라도 괜찮습니다.</p>
 </blockquote>
-<p>Gemini 의 정리 글을 읽어 보면 <strong>내가 부탁하지 않은 것</strong>도 들어 있습니다. '일차별 탭 전환' 과 '일정 복사' 기능, 그리고 '제주 3일 · 도쿄 4일 · 파리 3일' 같은 <strong>바로 시작하기</strong> 버튼입니다. Gemini 는 쓸모 있어 보이는 기능을 스스로 더하기도 합니다. 마음에 들지 않으면 4장처럼 빼 달라고 하면 됩니다.</p>
+<h2 id="따라-하기-3-룰렛-돌려-보기">따라 하기 3: 룰렛 돌려 보기</h2>
+<p><strong>5단계.</strong> 오른쪽 미리보기의 <strong>돌리기</strong> 버튼을 누릅니다. 룰렛이 빙글빙글 돌고, 버튼은 '룰렛 돌아가는 중 (3초)' 로 바뀝니다.</p>
+<figure><a href="../images/r07_spinning.jpg" target="_blank"><img src="../images/r07_spinning.jpg" alt="도는 중. 오른쪽 카드에 지금 바늘이 가리키는 메뉴가 바뀌며 보인다" loading="lazy"></a><figcaption>도는 중. 오른쪽 카드에 지금 바늘이 가리키는 메뉴가 바뀌며 보인다</figcaption></figure>
+<p><strong>6단계.</strong> 3초 뒤 룰렛이 멈추고, <strong>"오늘 점심은 햄버거!"</strong> 처럼 결과가 크게 나옵니다. 몇 번 더 돌려 보세요.</p>
+<figure><a href="../images/r08_result.jpg" target="_blank"><img src="../images/r08_result.jpg" alt="결과 화면. &quot;오늘 점심은 햄버거!&quot;, 아래에 최근 기록" loading="lazy"></a><figcaption>결과 화면. &quot;오늘 점심은 햄버거!&quot;, 아래에 최근 기록</figcaption></figure>
+<p>그런데 프롬프트에 쓰지 않은 것도 들어 있습니다. 위쪽 <strong>효과음 켜짐</strong> 버튼, 결과가 나올 때의 <strong>꽃가루 효과</strong>, 아래 <strong>최근 기록</strong> 입니다. Gemini 는 쓸모 있어 보이는 기능을 스스로 더하기도 합니다. 마음에 들면 그대로 두고, 싫으면 3장처럼 "빼 줘" 라고 하면 됩니다.</p>
 <h2 id="확인">확인</h2>
 <ul>
-<li class="chk">☐ 오른쪽에 '맞춤 여행 일정 플래너' 화면이 보인다.</li>
-<li class="chk">☐ 왼쪽 채팅 창 끝에 Gemini 의 한국어 정리 글이 있다.</li>
 <li class="chk">☐ 위쪽 제목이 'Untitled' 가 아니라 앱 이름으로 바뀌었다.</li>
+<li class="chk">☐ 돌리기를 누르면 룰렛이 돌고, "오늘 점심은 ○○!" 이 나온다.</li>
+<li class="chk">☐ 화면 글자가 한국어다.</li>
 </ul>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
-<li>좋은 앱 프롬프트에 넣을 네 가지는 무엇인가요?</li>
-<li>프롬프트를 여러 줄로 쓸 때 줄을 바꾸는 데 권하는 키는 무엇이고, 왜 그런가요?</li>
-<li>프롬프트의 마지막 줄 "화면 글자는 모두 한국어로, 휴대폰에서도 보기 좋게" 를 빼면 어떤 일이 생기기 쉬운가요?</li>
-<li>앱 첫 화면의 큰 사진이 여행지와 맞지 않는 까닭은 무엇인가요?</li>
-</ol><nav class="pager"><a href="ch01.html"><small>← 이전</small>1장. AI Studio 둘러보기</a><a class="next" href="ch03.html"><small>다음 →</small>3장. 미리보기로 앱 시험하기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<li>앱 프롬프트에 넣으면 좋은 네 가지는 무엇인가요?</li>
+<li>프롬프트의 마지막 줄 "AI(Gemini API)나 서버는 쓰지 말고" 를 넣은 까닭은 무엇인가요?</li>
+<li>앱을 만드는 중에 입력 칸 옆 ■ 버튼을 누르면 어떻게 되나요?</li>
+</ol><nav class="pager"><a href="ch01.html"><small>← 이전</small>1장. AI Studio 처음 열기</a><a class="next" href="ch03.html"><small>다음 →</small>3장. 말로 고치고 기능 더하기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
 <script>
 document.querySelectorAll('pre code').forEach(function(el){
   var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';

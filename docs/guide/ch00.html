@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>0장. 과정 안내 - Google AI Studio 앱 만들기</title>
+<title>0장. 시작하기 전에 - Google AI Studio 앱 만들기</title>
 <meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
-<meta property="og:title" content="0장. 과정 안내 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<meta property="og:title" content="0장. 시작하기 전에 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
 :root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
@@ -66,19 +66,81 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
 <a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
 <a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
-<div class="doc"><nav class="side"><a href="ch00.html" class=on>0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html">3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html" selected>0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html">3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="0장-과정-안내">0장. 과정 안내</h1>
-<h2 id="이-교안에서-만드는-것">이 교안에서 만드는 것</h2>
-<p>이 교안에서는 <strong>Google AI Studio</strong> 의 <strong>Build(앱 만들기)</strong> 기능으로 웹 앱 하나를 처음부터 끝까지 만듭니다.
-코드를 직접 치지 않습니다. 만들고 싶은 앱을 <strong>글로 설명(프롬프트)</strong> 하면 Gemini 가 코드를 짜 주고, 바로 옆 화면에서 앱이 돌아갑니다.</p>
-<p>만들 앱은 <strong>AI 여행 일정 도우미 '여정노트'</strong> 입니다.</p>
-<ul>
-<li>도시 · 여행 기간(1~5일) · 여행 스타일(맛집 · 자연 · 박물관 · 쇼핑) · 예산을 고르면</li>
-<li>Gemini 가 하루별 일정을 <strong>오전 · 오후 · 저녁 카드</strong>로 보여 주고</li>
-<li>장소마다 짧은 설명 · 방문 팁 · 예상 비용을 붙여 줍니다.</li>
-<li>수정 요청으로 <strong>'지도에서 보기' 버튼</strong>과 <strong>"AI 일정이니 꼭 확인하세요"</strong> 안내 문구도 더합니다.</li>
-<li>마지막으로 앱을 <strong>내 GitHub 주소(<code>https://내아이디.github.io/저장소이름/</code>)로 배포</strong>해, 휴대폰 · 친구 PC 에서도 접속해 실행합니다 (8~10장). 선생님에게 파일을 받을 필요 없이 <strong>내 AI Studio · 내 GitHub</strong> 만으로 끝까지 갑니다.</li>
-</ul>
-<figure><a href="../images/16_map_buttons.jpg" target="_blank"><img src="../images/16_map_buttons.jpg" alt="완성한 앱: 부산 2일 일정을 만든 화면. 장소 카드마다 '지도에서 보기' 버튼이 있다" loading="lazy"></a><figcaption>완성한 앱: 부산 2일 일정을 만든 화면. 장소 카드마다 '지도에서 보기' 버튼이 있다</figcaption></figure>
+<div class="doc"><nav class="side"><a href="ch00.html" class=on>0장. 시작하기 전에</a><a href="ch01.html">1장. AI Studio 처음 열기</a><a href="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a href="ch03.html">3장. 말로 고치고 기능 더하기</a><a href="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</a><a href="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</a><a href="ch06.html">6장. 앱 ② 고양이 게임 만들기</a><a href="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</a><a href="ch08.html">8장. 이제 내 앱을 만들어 보세요</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html" selected>0장. 시작하기 전에</option><option value="ch01.html">1장. AI Studio 처음 열기</option><option value="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</option><option value="ch03.html">3장. 말로 고치고 기능 더하기</option><option value="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</option><option value="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</option><option value="ch06.html">6장. 앱 ② 고양이 게임 만들기</option><option value="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</option><option value="ch08.html">8장. 이제 내 앱을 만들어 보세요</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="0장-시작하기-전에">0장. 시작하기 전에</h1>
+<blockquote class="note">
+<p><strong>이 장 한눈에</strong> — 할 일: 무엇을 만들지, 무엇이 필요한지 알아본다 · 걸리는 시간: 10분 · <strong>다 되면</strong>: Google · GitHub · Render 계정을 준비했다</p>
+</blockquote>
+<h2 id="코딩을-몰라도-앱을-만들-수-있어요">코딩을 몰라도 앱을 만들 수 있어요</h2>
+<p>이 교안은 <strong>프로그래밍을 한 번도 해 본 적 없는 사람</strong>을 위한 교안입니다.</p>
+<p><strong>Google AI Studio</strong> 라는 웹 사이트에는 <strong>Build(앱 만들기)</strong> 기능이 있습니다. 만들고 싶은 앱을 <strong>우리말로 적어 보내면</strong>, Google 의 AI 인 <strong>Gemini(제미나이)</strong> 가 코드를 대신 짜 주고, 바로 옆 화면에서 앱이 움직입니다.</p>
+<p>우리가 할 일은 세 가지뿐입니다.</p>
+<ol>
+<li>원하는 앱을 <strong>글로 설명</strong>하기</li>
+<li>만들어진 앱을 <strong>눌러 보고</strong>, 마음에 안 들면 <strong>말로 고쳐 달라고</strong> 하기</li>
+<li>다 만든 앱을 <strong>인터넷 주소로 올려서(배포)</strong> 친구에게 보내기</li>
+</ol>
+<h2 id="이-교안에서-만드는-앱-두-가지">이 교안에서 만드는 앱 두 가지</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>앱 ① 점심 메뉴 룰렛</th>
+<th>앱 ② 고양이 게임</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이름</td>
+<td><strong>오늘 뭐 먹지?</strong></td>
+<td><strong>집사 몰래 사고 치기</strong></td>
+</tr>
+<tr>
+<td>하는 일</td>
+<td>룰렛을 돌려 점심 메뉴를 뽑는다</td>
+<td>고양이가 되어 집사 몰래 사고를 친다</td>
+</tr>
+<tr>
+<td>더해 볼 기능</td>
+<td>메뉴 바꾸기 · 점심 / 저녁 / 간식 고르기</td>
+<td>사고 종류 · 콤보 · 단계 · 츄르 · 최고 기록</td>
+</tr>
+<tr>
+<td>배우는 것</td>
+<td>앱 만들기 · 말로 고치기 · 배포</td>
+<td>같은 방법을 한 번 더 (혼자서도 할 수 있게)</td>
+</tr>
+<tr>
+<td>다 만들면</td>
+<td><code>https://lunch-roulette.onrender.com</code> 같은 <strong>내 주소</strong></td>
+<td><code>https://cat-mischief-game.onrender.com</code> 같은 <strong>내 주소</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../images/r08_result.jpg" target="_blank"><img src="../images/r08_result.jpg" alt="앱 ① 오늘 뭐 먹지? 룰렛을 돌리면 &quot;오늘 점심은 햄버거!&quot; 처럼 크게 알려 준다" loading="lazy"></a><figcaption>앱 ① 오늘 뭐 먹지? 룰렛을 돌리면 &quot;오늘 점심은 햄버거!&quot; 처럼 크게 알려 준다</figcaption></figure>
+<figure><a href="../images/73_game_play.jpg" target="_blank"><img src="../images/73_game_play.jpg" alt="앱 ② 집사 몰래 사고 치기. 버튼을 눌러 사고를 치고, 집사가 돌아보면 애교를 부린다" loading="lazy"></a><figcaption>앱 ② 집사 몰래 사고 치기. 버튼을 눌러 사고를 치고, 집사가 돌아보면 애교를 부린다</figcaption></figure>
+<h2 id="두-앱-모두-키-가-필요-없어요">두 앱 모두 '키' 가 필요 없어요</h2>
+<p>AI 로 만든 앱 가운데에는, 앱을 쓸 때마다 Gemini 를 부르는 앱이 있습니다 (예: "AI 가 여행 일정을 짜 주는 앱"). 이런 앱은 <strong>API 키</strong>(Gemini 를 부를 때 쓰는 비밀 번호 같은 것)가 있어야 돌아가고, 쓸 때마다 사용량이 쌓입니다. 처음 배우는 사람에게는 어렵고, 키가 새어 나가면 위험합니다.</p>
+<p>이 교안의 두 앱은 다릅니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>만들 때</th>
+<th>쓸 때 (친구가 내 주소로 들어와서 누를 때)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이 교안의 두 앱</td>
+<td>Gemini 가 코드를 짜 준다</td>
+<td><strong>Gemini 를 부르지 않는다</strong> → 키 필요 없음 · 비용 0원</td>
+</tr>
+</tbody>
+</table></div>
+<p>AI 는 <strong>앱을 만들 때만</strong> 도와주고, 다 만든 앱은 <strong>브라우저 혼자 힘으로</strong> 돌아갑니다. 그래서 주소만 보내 주면 누구나 바로 쓸 수 있습니다. 이렇게 만들기 위해 프롬프트 끝에 늘 이 한 줄을 붙입니다.</p>
+<blockquote class="note">
+<p><strong>"AI(Gemini API)나 서버는 쓰지 말고, 브라우저 안에서만 돌아가게 해 줘."</strong></p>
+</blockquote>
 <h2 id="준비물">준비물</h2>
 <div class="tbl"><table>
 <thead>
@@ -89,27 +151,79 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 </thead>
 <tbody>
 <tr>
-<td>컴퓨터 + Chrome 브라우저</td>
-<td>설치할 프로그램은 없습니다. 브라우저만 있으면 됩니다.</td>
+<td>컴퓨터 + <strong>Chrome</strong> 브라우저</td>
+<td>설치할 프로그램은 없습니다</td>
 </tr>
 <tr>
-<td>Google 계정</td>
-<td>Gmail 계정이면 됩니다. 만 18세 이상 계정이어야 AI Studio 를 쓸 수 있습니다.</td>
+<td><strong>Google 계정</strong> (Gmail)</td>
+<td>AI Studio 에 들어갈 때 씁니다. 만 18세 이상 계정이어야 합니다</td>
 </tr>
 <tr>
-<td>GitHub · Render 계정</td>
-<td>8~11장 배포에 필요합니다 (Render 는 11장, GitHub 계정으로 가입하면 간단). 없으면 github.com 에서 무료로 만듭니다 (가입은 본인이 직접).</td>
+<td><strong>GitHub 계정</strong></td>
+<td>만든 앱의 파일을 올려 두는 곳 (4장). github.com 에서 무료로 만듭니다</td>
 </tr>
 <tr>
-<td>결제 수단</td>
-<td><strong>필요 없습니다.</strong> 6장의 '게시(Publish)' 만 결제 계정이 필요하고, 이 교안에서는 화면만 보고 실제로 게시하지 않습니다.</td>
+<td><strong>Render 계정</strong></td>
+<td>올린 파일을 인터넷 주소로 바꿔 주는 곳 (5장). render.com 에서 <strong>GitHub 계정으로 가입</strong>하면 가장 쉽습니다</td>
+</tr>
+<tr>
+<td>휴대폰 (있으면)</td>
+<td>내 앱을 휴대폰으로 열어 볼 때</td>
+</tr>
+<tr>
+<td>돈 · 카드</td>
+<td><strong>필요 없습니다.</strong> 이 교안은 무료로 할 수 있는 것만 합니다</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote class="note">
-<p>학교 · 회사 계정(Google Workspace)은 관리자가 AI Studio 를 막아 두었을 수 있습니다. 화면이 열리지 않으면 개인 Gmail 계정으로 해 보세요.</p>
+<p>계정 가입과 "허락(Authorize)" 버튼은 <strong>본인이 직접</strong> 읽고 누르세요. 비밀번호는 다른 사람에게 알려 주지 않습니다.</p>
+<p>학교 · 회사 계정은 관리자가 AI Studio 를 막아 두었을 수 있습니다. 화면이 열리지 않으면 개인 Gmail 로 해 보세요.</p>
 </blockquote>
-<h2 id="진도표-권장-3시간-30분">진도표 (권장 3시간 30분)</h2>
+<h2 id="처음-보는-낱말-이것만-알면-됩니다">처음 보는 낱말 (이것만 알면 됩니다)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>낱말</th>
+<th>쉬운 뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>앱 (웹 앱)</strong></td>
+<td>브라우저(Chrome)에서 열리는 프로그램. 설치 없이 주소만 열면 된다</td>
+</tr>
+<tr>
+<td><strong>프롬프트</strong></td>
+<td>AI 에게 보내는 글. "이런 앱을 만들어 줘" 라는 <strong>주문서</strong></td>
+</tr>
+<tr>
+<td><strong>미리보기 (Preview)</strong></td>
+<td>AI Studio 오른쪽 화면. 만든 앱을 바로 눌러 볼 수 있다</td>
+</tr>
+<tr>
+<td><strong>코드</strong></td>
+<td>앱을 움직이는 글자들. 이 교안에서는 <strong>읽지 않아도 됩니다</strong></td>
+</tr>
+<tr>
+<td><strong>zip 파일</strong></td>
+<td>여러 파일을 하나로 묶은 압축 파일</td>
+</tr>
+<tr>
+<td><strong>GitHub · 저장소</strong></td>
+<td>코드 파일을 올려 두는 인터넷 보관함. 보관함 하나를 '저장소' 라고 부른다</td>
+</tr>
+<tr>
+<td><strong>배포</strong></td>
+<td>내 앱을 인터넷 주소에 올려 <strong>누구나 열 수 있게</strong> 하는 일</td>
+</tr>
+<tr>
+<td><strong>Render</strong></td>
+<td>GitHub 의 파일을 가져가 인터넷 주소로 만들어 주는 무료 서비스</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="진도표-권장-3시간">진도표 (권장 3시간)</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -121,117 +235,102 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <tbody>
 <tr>
 <td>0장</td>
-<td>과정 안내 · 무료 한도 미리 보기</td>
-<td>5분</td>
+<td>시작하기 전에</td>
+<td>10분</td>
 </tr>
 <tr>
 <td>1장</td>
-<td>AI Studio 둘러보기 (Build 화면 · 모드)</td>
+<td>AI Studio 처음 열기</td>
 <td>10분</td>
 </tr>
 <tr>
 <td>2장</td>
-<td>프롬프트로 앱 만들기</td>
+<td>앱 ① 룰렛 만들기 (프롬프트 1)</td>
 <td>15분</td>
 </tr>
 <tr>
 <td>3장</td>
-<td>미리보기로 앱 시험하기 (오류도 만나 보기)</td>
-<td>15분</td>
+<td>말로 고치고 기능 더하기 (프롬프트 2 · 3)</td>
+<td>25분</td>
 </tr>
 <tr>
 <td>4장</td>
-<td>대화로 기능 더하기 · 되돌리기</td>
-<td>20분</td>
+<td>배포 준비하고 GitHub 에 올리기 (프롬프트 4)</td>
+<td>25분</td>
 </tr>
 <tr>
 <td>5장</td>
-<td>코드 들여다보기 (API 키는 어디에?)</td>
-<td>15분</td>
+<td>Render 로 배포하고 휴대폰으로 열기</td>
+<td>20분</td>
 </tr>
 <tr>
 <td>6장</td>
-<td>저장 · 공유 · 게시 · 내보내기</td>
-<td>15분</td>
+<td>앱 ② 고양이 게임 만들기 (프롬프트 5 ~ 7)</td>
+<td>30분</td>
 </tr>
 <tr>
 <td>7장</td>
-<td>무료 한도와 요금</td>
-<td>10분</td>
+<td>게임도 배포하기 (프롬프트 8) — 혼자 해 보기</td>
+<td>25분</td>
 </tr>
 <tr>
 <td>8장</td>
-<td>배포 준비: 서버 없는 앱으로 바꾸기 · 내 API 키 만들기</td>
-<td>20분</td>
-</tr>
-<tr>
-<td>9장</td>
-<td>내 GitHub 저장소에 올리기 (zip → 업로드)</td>
-<td>15분</td>
-</tr>
-<tr>
-<td>10장</td>
-<td>GitHub Pages 로 배포하고 접속 · 실행하기 (휴대폰 포함)</td>
-<td>20분</td>
-</tr>
-<tr>
-<td>11장</td>
-<td>키 없는 게임 만들어 Render 에 배포하기 (누구나 무료로 플레이)</td>
-<td>30분</td>
+<td>내 앱 더 키우기 · 알아 두면 좋은 것</td>
+<td>남는 시간</td>
 </tr>
 <tr>
 <td>부록 A · B</td>
 <td>자주 나는 문제 · 확인 문제 풀이</td>
-<td>남는 시간</td>
+<td>필요할 때</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="이-교안을-읽는-방법">이 교안을 읽는 방법</h2>
-<p>장마다 <strong>개념 → 따라 하기(화면 캡처) → 확인 → 확인 문제</strong> 순서로 되어 있습니다.</p>
 <ul>
+<li>장마다 <strong>따라 하기 → 확인 → 확인 문제</strong> 순서입니다. 따라 하기의 <strong>n단계</strong>를 하나씩 하면 됩니다.</li>
 <li>캡처 속 <strong>분홍 둥근 상자</strong>는 "여기를 보세요 / 여기를 누르세요" 라는 뜻입니다.</li>
-<li>회색 <strong>'가림'</strong> 상자는 계정 이메일 · 프로필 같은 개인 정보를 가린 곳입니다. 여러분 화면에는 내 이메일이 보입니다.</li>
-<li>프롬프트(Gemini 에게 보내는 글) 예시 아래에는 <strong>줄마다 "무엇을 · 왜" 쓰는지</strong> 풀이 표가 있습니다. 그대로 따라 써도 되고, 내 말로 바꿔도 됩니다.</li>
-<li>파란 상자 <strong>[프롬프트 n]</strong> 은 AI Studio 채팅 칸에 그대로 붙여 넣는 글입니다. 번호는 부록 C · 웹 교안 · <code>prompts.txt</code> 에서 모두 같습니다.</li>
+<li>회색 <strong>'가림'</strong> 상자는 이메일 같은 개인 정보를 가린 곳입니다.</li>
+<li>파란 상자 <strong>[프롬프트 n]</strong> 은 AI Studio 에 <strong>그대로 붙여 넣는 글</strong>입니다.</li>
 </ul>
-<h2 id="프롬프트를-복사하는-방법-손으로-치지-마세요">프롬프트를 복사하는 방법 (손으로 치지 마세요)</h2>
-<p>프롬프트를 손으로 치면 오타가 나기 쉽고 시간이 많이 걸립니다. 아래 셋 중 편한 방법으로 <strong>복사 → 붙여 넣기</strong> 하세요.</p>
+<h2 id="프롬프트는-손으로-치지-말고-복사하세요">프롬프트는 손으로 치지 말고 복사하세요</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th>방법</th>
-<th>어디서</th>
 <th>이렇게</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>① 웹 교안 (가장 편함)</strong></td>
-<td><strong>https://sinaboro.github.io/google-ai-studio-app/</strong></td>
-<td>장을 열고 파란 프롬프트 상자 오른쪽 위 <strong>[복사]</strong> → 버튼이 <strong>'복사됨!'</strong> 으로 바뀌면 AI Studio 채팅 칸을 누르고 <code>Ctrl</code> + <code>V</code>. 위쪽 <strong>프롬프트 모음</strong> 메뉴에는 모든 프롬프트가 한 화면에 있습니다</td>
+<td><strong>https://sinaboro.github.io/google-ai-studio-app/</strong> 에서 장을 열고, 파란 상자 오른쪽 위 <strong>[복사]</strong> → AI Studio 입력 칸을 누르고 <code>Ctrl</code> + <code>V</code></td>
 </tr>
 <tr>
-<td>② 프롬프트 파일</td>
-<td>웹 교안 첫 화면 → <strong>prompts.txt</strong></td>
-<td>메모장처럼 열리는 글자 파일입니다. <code>=====</code> 줄 사이의 글을 마우스로 끌어 선택 → <code>Ctrl</code> + <code>C</code></td>
+<td>② 프롬프트 모음</td>
+<td>웹 교안 위쪽 <strong>프롬프트 모음</strong> 메뉴, 또는 <code>prompts.txt</code> 파일</td>
 </tr>
 <tr>
 <td>③ 이 PDF</td>
-<td>파란 프롬프트 상자</td>
-<td>상자 안 글을 마우스로 끌어 선택 → <code>Ctrl</code> + <code>C</code>. PDF 보기 프로그램에 따라 <strong>줄바꿈이 섞일 수 있지만</strong>, 그대로 붙여 넣어도 Gemini 는 같은 뜻으로 알아듣습니다</td>
+<td>파란 상자 안 글을 마우스로 끌어 선택 → <code>Ctrl</code> + <code>C</code>. 줄바꿈이 조금 섞여도 Gemini 는 같은 뜻으로 알아듣습니다</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote class="note">
-<p>붙여 넣은 뒤 <strong>보내기 전에 한 번 읽어 보세요.</strong> 도시 이름 · 점수 같은 숫자를 내 마음대로 바꿔도 됩니다. 그것이 '내 앱' 을 만드는 첫걸음입니다.</p>
-<p><strong>화면이 조금 달라도 괜찮습니다.</strong> 이 교안은 2026년 11월 25일에 실제로 만들어 보며 캡처했습니다. AI 는 같은 프롬프트에도 매번 조금 다른 앱을 만들고, Google 은 메뉴 이름과 모델 이름(예: Gemini 4 Hydrogen)을 자주 바꿉니다. 버튼 위치가 다르면 <strong>같은 뜻의 버튼</strong>을 찾으면 됩니다.</p>
+<p>붙여 넣은 뒤 <strong>보내기 전에 한 번 읽어 보세요.</strong> 메뉴 이름 · 점수 같은 것은 내 마음대로 바꿔도 됩니다. 그게 바로 '내 앱' 입니다.</p>
+<p><strong>화면이 조금 달라도 괜찮아요.</strong> 이 교안은 2026년 11월에 실제로 만들어 보며 캡처했습니다. AI 는 같은 프롬프트에도 <strong>매번 조금씩 다른 앱</strong>을 만들고, Google 은 버튼 이름을 자주 바꿉니다. 내 화면이 교안과 다르면 <strong>비슷한 뜻의 버튼</strong>을 찾으면 됩니다.</p>
 </blockquote>
-<h2 id="무료로-할-수-있나요-자세한-것은-7장">무료로 할 수 있나요? (자세한 것은 7장)</h2>
+<h2 id="확인">확인</h2>
 <ul>
-<li><strong>앱 만들기(Build) · 미리보기 · 코드 보기 · 공유 링크 · 내보내기</strong>는 무료 등급에서 쓰는 기능입니다. 이 교안을 만든 계정도 '무료 등급' 으로 표시된 상태에서 1~6장을 모두 했습니다. (그 계정에는 결제 계정이 연결되어 있었기 때문에, <strong>결제 정보가 전혀 없는 새 계정</strong>에서도 똑같이 되는지는 확인하지 못했습니다. 수업 전에 학생 계정 하나로 미리 해 보세요.)</li>
-<li>다만 <strong>무료 등급은 하루에 쓸 수 있는 횟수가 정해져</strong> 있습니다. 이 교안을 만든 날 무료 등급 화면에는 앱이 쓰는 모델(Gemini 4 Hydrogen)이 <strong>1분에 5번, 하루에 20번</strong>으로 나와 있었습니다. 일정 만들기를 수십 번 누르면 그날은 막힐 수 있습니다.</li>
-<li><strong>게시(Publish)</strong> 는 Google Cloud 프로젝트와 <strong>결제 계정</strong>이 있어야 하고, 사용량에 따라 요금이 생길 수 있습니다. 수업에서는 하지 않습니다.</li>
-</ul><nav class="pager"><span></span><a class="next" href="ch01.html"><small>다음 →</small>1장. AI Studio 둘러보기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<li class="chk">☐ Google 계정으로 로그인할 수 있다.</li>
+<li class="chk">☐ GitHub 계정이 있다 (없으면 github.com → Sign up).</li>
+<li class="chk">☐ 웹 교안 주소를 열어 두었다.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li>이 교안에서 만드는 두 앱의 이름은 무엇인가요?</li>
+<li>두 앱을 친구가 쓸 때 API 키가 필요 없는 까닭은 무엇인가요?</li>
+<li>'배포' 는 쉬운 말로 무엇인가요?</li>
+</ol><nav class="pager"><span></span><a class="next" href="ch01.html"><small>다음 →</small>1장. AI Studio 처음 열기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
 <script>
 document.querySelectorAll('pre code').forEach(function(el){
   var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';

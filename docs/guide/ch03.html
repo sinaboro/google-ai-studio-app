@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3장. 미리보기로 앱 시험하기 - Google AI Studio 앱 만들기</title>
+<title>3장. 말로 고치고 기능 더하기 - Google AI Studio 앱 만들기</title>
 <meta name="description" content="Google AI Studio 로 앱을 만들고 GitHub Pages · Render 로 배포하는 학생용 교안">
-<meta property="og:title" content="3장. 미리보기로 앱 시험하기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
+<meta property="og:title" content="3장. 말로 고치고 기능 더하기 - Google AI Studio 앱 만들기"><meta property="og:image" content="https://sinaboro.github.io/google-ai-studio-app/images/fig_build_flow.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231a73e8'/%3E%3Cpath d='M8 3l1.4 3.6L13 8l-3.6 1.4L8 13l-1.4-3.6L3 8l3.6-1.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script>if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}</script><style>
 :root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f3a5f;--acc:#1a73e8;--acc2:#e8590c;
@@ -66,122 +66,163 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <header class="top"><div class="in"><a class="logo" href="../index.html">Google AI Studio 앱 만들기</a><span class="sp"></span>
 <a class="btn hide-s" href="../guide/ch00.html">교안</a><a class="btn" href="../prompts.html">프롬프트 모음</a>
 <a class="btn" href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a></div></header>
-<div class="doc"><nav class="side"><a href="ch00.html">0장. 과정 안내</a><a href="ch01.html">1장. AI Studio 둘러보기</a><a href="ch02.html">2장. 프롬프트로 앱 만들기</a><a href="ch03.html" class=on>3장. 미리보기로 앱 시험하기</a><a href="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</a><a href="ch05.html">5장. 코드 들여다보기</a><a href="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</a><a href="ch07.html">7장. 무료 한도와 요금</a><a href="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</a><a href="ch09.html">9장. 내 GitHub 저장소에 올리기</a><a href="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</a><a href="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 과정 안내</option><option value="ch01.html">1장. AI Studio 둘러보기</option><option value="ch02.html">2장. 프롬프트로 앱 만들기</option><option value="ch03.html" selected>3장. 미리보기로 앱 시험하기</option><option value="ch04.html">4장. 대화로 기능 더하기 · 되돌리기</option><option value="ch05.html">5장. 코드 들여다보기</option><option value="ch06.html">6장. 저장 · 공유 · 게시 · 내보내기</option><option value="ch07.html">7장. 무료 한도와 요금</option><option value="ch08.html">8장. 배포 준비: 서버 없는 앱으로 바꾸기</option><option value="ch09.html">9장. 내 GitHub 저장소에 올리기</option><option value="ch10.html">10장. GitHub Pages 로 배포하고 접속해서 실행하기</option><option value="ch11.html">11장. 키 없는 게임 만들어 Render 에 배포하기</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="3장-미리보기로-앱-시험하기">3장. 미리보기로 앱 시험하기</h1>
+<div class="doc"><nav class="side"><a href="ch00.html">0장. 시작하기 전에</a><a href="ch01.html">1장. AI Studio 처음 열기</a><a href="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a href="ch03.html" class=on>3장. 말로 고치고 기능 더하기</a><a href="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</a><a href="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</a><a href="ch06.html">6장. 앱 ② 고양이 게임 만들기</a><a href="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</a><a href="ch08.html">8장. 이제 내 앱을 만들어 보세요</a><a href="appA.html">부록 A. 자주 나는 문제</a><a href="appB.html">부록 B. 확인 문제 풀이</a><div class="other"><a href="../index.html">← 첫 화면</a><a href="../prompts.html">프롬프트 모음</a><a href="../Google_AI_Studio_%EC%95%B1%EB%A7%8C%EB%93%A4%EA%B8%B0_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF 교안</a></div></nav><article><select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장. 시작하기 전에</option><option value="ch01.html">1장. AI Studio 처음 열기</option><option value="ch02.html">2장. 앱 ① 점심 메뉴 룰렛 만들기</option><option value="ch03.html" selected>3장. 말로 고치고 기능 더하기</option><option value="ch04.html">4장. 배포 준비하고 GitHub 에 올리기</option><option value="ch05.html">5장. Render 로 배포하고 휴대폰으로 열기</option><option value="ch06.html">6장. 앱 ② 고양이 게임 만들기</option><option value="ch07.html">7장. 게임도 배포하기 (혼자 해 보기)</option><option value="ch08.html">8장. 이제 내 앱을 만들어 보세요</option><option value="appA.html">부록 A. 자주 나는 문제</option><option value="appB.html">부록 B. 확인 문제 풀이</option></select><h1 id="3장-말로-고치고-기능-더하기">3장. 말로 고치고 기능 더하기</h1>
 <blockquote class="note">
-<p><strong>이 장 한눈에</strong> — 할 일: 미리보기에서 부산 2일 일정을 만들어 보고, 오류(503)를 읽는 법을 배운다 · 걸리는 시간: 15분 · <strong>다 되면</strong>: 오전 · 오후 · 저녁 카드로 된 일정이 나온다</p>
+<p><strong>이 장 한눈에</strong> — 할 일: 대화로 룰렛에 기능 두 가지를 더한다 (프롬프트 2 · 3) · 걸리는 시간: 25분 · <strong>다 되면</strong>: 메뉴를 내 마음대로 바꾸고, 점심 · 저녁 · 간식 탭을 골라 돌릴 수 있다</p>
 </blockquote>
-<h2 id="개념-미리보기preview는-진짜로-돌아가는-앱">개념: 미리보기(Preview)는 '진짜로 돌아가는' 앱</h2>
-<p>오른쪽 <strong>Preview</strong> 화면은 그림이 아니라 <strong>실제로 돌아가는 앱</strong>입니다. 버튼을 누르면 앱의 서버가 Gemini 에게 질문을 보내고, 답을 받아 카드로 그립니다. 그래서 이 장에서는 두 가지를 배웁니다.</p>
-<ol>
-<li>앱을 써 보며 <strong>프롬프트대로 만들어졌는지</strong> 확인하기</li>
-<li>AI 앱에서 흔한 <strong>오류를 만났을 때</strong> 원인 보는 법</li>
-</ol>
-<h2 id="따라-하기-부산-2일-일정-만들기">따라 하기: 부산 2일 일정 만들기</h2>
-<p><strong>1단계.</strong> 앱의 <strong>여행 조건 입력</strong>에서 아래처럼 고릅니다.</p>
-<ul>
-<li>여행 도시: <strong>부산</strong> (도시 칸에 직접 써도 되고 아래 도시 버튼을 눌러도 됩니다)</li>
-<li>여행 기간: <strong>2일</strong></li>
-<li>여행 스타일: <strong>맛집 + 자연</strong> (두 개가 함께 초록으로 칠해지면 '여러 개 선택' 이 된 것)</li>
-</ul>
-<figure><a href="../images/07_form.jpg" target="_blank"><img src="../images/07_form.jpg" alt="여행 조건 입력. 도시 버튼 · 기간 · 여러 개 고를 수 있는 스타일 칸" loading="lazy"></a><figcaption>여행 조건 입력. 도시 버튼 · 기간 · 여러 개 고를 수 있는 스타일 칸</figcaption></figure>
-<p><strong>2단계.</strong> 앱 안을 아래로 내려 <strong>예산 수준(보통)</strong> 을 확인하고 <strong>일정 만들기</strong> 를 누릅니다.</p>
-<figure><a href="../images/08_form_button.jpg" target="_blank"><img src="../images/08_form_button.jpg" alt="예산 수준과 '일정 만들기' 버튼" loading="lazy"></a><figcaption>예산 수준과 '일정 만들기' 버튼</figcaption></figure>
-<p>버튼이 <strong>"일정을 만드는 중..."</strong> 으로 바뀌고 오른쪽에 회색 빈 카드가 깜빡입니다. 앱이 Gemini 의 답을 기다리는 중입니다.</p>
-<figure><a href="../images/09_loading.jpg" target="_blank"><img src="../images/09_loading.jpg" alt="일정을 만드는 중. 보통 10~30초 걸린다" loading="lazy"></a><figcaption>일정을 만드는 중. 보통 10~30초 걸린다</figcaption></figure>
-<h2 id="오류를-만나면-실제로-겪은-503">오류를 만나면: 실제로 겪은 '503'</h2>
-<p>이 교안을 만들 때 첫 번째 시도는 <strong>실패</strong>했습니다. 오른쪽에 빨간 글씨로 <strong>"일정을 불러오지 못했습니다"</strong> 가 나오고, 화면 오른쪽 아래에 빨간 동그라미 숫자(오류 개수)가 생겼습니다.</p>
-<figure><a href="../images/10_error.jpg" target="_blank"><img src="../images/10_error.jpg" alt="첫 시도 실패. 오른쪽 아래 빨간 숫자는 오류가 몇 개 있는지 알려 준다" loading="lazy"></a><figcaption>첫 시도 실패. 오른쪽 아래 빨간 숫자는 오류가 몇 개 있는지 알려 준다</figcaption></figure>
-<p><strong>오류 원인 보는 법</strong></p>
-<ol>
-<li>오른쪽 아래 <strong>빨간 숫자</strong>를 누르면 <strong>콘솔(기록 창)</strong> 이 열립니다.</li>
-<li>아래쪽 <strong>Types: Error</strong> 를 누르면 오류만 골라 봅니다. <strong>Sources: Backend</strong> 는 앱 서버(server.ts)가 남긴 기록이라는 뜻입니다.</li>
-<li>맨 아래로 내려 보면 <strong><code>status: 503</code></strong> 이 보입니다.</li>
-</ol>
-<figure><a href="../images/11_console_503.jpg" target="_blank"><img src="../images/11_console_503.jpg" alt="콘솔의 오류 기록. generateWithRetry 가 다시 시도했지만 끝내 status: 503 으로 실패했다" loading="lazy"></a><figcaption>콘솔의 오류 기록. generateWithRetry 가 다시 시도했지만 끝내 status: 503 으로 실패했다</figcaption></figure>
-<p><strong>503 은 "서버가 지금 너무 바빠요"</strong> 라는 뜻입니다. 내 코드나 프롬프트가 틀린 것이 아니라, 그 순간 Gemini 서버에 요청이 몰린 것입니다. 기록에 보이는 <code>generateWithRetry</code> 는 Gemini 가 앱에 넣어 둔 <strong>"실패하면 몇 번 더 다시 해 보기"</strong> 기능인데, 그래도 안 되어 오류를 띄운 것입니다.</p>
-<p><strong>해결</strong> : 잠깐(30초~1분) 기다렸다가 오류 카드의 <strong>다시 시도하기</strong> 를 누릅니다. 이 교안에서는 1분쯤 뒤 다시 누르자 바로 성공했습니다.</p>
+<h2 id="생각해-보기-앱은-대화-로-키운다">생각해 보기: 앱은 '대화' 로 키운다</h2>
+<p>처음부터 모든 기능을 한 번에 부탁하면 AI 가 헷갈려 실수가 늘어납니다. <strong>기본 앱을 먼저 만들고 → 눌러 보고 → 하나씩 더하는</strong> 것이 좋습니다. 고칠 때는 왼쪽 아래 <strong>입력 칸</strong>(Make changes, add new features, ask for anything)에 말로 적으면 됩니다.</p>
+<p>고쳐 달라고 할 때 잘 통하는 요령입니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>오류 번호</th>
-<th>뜻</th>
-<th>할 일</th>
+<th>요령</th>
+<th>좋은 예</th>
+<th>아쉬운 예</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>503</strong></td>
-<td>서버가 바쁨 (잠깐 생기는 일)</td>
-<td>조금 기다렸다 다시 시도</td>
+<td><strong>자리</strong>를 말한다</td>
+<td>"메뉴 목록 <strong>아래에</strong> 입력 칸"</td>
+<td>"입력 칸 만들어 줘"</td>
 </tr>
 <tr>
-<td><strong>429</strong></td>
-<td>한도를 넘음 (너무 자주 · 너무 많이 누름)</td>
-<td>1분 쉬기. 하루 한도를 넘었으면 다음 날 (7장)</td>
+<td><strong>숫자</strong>로 말한다</td>
+<td>"메뉴는 <strong>2개부터 12개까지</strong>"</td>
+<td>"메뉴 적당히"</td>
 </tr>
 <tr>
-<td><strong>400 / 403</strong></td>
-<td>요청이나 권한이 잘못됨</td>
-<td>부록 A 참고. 채팅 창에 오류를 붙여 넣고 고쳐 달라고 하기</td>
+<td><strong>한 번에 한두 가지</strong>만</td>
+<td>메뉴 바꾸기 → (확인) → 탭 만들기</td>
+<td>열 가지를 한 번에</td>
+</tr>
+<tr>
+<td><strong>키 없는 앱</strong> 약속을 붙인다</td>
+<td>끝에 "AI(Gemini API)나 서버는 쓰지 말고"</td>
+<td>(빠뜨리면 AI 기능이 몰래 들어갈 수 있다)</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote class="note">
-<p>콘솔에는 오류가 아닌 기록(노란 'Log', 'Your Vite config uses features...' 같은 경고)도 많이 나옵니다. <strong>앱이 잘 돌아가면 신경 쓰지 않아도 됩니다.</strong> 콘솔은 오른쪽 위 꺾쇠(∨)로 닫습니다.</p>
-</blockquote>
-<h2 id="결과-살펴보기">결과 살펴보기</h2>
-<p>다시 시도에 성공하면 이렇게 나옵니다.</p>
-<figure><a href="../images/12_result_top.jpg" target="_blank"><img src="../images/12_result_top.jpg" alt="성공한 결과. 제목 · 한 줄 소개 · 1인 총 예상 경비 · 일차 탭 · 일정 복사 / 다시 짜기 버튼" loading="lazy"></a><figcaption>성공한 결과. 제목 · 한 줄 소개 · 1인 총 예상 경비 · 일차 탭 · 일정 복사 / 다시 짜기 버튼</figcaption></figure>
-<ul>
-<li>맨 위: <strong>부산 여행 일정</strong>, 한 줄 소개, <strong>1인 총 예상 경비(약 18만 원)</strong></li>
-<li><strong>전체 일정 / 1일차 / 2일차</strong> 탭 : 하루씩 골라 볼 수 있습니다.</li>
-<li>오른쪽 위 <strong>일정 복사</strong> · <strong>다시 짜기</strong> : Gemini 가 스스로 더해 준 기능입니다.</li>
-</ul>
-<p>앱 안을 내려 보면 하루마다 <strong>오전 · 오후 · 저녁</strong> 카드 세 장이 있습니다.</p>
-<figure><a href="../images/13_result_cards.jpg" target="_blank"><img src="../images/13_result_cards.jpg" alt="장소 카드. 시간대 · 스타일 · 장소 이름 · 설명 · 참고(팁) · 예상 비용" loading="lazy"></a><figcaption>장소 카드. 시간대 · 스타일 · 장소 이름 · 설명 · 참고(팁) · 예상 비용</figcaption></figure>
-<p>프롬프트 3~4줄에서 부탁한 <strong>"오전/오후/저녁 카드 · 짧은 설명 · 예상 비용"</strong> 이 모두 들어 있습니다. 부탁하지 않은 <strong>'참고' 팁 줄</strong>도 Gemini 가 더해 주었습니다.</p>
-<h2 id="확인-ai-일정은-그대로-믿으면-안-됩니다">확인: AI 일정은 그대로 믿으면 안 됩니다</h2>
-<p>AI 가 만든 일정은 <strong>그럴듯하지만 틀릴 수 있습니다.</strong> 특히 아래 셋은 떠나기 전에 꼭 직접 확인해야 합니다.</p>
+<h2 id="따라-하기-1-메뉴를-내-마음대로-바꾸기-프롬프트-2">따라 하기 1: 메뉴를 내 마음대로 바꾸기 (프롬프트 2)</h2>
+<p><strong>1단계.</strong> 왼쪽 아래 입력 칸을 누르고 <strong>프롬프트 2</strong> 를 붙여 넣은 뒤 <strong>↑ 버튼</strong>을 누릅니다.</p>
+
+<div class="prompt" id="p2"><div class="ph"><b>프롬프트 2</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">메뉴를 내 마음대로 바꿀 수 있게 해 줘. 메뉴 목록 아래에 입력 칸과 &#x27;추가&#x27; 버튼을 두고, 메뉴마다 X 버튼으로 지울 수 있게. 메뉴는 2개부터 12개까지, 룰렛 칸도 개수에 맞게 바뀌게 해 줘. 바꾼 메뉴는 새로 고침해도 남아 있게 이 브라우저에 저장해 줘. AI(Gemini API)나 서버는 쓰지 말고.</code></pre></div>
+
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>확인할 것</th>
-<th>왜 틀리기 쉽나</th>
-<th>확인 방법</th>
+<th>부분</th>
+<th>왜</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>가게 · 장소가 실제로 있는지, 위치가 맞는지</td>
-<td>AI 는 비슷한 이름을 섞어 쓰기도 한다. 예를 들어 이번 결과의 저녁 장소는 '해운대암소갈비집 또는 미포 끝집' 처럼 <strong>두 곳을 섞어</strong> 적었다</td>
-<td>지도에서 검색 (4장에서 버튼으로 만든다)</td>
+<td><code>입력 칸과 '추가' 버튼</code> · <code>X 버튼</code></td>
+<td>넣기와 지우기를 <strong>어떻게</strong> 할지 정해 준다</td>
 </tr>
 <tr>
-<td>영업시간 · 휴무일</td>
-<td>AI 가 배운 자료는 최신이 아니다</td>
-<td>지도 · 공식 누리집</td>
+<td><code>2개부터 12개까지</code></td>
+<td>메뉴가 0개 · 100개가 되어 룰렛이 망가지는 일을 막는다</td>
 </tr>
 <tr>
-<td>가격 (입장료 · 교통비 · 음식값)</td>
-<td>카드의 '예상 비용' 은 <strong>AI 의 짐작</strong>이다. 이번 결과의 해변열차 약 12,000원도 탑승권 종류에 따라 다르다</td>
-<td>공식 누리집 · 예약 사이트</td>
+<td><code>이 브라우저에 저장</code></td>
+<td>창을 닫았다 열어도 내 메뉴가 남는다 (서버 없이 내 브라우저에만 저장)</td>
 </tr>
 </tbody>
 </table></div>
-<p>또 <strong>같은 조건으로 다시 만들면 다른 일정</strong>이 나옵니다. 4장에서 다시 만들었을 때는 1일차가 해동용궁사 대신 <strong>태종대 · 흰여울문화마을 · 부평깡통시장</strong> 으로 바뀌었습니다. AI 는 답을 매번 새로 '지어서' 만들기 때문입니다.</p>
+<figure><a href="../images/r09_feat1_request.jpg" target="_blank"><img src="../images/r09_feat1_request.jpg" alt="프롬프트 2 를 입력 칸에 넣은 모습" loading="lazy"></a><figcaption>프롬프트 2 를 입력 칸에 넣은 모습</figcaption></figure>
+<p><strong>2단계.</strong> 이 교안에서는 <strong>약 1분</strong>(Ran for 1m 11s) 걸렸습니다. 메뉴마다 <strong>X</strong> 가 생기고, 목록 아래에 <strong>입력 칸과 + 추가 버튼</strong>이 생겼습니다. Gemini 가 스스로 <strong>'기본 메뉴로 되돌리기'</strong> 버튼도 넣어 주었습니다.</p>
+<figure><a href="../images/r10_feat1_done.jpg" target="_blank"><img src="../images/r10_feat1_done.jpg" alt="기능이 더해진 모습. 메뉴마다 X, 아래에 '새 메뉴 입력' 칸과 + 추가 버튼" loading="lazy"></a><figcaption>기능이 더해진 모습. 메뉴마다 X, 아래에 '새 메뉴 입력' 칸과 + 추가 버튼</figcaption></figure>
+<p><strong>3단계.</strong> 직접 해 봅니다. <strong>초밥의 X</strong> 를 눌러 지우고, 입력 칸에 <strong>마라탕</strong> 을 쳐서 <strong>+ 추가</strong> 를 누르니 룰렛 칸에 바로 '마라탕' 이 생겼습니다.</p>
+<figure><a href="../images/r11_menu_edited.jpg" target="_blank"><img src="../images/r11_menu_edited.jpg" alt="초밥을 지우고 마라탕을 넣은 룰렛" loading="lazy"></a><figcaption>초밥을 지우고 마라탕을 넣은 룰렛</figcaption></figure>
+<h2 id="따라-하기-2-점심-저녁-간식-탭-만들기-프롬프트-3">따라 하기 2: 점심 · 저녁 · 간식 탭 만들기 (프롬프트 3)</h2>
+<p><strong>4단계.</strong> 이번에는 조금 큰 기능입니다. <strong>프롬프트 3</strong> 을 보냅니다.</p>
+
+<div class="prompt" id="p3"><div class="ph"><b>프롬프트 3</b> · [복사] 를 눌러 AI Studio 채팅 칸에 붙여 넣기</div><pre><code class="language-plaintext">화면 위쪽에 &#x27;점심 · 저녁 · 간식&#x27; 탭 세 개를 만들어 줘. 탭마다 메뉴 목록을 따로 가지고, 저녁 기본 메뉴는 치킨, 삼겹살, 피자, 족발, 회, 곱창, 부대찌개, 파스타, 간식 기본 메뉴는 붕어빵, 아이스크림, 마카롱, 호떡, 탕후루, 와플로 해 줘. 결과 글도 &quot;오늘 저녁은 ○○!&quot; 처럼 탭에 맞게 바뀌고, 탭마다 룰렛 색깔 분위기도 조금 다르게. AI(Gemini API)나 서버는 쓰지 말고.</code></pre></div>
+
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>부분</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>화면 위쪽에</code></td>
+<td>탭이 생길 <strong>자리</strong>를 정한다</td>
+</tr>
+<tr>
+<td><code>탭마다 메뉴 목록을 따로</code></td>
+<td>저녁 메뉴를 바꿔도 점심 메뉴는 그대로 남게</td>
+</tr>
+<tr>
+<td>저녁 · 간식 기본 메뉴</td>
+<td>처음부터 채워 두면 바로 돌릴 수 있다. <strong>내가 좋아하는 메뉴로 바꿔도 된다</strong></td>
+</tr>
+<tr>
+<td><code>결과 글도 ... 탭에 맞게</code></td>
+<td>저녁인데 "오늘 점심은" 이 나오는 실수를 막는다</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../images/r12_feat2_request.jpg" target="_blank"><img src="../images/r12_feat2_request.jpg" alt="프롬프트 3 을 입력 칸에 넣은 모습" loading="lazy"></a><figcaption>프롬프트 3 을 입력 칸에 넣은 모습</figcaption></figure>
+<p><strong>5단계.</strong> 이 교안에서는 <strong>약 1분 20초</strong>(Ran for 1m 18s) 걸렸습니다. 위쪽에 <strong>점심 · 저녁 · 간식</strong> 탭이 생겼고, 3단계에서 넣은 <strong>마라탕도 그대로</strong> 남아 있습니다 (브라우저에 저장했기 때문).</p>
+<figure><a href="../images/r13_feat2_done.jpg" target="_blank"><img src="../images/r13_feat2_done.jpg" alt="탭이 생긴 모습. 점심 탭에는 내가 바꾼 메뉴(마라탕)가 그대로 있다" loading="lazy"></a><figcaption>탭이 생긴 모습. 점심 탭에는 내가 바꾼 메뉴(마라탕)가 그대로 있다</figcaption></figure>
+<p><strong>6단계.</strong> <strong>저녁</strong> 탭을 누르고 돌려 봅니다. 룰렛 색이 저녁 분위기로 바뀌고, 결과가 <strong>"오늘 저녁은 회!"</strong> 처럼 나옵니다.</p>
+<figure><a href="../images/r14_dinner_result.jpg" target="_blank"><img src="../images/r14_dinner_result.jpg" alt="저녁 탭에서 돌린 결과. &quot;오늘 저녁은 회!&quot; 와 짧은 설명" loading="lazy"></a><figcaption>저녁 탭에서 돌린 결과. &quot;오늘 저녁은 회!&quot; 와 짧은 설명</figcaption></figure>
+<h2 id="알아-두기-망가지면-되돌리기-restore">알아 두기: 망가지면 되돌리기 (Restore)</h2>
+<p>고쳐 달라고 했더니 오히려 이상해질 때도 있습니다. 걱정하지 마세요. Gemini 의 답 아래마다 <strong>Restore</strong>(되돌리기) 버튼이 있습니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>버튼</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Restore</strong></td>
+<td>그 답을 받았을 때의 앱으로 <strong>되돌린다</strong></td>
+</tr>
+<tr>
+<td>View changes</td>
+<td>그 답에서 무엇이 바뀌었는지 본다 (코드라 몰라도 된다)</td>
+</tr>
+<tr>
+<td>👍 / 👎</td>
+<td>답이 좋았는지 Google 에 알려 준다 (안 눌러도 된다)</td>
+</tr>
+</tbody>
+</table></div>
+<p>되돌린 다음에는 부탁을 <strong>더 작게 나눠서</strong> 다시 보내 보세요.</p>
+<blockquote class="note">
+<p>앱을 고칠 때마다 미리보기는 <strong>처음 화면으로 돌아갑니다.</strong> 버튼을 다시 눌러 확인하면 됩니다. (이 앱의 메뉴처럼 '브라우저에 저장' 한 것은 남아 있습니다.)</p>
+</blockquote>
+<h2 id="내-마음대로-더-해-보기-선택">내 마음대로 더 해 보기 (선택)</h2>
+<p>아래처럼 부탁해도 모두 <strong>키 없이</strong> 만들 수 있습니다. 끝에 늘 <strong>"AI(Gemini API)나 서버는 쓰지 말고"</strong> 를 붙이세요.</p>
 <ul>
-<li class="chk">☐ 부산 · 2일 · 맛집+자연 · 보통으로 일정이 만들어졌다.</li>
-<li class="chk">☐ 하루마다 오전 · 오후 · 저녁 카드가 있고, 카드마다 예상 비용이 있다.</li>
-<li class="chk">☐ (오류가 났다면) 콘솔에서 오류 번호를 찾아 읽어 보았다.</li>
+<li>"룰렛 가운데 동그라미를 웃는 얼굴로 바꿔 줘"</li>
+<li>"결과가 나오면 '한 번만 더!' 버튼으로 딱 한 번 다시 돌릴 수 있게 해 줘"</li>
+<li>"어두운 화면(다크 모드) 켜기 · 끄기 버튼을 만들어 줘"</li>
+</ul>
+<blockquote class="note">
+<p><strong>조심!</strong> "AI 가 메뉴를 추천해 줘" 처럼 부탁하면 앱이 Gemini 를 부르게 되어 <strong>키가 필요한 앱</strong>이 됩니다. 이 교안에서는 하지 않습니다. (오른쪽 아래 추천 카드 중 <strong>AI Features</strong> 도 같은 이유로 누르지 않습니다.)</p>
+</blockquote>
+<h2 id="확인">확인</h2>
+<ul>
+<li class="chk">☐ 메뉴를 지우고 새 메뉴를 넣을 수 있다.</li>
+<li class="chk">☐ 미리보기 위쪽의 새로 고침(↻)을 눌러도 바꾼 메뉴가 남아 있다.</li>
+<li class="chk">☐ 점심 · 저녁 · 간식 탭마다 메뉴와 결과 글이 다르다.</li>
 </ul>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
-<li>미리보기 화면의 '일정 만들기' 버튼을 누르면 앱 안에서 어떤 일이 차례로 일어나나요?</li>
-<li>오류 503 은 무슨 뜻이고, 어떻게 하면 되나요?</li>
-<li>콘솔에서 오류만 골라 보려면 어디를 누르나요?</li>
-<li>AI 가 만든 여행 일정에서 꼭 직접 확인해야 하는 것 세 가지는 무엇인가요?</li>
-<li>같은 조건으로 '다시 짜기' 를 누르면 왜 다른 일정이 나오나요?</li>
-</ol><nav class="pager"><a href="ch02.html"><small>← 이전</small>2장. 프롬프트로 앱 만들기</a><a class="next" href="ch04.html"><small>다음 →</small>4장. 대화로 기능 더하기 · 되돌리기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
+<li>기능을 한꺼번에 부탁하지 않고 하나씩 부탁하는 까닭은 무엇인가요?</li>
+<li>프롬프트 2 에서 "2개부터 12개까지" 라고 숫자를 정한 까닭은 무엇인가요?</li>
+<li>고친 뒤 앱이 망가지면 무엇을 누르나요?</li>
+<li>"AI 가 메뉴를 추천해 줘" 를 부탁하면 무엇이 달라지나요?</li>
+</ol><nav class="pager"><a href="ch02.html"><small>← 이전</small>2장. 앱 ① 점심 메뉴 룰렛 만들기</a><a class="next" href="ch04.html"><small>다음 →</small>4장. 배포 준비하고 GitHub 에 올리기</a></nav></article></div><footer>Google AI Studio 앱 만들기 학습 교안 · 강사 김대철 · <a href="https://github.com/sinaboro/google-ai-studio-app">GitHub</a></footer>
 <script>
 document.querySelectorAll('pre code').forEach(function(el){
   var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='복사';

@@ -22,10 +22,11 @@ GUIDE = DOCS / "guide"
 REPO = "sinaboro/google-ai-studio-app"
 TITLE = "Google AI Studio 앱 만들기"
 PDF = "Google_AI_Studio_앱만들기_학습교안.pdf"
-INTRO = ("프롬프트만으로 웹 앱을 만들고(Google AI Studio Build), 내 GitHub Pages · Render 주소로 배포해 "
-         "누구나 접속하게 만드는 학생용 교안입니다. 프롬프트 상자의 <b>[복사]</b> 단추를 눌러 그대로 붙여 넣으세요.")
-DEMOS = [("여정노트 (AI 여행 일정 도우미, GitHub Pages)", "https://sinaboro.github.io/yeojeong-note-app/", "8~10장"),
-         ("집사 몰래 사고 치기 (키 없는 게임, Render)", "https://cat-mischief-game.onrender.com", "11장")]
+INTRO = ("코딩을 몰라도 우리말 프롬프트만으로 웹 앱을 만들고(Google AI Studio Build), GitHub + Render 로 내 주소에 배포해 "
+         "친구 휴대폰에서도 열어 보는 생초보용 교안입니다. 두 앱 모두 <b>API 키가 필요 없습니다.</b> "
+         "프롬프트 상자의 <b>[복사]</b> 단추를 눌러 그대로 붙여 넣으세요.")
+DEMOS = [("오늘 뭐 먹지? 점심 메뉴 룰렛 (Render)", "https://lunch-roulette-ccyq.onrender.com", "2~5장"),
+         ("집사 몰래 사고 치기 (고양이 게임, Render)", "https://cat-mischief-game.onrender.com", "6~7장")]
 
 PROMPTS = []   # (번호, 장 제목, 글, 장 파일)
 
