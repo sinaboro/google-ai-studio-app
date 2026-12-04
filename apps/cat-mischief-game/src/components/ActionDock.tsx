@@ -1,3 +1,4 @@
+// ActionDock : 화면 아래 장난 버튼 5개. 누르면 App 의 onTriggerMischief(장난 종류) 를 부른다
 import React from 'react';
 import {
   ButlerState,
@@ -21,16 +22,18 @@ export const ActionDock: React.FC<ActionDockProps> = ({
   disabled,
   onTriggerMischief,
 }) => {
+  // 집사가 쳐다보는 중이면 버튼 색을 분홍으로 바꾸고 '들켜서 애교 쓰기' 로 안내한다
   const isLooking = butlerState === 'LOOKING';
 
   return (
     <div className="w-full bg-[#FFFDF8] border-t border-[#E4DAC7] px-2.5 py-2 sm:px-6 sm:py-2.5">
       <div className="max-w-5xl mx-auto">
         <div className="grid grid-cols-6 sm:grid-cols-5 gap-1.5 sm:gap-3">
+          {/* MISCHIEF_ORDER 순서대로 버튼을 만든다. 휴대폰에서는 6칸 격자에 3개·2개로 두 줄, 넓은 화면에서는 5칸 한 줄 */}
           {MISCHIEF_ORDER.map((type, idx) => {
             const config = MISCHIEF_CONFIGS[type];
             const onCooldown = cooldowns[type];
-            const isDisabled = disabled || onCooldown;
+            const isDisabled = disabled || onCooldown;  // 게임 중이 아니거나 쿨타임이면 누를 수 없다
             const colSpanClass = idx < 3 ? 'col-span-2 sm:col-span-1' : 'col-span-3 sm:col-span-1';
 
             return (
@@ -55,6 +58,7 @@ export const ActionDock: React.FC<ActionDockProps> = ({
                     ? '준비 중...'
                     : isLooking
                       ? '들켜서 애교 쓰기!'
+                      // 버튼에 보이는 점수는 지금 콤보를 곱한 값
                       : `+${config.points * combo}점 · 분노 +${config.angerIncrease}%`}
                 </span>
                 <span className="hidden md:inline-block absolute top-1 right-1.5 text-[10px] font-bold opacity-55">

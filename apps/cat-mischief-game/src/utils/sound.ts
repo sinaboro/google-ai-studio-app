@@ -1,7 +1,11 @@
+// sound.ts : 효과음 엔진. 소리 파일 없이 Web Audio API 로 파형(오실레이터)을 만들어 소리를 낸다
+// 공통 패턴 : 오실레이터(음 높이·파형) → gain(음량) → 스피커. 음 높이와 음량을 시간에 따라 바꿔 효과음을 흉내 낸다
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
 
+  // AudioContext 는 처음 필요할 때 한 번만 만든다. 음소거면 null 을 돌려줘서 모든 play 함수가 아무것도 하지 않는다
+  // 브라우저가 소리를 잠가 둔 상태(suspended)면 resume 으로 깨운다
   private getContext(): AudioContext | null {
     if (this.muted || typeof window === 'undefined') {
       return null;
@@ -25,10 +29,12 @@ class SoundEngine {
     this.muted = muted;
   }
 
+  // 게임 시작 버튼을 누를 때 불러서 소리를 미리 깨운다 (브라우저는 사용자 동작 뒤에만 소리를 허락한다)
   public unlock(): void {
     this.getContext();
   }
 
+  // 컵 : 높은 음이 빠르게 내려가는 '휙' + 유리 부딪히는 '쨍' 두 번
   public playCupFall(): void {
     const ctx = this.getContext();
     if (!ctx) return;
@@ -60,12 +66,13 @@ class SoundEngine {
     });
   }
 
+  // 화분 : 낮은 '쿵' + 도자기 깨지는 짧은 소리 세 번
   public playPotFall(): void {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
 
-    // Terracotta thud + rumble
+    // 화분이 떨어지는 낮은 '쿵'
     const thud = ctx.createOscillator();
     const tGain = ctx.createGain();
     thud.type = 'sine';
@@ -78,7 +85,7 @@ class SoundEngine {
     thud.start(now);
     thud.stop(now + 0.27);
 
-    // Ceramic crackle
+    // 도자기 깨지는 소리
     [540, 390, 620].forEach((freq, idx) => {
       const crack = ctx.createOscillator();
       const cGain = ctx.createGain();
@@ -159,6 +166,7 @@ class SoundEngine {
     });
   }
 
+  // 콤보 : 콤보가 클수록 높은 음 (최대 1100Hz)
   public playComboChime(combo: number): void {
     const ctx = this.getContext();
     if (!ctx) return;
@@ -200,6 +208,7 @@ class SoundEngine {
     });
   }
 
+  // 귀여운 '야옹' : 음이 올라갔다 내려오는 소리 + 반짝이는 높은 음 두 개
   public playCuteMeow(): void {
     const ctx = this.getContext();
     if (!ctx) return;
@@ -296,4 +305,5 @@ class SoundEngine {
   }
 }
 
+// 앱 전체가 같은 효과음 엔진 하나를 쓴다
 export const soundEngine = new SoundEngine();

@@ -1,3 +1,5 @@
+// GameOverOverlay : 분노 100% 로 게임이 끝났을 때 보이는 결과 카드
+// 이번 점수 · TOP5 기록(이번 기록은 강조) · 장난별 횟수 · 다시 하기 버튼
 import React from 'react';
 import { MischiefCounts, ScoreRecord } from '../types/game';
 
@@ -33,7 +35,7 @@ export const GameOverOverlay: React.FC<GameOverOverlayProps> = ({
           집사가 참다못해 폭발해 버렸습니다.
         </p>
 
-        {/* Final Score */}
+        {/* 이번 점수 */}
         <div className="bg-[#FFF7ED] border border-[#FDBA74] rounded-xl p-3.5 mb-4">
           <div className="text-xs font-semibold text-[#9A3412] mb-0.5">최종 점수</div>
           <div className="font-display text-4xl text-[#C2410C] tabular-nums">
@@ -46,7 +48,7 @@ export const GameOverOverlay: React.FC<GameOverOverlayProps> = ({
           )}
         </div>
 
-        {/* Top 5 Records */}
+        {/* TOP5 기록 */}
         <div className="bg-[#F7F1E4] border border-[#E5DAC5] rounded-xl p-3.5 text-left mb-4">
           <div className="text-xs font-bold text-[#4A3F35] mb-2">
             내 최고 기록 TOP 5
@@ -56,6 +58,7 @@ export const GameOverOverlay: React.FC<GameOverOverlayProps> = ({
           ) : (
             <div className="space-y-1.5 text-xs sm:text-sm tabular-nums">
               {topRecords.map((rec, index) => {
+                // 이번 판 기록이면 색을 달리해 표시한다
                 const isCurrent = rec.id === currentRecordId;
                 return (
                   <div
@@ -78,7 +81,7 @@ export const GameOverOverlay: React.FC<GameOverOverlayProps> = ({
           )}
         </div>
 
-        {/* Mischief Summary */}
+        {/* 장난별 횟수 */}
         <div className="bg-[#FAF6EC] border border-[#E5DAC5] rounded-xl p-3 text-xs text-[#3F352C] space-y-1 mb-4 tabular-nums">
           <div className="flex justify-between">
             <span>컵 {counts.cup}회 · 화분 {counts.pot}회 · 휴지 {counts.tissue}회</span>

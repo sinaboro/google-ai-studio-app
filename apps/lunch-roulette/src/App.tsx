@@ -1,3 +1,6 @@
+// App.tsx : 메뉴 룰렛 화면 전체 (Google AI Studio 가 만든 코드에 설명 주석을 더함)
+// 흐름 : 탭(점심·저녁·간식) 고르기 → 룰렛 돌리기(3초 애니메이션) → 당첨 메뉴 + 꽃가루 + 소리 → 최근 기록 5개
+// 메뉴 목록·기록·마지막 탭은 브라우저 localStorage 에 저장되어 새로고침해도 남는다
 import {Plus, RotateCcw, RotateCw, Trash2, Volume2, VolumeX, X} from 'lucide-react';
 import {type FormEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {ConfettiBurst} from './components/ConfettiBurst';
@@ -13,26 +16,34 @@ import {
 } from './data/menus';
 import {playTickSound, playWinChime} from './utils/sound';
 
+// 룰렛이 도는 시간 (밀리초) = 3초
 const SPIN_DURATION_MS = 3000;
+// localStorage 에 저장할 때 쓰는 이름(키). 뒤의 -v1 은 저장 형식이 바뀌면 숫자를 올려 옛 데이터와 섞이지 않게 하려는 것
 const MENUS_BY_TAB_KEY = 'roulette-menus-by-tab-v1';
 const LEGACY_LUNCH_MENUS_KEY = 'lunch-roulette-menus-v1';
 const HISTORY_BY_TAB_KEY = 'roulette-history-by-tab-v1';
 const ACTIVE_TAB_KEY = 'roulette-active-tab-v1';
 
+// 룰렛 상태 3가지 : 멈춤(IDLE) → 도는 중(SPINNING) → 결과 표시(RESULT)
 type SpinPhase = 'IDLE' | 'SPINNING' | 'RESULT';
+// 탭 이름(lunch·dinner·snack)마다 메뉴 목록 / 기록을 따로 가지는 객체 타입
 type MenusByTab = Record<MealTabId, LunchMenu[]>;
 type HistoryByTab = Record<MealTabId, string[]>;
 
+// 룰렛이 rotationDeg 만큼 돌았을 때 위쪽 바늘이 가리키는 칸 번호를 구한다
+// 바퀴가 시계 방향으로 돌면 바늘은 반대로 움직이는 셈이라 -rotationDeg 를 쓰고, 0~359 로 맞춘 뒤 칸 크기로 나눈다
 function getMenuIndexAtRotation(rotationDeg: number, count: number): number {
   const sliceAngle = 360 / count;
   const normalized = (((-rotationDeg % 360) + 360) % 360);
   return Math.floor(normalized / sliceAngle) % count;
 }
 
+// 처음엔 빠르고 끝에서 천천히 멈추는 움직임 공식 (t : 0 → 1 진행률)
 function easeOutQuart(t: number): number {
   return 1 - Math.pow(1 - t, 4);
 }
 
+// localStorage 에서 읽은 값이 올바른 메뉴 배열인지 검사 (누가 값을 망가뜨렸어도 앱이 멈추지 않게)
 function isValidMenuArray(value: unknown): value is LunchMenu[] {
   if (!Array.isArray(value)) return false;
   const valid = value.filter(
@@ -48,6 +59,7 @@ function isValidMenuArray(value: unknown): value is LunchMenu[] {
   return valid.length >= MIN_MENU_COUNT;
 }
 
+// 탭마다 기본 메뉴 목록 (data/menus.ts 에 정의)
 function createDefaultMenusByTab(): MenusByTab {
   return {
     lunch: getTabConfig('lunch').defaultMenus,
@@ -56,6 +68,7 @@ function createDefaultMenusByTab(): MenusByTab {
   };
 }
 
+// 저장된 메뉴 목록을 읽는다. 없거나 망가졌으면 기본 메뉴를 쓴다
 function loadMenusByTab(): MenusByTab {
   const defaults = createDefaultMenusByTab();
   try {
@@ -64,7 +77,7 @@ function loadMenusByTab(): MenusByTab {
       const parsed = JSON.parse(raw) as Partial<Record<MealTabId, unknown>>;
       return {
         lunch: isValidMenuArray(parsed.lunch)
-          ? parsed.lunch.slice(0, MAX_MENU_COUNT)
+          ? parsed.lunch.slice(0, MAX_MENU_COUNT)  // 메뉴 개수 상한을 넘으면 앞에서부터 MAX_MENU_COUNT 개만 쓴다
           : defaults.lunch,
         dinner: isValidMenuArray(parsed.dinner)
           ? parsed.dinner.slice(0, MAX_MENU_COUNT)
@@ -92,6 +105,7 @@ function loadMenusByTab(): MenusByTab {
   return defaults;
 }
 
+// 탭별 최근 당첨 기록 (최대 5개)
 function loadHistoryByTab(): HistoryByTab {
   const empty: HistoryByTab = {lunch: [], dinner: [], snack: []};
   try {
@@ -108,6 +122,7 @@ function loadHistoryByTab(): HistoryByTab {
   }
 }
 
+// 마지막으로 보던 탭. 저장된 값이 없거나 이상하면 점심 탭
 function loadActiveTab(): MealTabId {
   try {
     const saved = window.localStorage.getItem(ACTIVE_TAB_KEY);
@@ -120,14 +135,18 @@ function loadActiveTab(): MealTabId {
   return 'lunch';
 }
 
+// 화면 컴포넌트. useState 의 값이 바뀌면 React 가 화면을 다시 그린다
 export default function App() {
+  // useState(함수) : 처음 한 번만 함수를 실행해 localStorage 에서 초깃값을 읽는다
   const [activeTab, setActiveTab] = useState<MealTabId>(loadActiveTab);
   const [menusByTab, setMenusByTab] = useState<MenusByTab>(loadMenusByTab);
   const [historyByTab, setHistoryByTab] = useState<HistoryByTab>(loadHistoryByTab);
 
+  // 메뉴 추가 입력 칸의 글자와, 입력이 잘못됐을 때 보여 줄 안내 문구
   const [newMenuName, setNewMenuName] = useState<string>('');
   const [formNotice, setFormNotice] = useState<string | null>(null);
 
+  // 룰렛 상태 · 회전 각도 · 바늘 흔들림 · 당첨 메뉴 · 진행률(0~1) · 꽃가루 재생 번호 · 소리 켜짐
   const [phase, setPhase] = useState<SpinPhase>('IDLE');
   const [rotation, setRotation] = useState<number>(0);
   const [pointerKick, setPointerKick] = useState<number>(0);
@@ -136,19 +155,23 @@ export default function App() {
   const [confettiKey, setConfettiKey] = useState<number>(0);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
+  // useRef : 값이 바뀌어도 화면을 다시 그리지 않는 보관함. 애니메이션 도중 최신 값을 읽고 쓰는 데 쓴다
   const rotationRef = useRef<number>(0);
-  const rafRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);  // requestAnimationFrame 번호 (애니메이션을 멈출 때 필요)
   const kickTimeoutRef = useRef<number | null>(null);
   const soundEnabledRef = useRef<boolean>(soundEnabled);
 
+  // useMemo : activeTab 이 바뀔 때만 다시 계산한다
   const tabConfig = useMemo(() => getTabConfig(activeTab), [activeTab]);
   const menus = menusByTab[activeTab];
   const history = historyByTab[activeTab];
 
+  // 소리 설정을 ref 에도 복사 → 애니메이션 함수 안에서 최신 설정을 읽을 수 있다
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
 
+  // 아래 useEffect 들 : 값이 바뀔 때마다 localStorage 에 저장한다 ([ ] 안의 값이 바뀔 때 실행)
   useEffect(() => {
     try {
       window.localStorage.setItem(ACTIVE_TAB_KEY, activeTab);
@@ -173,6 +196,7 @@ export default function App() {
     }
   }, [historyByTab]);
 
+  // 컴포넌트가 화면에서 사라질 때 돌던 애니메이션과 타이머를 정리한다 (정리 함수)
   useEffect(() => {
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -180,22 +204,26 @@ export default function App() {
     };
   }, []);
 
+  // 지금 바늘이 가리키는 메뉴 (돌아가는 동안 화면에 실시간으로 보여 준다)
   const currentPointerMenu = useMemo(() => {
     const idx = getMenuIndexAtRotation(rotation, menus.length);
     return menus[idx] ?? menus[0];
   }, [rotation, menus]);
 
+  // 기본 메뉴에서 바뀌었는지 → '기본 메뉴로 되돌리기' 버튼을 보여 줄지 정한다
   const isCustomized = useMemo(() => {
     const defaults = tabConfig.defaultMenus;
     if (menus.length !== defaults.length) return true;
     return menus.some((m, idx) => m.name !== defaults[idx].name);
   }, [menus, tabConfig]);
 
+  // 한 칸의 당첨 확률 % (모든 칸이 같은 크기이므로 100 / 칸 수). 20.0 → 20 처럼 .0 은 떼어 낸다
   const sharePercent = useMemo(() => {
     const raw = (100 / menus.length).toFixed(1);
     return raw.endsWith('.0') ? raw.slice(0, -2) : raw;
   }, [menus.length]);
 
+  // 탭 바꾸기 : 도는 중에는 막고, 결과·입력 칸을 비운다
   const handleSelectTab = (nextTab: MealTabId) => {
     if (phase === 'SPINNING' || nextTab === activeTab) return;
     setActiveTab(nextTab);
@@ -205,6 +233,7 @@ export default function App() {
     setFormNotice(null);
   };
 
+  // 룰렛 돌리기 : 당첨 칸을 먼저 무작위로 정해 두고, 그 칸에서 멈추도록 끝 각도를 거꾸로 계산한다
   const handleSpin = useCallback(() => {
     if (phase === 'SPINNING' || menus.length < MIN_MENU_COUNT) return;
 
@@ -219,17 +248,19 @@ export default function App() {
     const activeMenus = menus;
     const sliceAngle = 360 / activeMenus.length;
     const startRotation = rotationRef.current;
-    const targetSliceIndex = Math.floor(Math.random() * activeMenus.length);
+    const targetSliceIndex = Math.floor(Math.random() * activeMenus.length);  // 0 ~ (칸 수 - 1) 중 무작위 → 당첨 칸
 
     // 경계선에 걸치지 않도록 칸 안쪽에 안전하게 멈추도록 각도 설정
     const margin = Math.min(8, sliceAngle * 0.18);
     const insideOffset = margin + Math.random() * (sliceAngle - margin * 2);
     const desiredOriginalAngle = targetSliceIndex * sliceAngle + insideOffset;
 
+    // 지금 각도와 목표 각도를 0~359 로 맞춰 '앞으로 얼마나 더 돌아야 하는지(deltaMod)' 를 구한다
     const currentMod = ((startRotation % 360) + 360) % 360;
     const targetMod = (360 - desiredOriginalAngle) % 360;
     const deltaMod = (targetMod - currentMod + 360) % 360;
 
+    // 운영체제에서 '동작 줄이기' 를 켠 사용자는 1바퀴만, 아니면 6바퀴를 더 돌린다 (접근성 배려)
     const prefersReducedMotion =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -241,9 +272,11 @@ export default function App() {
     setProgress(0);
     setWinner(null);
 
+    // 칸 경계를 지날 때마다 '틱' 소리와 바늘 흔들림을 내려고 지난 경계 번호를 기억한다
     let lastBoundaryIndex = Math.floor(startRotation / sliceAngle);
     const startTime = performance.now();
 
+    // step : 브라우저가 화면을 새로 그릴 때마다(초당 약 60번) 불리는 함수. 진행률에 맞춰 각도를 바꾼다
     const step = (now: number) => {
       const elapsed = now - startTime;
       const t = Math.min(elapsed / SPIN_DURATION_MS, 1);
@@ -255,6 +288,7 @@ export default function App() {
       setRotation(nextRotation);
       setProgress(t);
 
+      // 새 칸 경계를 넘었으면 바늘을 -16도 튕기고 65ms 뒤 제자리로, 소리가 켜져 있으면 틱 소리
       const currentBoundaryIndex = Math.floor(nextRotation / sliceAngle);
       if (!prefersReducedMotion && currentBoundaryIndex !== lastBoundaryIndex) {
         lastBoundaryIndex = currentBoundaryIndex;
@@ -270,6 +304,7 @@ export default function App() {
         }
       }
 
+      // 아직 3초가 안 됐으면 다음 프레임 예약, 다 됐으면 결과 처리
       if (t < 1) {
         rafRef.current = requestAnimationFrame(step);
       } else {
@@ -279,12 +314,14 @@ export default function App() {
         setPointerKick(0);
         setProgress(1);
 
+        // 멈춘 각도에서 바늘이 가리키는 칸 = 처음에 정한 당첨 칸
         const winningIdx = getMenuIndexAtRotation(finalRotation, activeMenus.length);
         const winningMenu = activeMenus[winningIdx];
 
         setWinner(winningMenu);
         setPhase('RESULT');
-        setConfettiKey((prev) => prev + 1);
+        setConfettiKey((prev) => prev + 1);  // 번호를 바꿔 꽃가루 컴포넌트를 다시 터뜨린다
+        // 기록 맨 앞에 당첨 메뉴를 넣고 5개까지만 남긴다
         setHistoryByTab((prev) => ({
           ...prev,
           [spinningTab]: [winningMenu.name, ...prev[spinningTab]].slice(0, 5),
@@ -298,10 +335,11 @@ export default function App() {
     };
 
     rafRef.current = requestAnimationFrame(step);
-  }, [phase, menus, activeTab]);
+  }, [phase, menus, activeTab]);  // [ ] 안의 값이 바뀔 때만 함수를 새로 만든다 (useCallback)
 
+  // 메뉴 추가 : 빈 이름 · 개수 초과 · 중복 이름을 차례로 검사한 뒤 추가한다
   const handleAddMenu = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+    event.preventDefault();  // 폼 제출 시 페이지가 새로고침되는 기본 동작을 막는다
     if (phase === 'SPINNING') return;
 
     const trimmed = newMenuName.trim();
@@ -320,15 +358,16 @@ export default function App() {
       return;
     }
 
-    const colorChoice = pickNextWheelColor(menus, tabConfig.palette);
+    const colorChoice = pickNextWheelColor(menus, tabConfig.palette);  // 이미 쓰인 색과 겹치지 않는 다음 색을 고른다
     const added: LunchMenu = {
-      id: `custom-${activeTab}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `custom-${activeTab}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,  // 겹치지 않는 고유 id : 탭 이름 + 현재 시각 + 무작위 4글자
       name: trimmed,
       ...colorChoice,
       category: '직접 추가',
       tagline: `${trimmed}, 오늘 ${tabConfig.label}으로 딱 좋아요!`,
     };
 
+    // state 는 직접 고치지 않고 새 객체를 만들어 바꾼다 (...prev 로 다른 탭은 그대로 복사)
     setMenusByTab((prev) => ({
       ...prev,
       [activeTab]: [...prev[activeTab], added],
@@ -341,6 +380,7 @@ export default function App() {
     }
   };
 
+  // 메뉴 삭제 : 최소 개수보다 적어지면 막는다
   const handleDeleteMenu = (idToDelete: string) => {
     if (phase === 'SPINNING') return;
 
@@ -351,7 +391,7 @@ export default function App() {
 
     setMenusByTab((prev) => ({
       ...prev,
-      [activeTab]: prev[activeTab].filter((item) => item.id !== idToDelete),
+      [activeTab]: prev[activeTab].filter((item) => item.id !== idToDelete),  // filter : 지울 id 가 아닌 메뉴만 남긴다
     }));
     setFormNotice(null);
 
@@ -361,6 +401,7 @@ export default function App() {
     }
   };
 
+  // 지금 탭의 메뉴를 기본 목록으로 되돌린다
   const handleResetMenus = () => {
     if (phase === 'SPINNING') return;
     setMenusByTab((prev) => ({
@@ -380,14 +421,16 @@ export default function App() {
     }));
   };
 
-  const remainingSeconds = Math.max(0, Math.ceil((1 - progress) * 3));
+  const remainingSeconds = Math.max(0, Math.ceil((1 - progress) * 3));  // 진행률로 남은 초(3 → 0)를 계산해 버튼에 보여 준다
   const isAtMax = menus.length >= MAX_MENU_COUNT;
   const isAtMin = menus.length <= MIN_MENU_COUNT;
+  // 꽃가루 색 = 지금 탭의 룰렛 색 중 8개
   const confettiColors = useMemo(
     () => tabConfig.palette.slice(0, 8).map((c) => c.color),
     [tabConfig],
   );
 
+  // 화면 구성 : 꽃가루 → 위쪽 헤더(탭·소리 버튼) → 룰렛과 돌리기 버튼 → 메뉴 편집 → 최근 기록
   return (
     <div
       className="flex min-h-dvh flex-col text-stone-900 transition-colors duration-300"

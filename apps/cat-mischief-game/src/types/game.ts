@@ -1,9 +1,14 @@
+// game.ts : 게임에서 쓰는 타입과 설정값 모음 (점수·분노·쿨타임 같은 숫자를 바꿔 난이도를 조절할 수 있다)
+// 게임 단계 : 시작 화면 → 게임 중 → 게임 끝
 export type GamePhase = 'TITLE' | 'PLAYING' | 'GAME_OVER';
 
+// 고양이가 칠 수 있는 장난 5가지
 export type MischiefType = 'cup' | 'pot' | 'tissue' | 'sofa' | 'keyboard';
 
+// 집사 상태 : 일하는 중 → 돌아보려는 경고 → 쳐다보는 중 / 귀여움에 녹음 / 분노 폭발(게임 끝)
 export type ButlerState = 'WORKING' | 'WARNING' | 'LOOKING' | 'MELTED' | 'EXPLODED';
 
+// 화면에 그릴 고양이 자세
 export type CatPose =
   | 'IDLE'
   | 'CUP_ACTION'
@@ -14,6 +19,7 @@ export type CatPose =
   | 'CHURU_EATING'
   | 'CUTE_CAUGHT';
 
+// 장난 하나의 설정 : 점수, 올라가는 분노, 다시 할 수 있을 때까지 기다리는 시간(쿨타임), 단축키, 고양이·말풍선 위치
 export interface MischiefConfig {
   id: MischiefType;
   label: string;
@@ -27,6 +33,7 @@ export interface MischiefConfig {
   sfxLabel: string;
 }
 
+// 점수가 뜨는 말풍선 (tone 에 따라 색이 다르다)
 export interface FloatingPopup {
   id: number;
   x: number;
@@ -36,6 +43,7 @@ export interface FloatingPopup {
   tone: 'score' | 'calm' | 'warn';
 }
 
+// 게임 끝 화면에 보여 줄 장난 횟수 통계
 export interface MischiefCounts {
   cup: number;
   pot: number;
@@ -47,12 +55,14 @@ export interface MischiefCounts {
   maxCombo: number;
 }
 
+// 바닥에 잠깐 나타나는 츄르 (누르면 분노가 줄어든다)
 export interface ChuruItem {
   id: number;
   x: number;
   y: number;
 }
 
+// 최고 기록 5개를 저장할 때 쓰는 형식
 export interface ScoreRecord {
   id: string;
   score: number;
@@ -60,8 +70,10 @@ export interface ScoreRecord {
   stage: number;
 }
 
+// 버튼에 늘어놓는 순서
 export const MISCHIEF_ORDER: MischiefType[] = ['cup', 'pot', 'tissue', 'sofa', 'keyboard'];
 
+// 장난마다 점수와 분노 증가량 : 점수가 높은 장난일수록 분노도 많이 오르고 쿨타임도 길다
 export const MISCHIEF_CONFIGS: Record<MischiefType, MischiefConfig> = {
   cup: {
     id: 'cup',
@@ -125,6 +137,7 @@ export const MISCHIEF_CONFIGS: Record<MischiefType, MischiefConfig> = {
   },
 };
 
+// 집사에게 들켰을 때 무작위로 고르는 잔소리 대사
 export const BUTLER_NAG_LINES: readonly string[] = [
   '야! 지금 방금 뭐 건드렸지?!',
   '내 물컵에 손대지 말랬잖아!',
@@ -148,6 +161,7 @@ export const BUTLER_NAG_LINES: readonly string[] = [
   '아이고 두통이야... 근데 왜 이렇게 귀엽냐.',
 ];
 
+// 츄르가 나타날 수 있는 바닥 위치 5곳 (SVG 좌표)
 export const CHURU_SPAWN_SPOTS: readonly { x: number; y: number }[] = [
   { x: 255, y: 425 },
   { x: 345, y: 432 },
@@ -156,9 +170,9 @@ export const CHURU_SPAWN_SPOTS: readonly { x: number; y: number }[] = [
   { x: 295, y: 396 },
 ];
 
-export const CAT_HOME_POS = { x: 470, y: 416 };
-export const CUTE_ANGER_RELIEF = 10;
-export const CHURU_ANGER_RELIEF = 20;
-export const CHURU_DURATION_MS = 5000;
-export const STAGE_INTERVAL_MS = 30000;
-export const COMBO_WINDOW_MS = 3000;
+export const CAT_HOME_POS = { x: 470, y: 416 };  // 고양이 기본 위치
+export const CUTE_ANGER_RELIEF = 10;  // 들켜서 귀여운 척 성공하면 분노 -10
+export const CHURU_ANGER_RELIEF = 20;  // 츄르를 먹으면 분노 -20
+export const CHURU_DURATION_MS = 5000;  // 츄르가 바닥에 머무는 시간 5초
+export const STAGE_INTERVAL_MS = 30000;  // 30초마다 단계(난이도)가 올라간다
+export const COMBO_WINDOW_MS = 3000;  // 3초 안에 다음 장난을 치면 콤보 (점수 × 콤보 수)

@@ -1,3 +1,4 @@
+// RouletteWheel : SVG 로 그린 원형 룰렛. 각도(rotation)는 App 이 계산해서 넘겨주고 이 컴포넌트는 그리기만 한다
 import {UtensilsCrossed} from 'lucide-react';
 import type {LunchMenu} from '../data/menus';
 
@@ -12,6 +13,7 @@ interface RouletteWheelProps {
   onCenterClick: () => void;
 }
 
+// SVG 좌표계(400×400) 기준 크기 : 중심점, 바깥 테두리, 칸, 경계 핀, 글자 위치의 반지름
 const CENTER = 200;
 const OUTER_RIM_RADIUS = 188;
 const SLICE_RADIUS = 176;
@@ -19,6 +21,7 @@ const PEG_RADIUS = 181;
 const TANGENTIAL_LABEL_RADIUS = 122;
 const RADIAL_LABEL_RADIUS = 116;
 
+// 시계 각도(12시 = 0도, 시계 방향) 를 x, y 좌표로 바꾼다. 수학 각도는 3시가 0도라서 90도를 뺀다
 function polarToCartesian(cx: number, cy: number, r: number, clockDeg: number) {
   const rad = ((clockDeg - 90) * Math.PI) / 180;
   return {
@@ -27,6 +30,8 @@ function polarToCartesian(cx: number, cy: number, r: number, clockDeg: number) {
   };
 }
 
+// 부채꼴 한 칸의 SVG path : 중심(M) → 시작점까지 선(L) → 끝점까지 호(A) → 닫기(Z)
+// 180도보다 큰 호면 largeArcFlag 를 1 로 해야 반대쪽 짧은 호로 그려지지 않는다
 function createSlicePath(startDeg: number, endDeg: number, radius: number): string {
   const start = polarToCartesian(CENTER, CENTER, radius, startDeg);
   const end = polarToCartesian(CENTER, CENTER, radius, endDeg);
@@ -49,7 +54,7 @@ export function RouletteWheel({
   tabLabel,
   onCenterClick,
 }: RouletteWheelProps) {
-  const sliceAngle = 360 / menus.length;
+  const sliceAngle = 360 / menus.length;  // 칸 하나의 각도
   const maxNameLength = menus.reduce((max, item) => Math.max(max, item.name.length), 0);
   // 9칸 이상이거나 긴 메뉴 이름이 있으면 방사형(radial) 텍스트 배치로 겹침 방지
   const useRadialLabels = menus.length >= 9 || maxNameLength >= 6;
@@ -108,12 +113,15 @@ export function RouletteWheel({
               transformOrigin: `${CENTER}px ${CENTER}px`,
             }}
           >
+            {/* 칸마다 부채꼴과 메뉴 이름을 그린다 */}
             {menus.map((menu, index) => {
               const startDeg = index * sliceAngle;
               const endDeg = (index + 1) * sliceAngle;
               const midDeg = startDeg + sliceAngle / 2;
+              // 멈춘 뒤 당첨된 칸이면 테두리로 강조하고, 나머지 칸은 조금 흐리게(0.78) 한다
               const isWinner = !isSpinning && winnerId === menu.id;
 
+              // 칸 수와 이름 길이에 따라 글자 크기를 고른다 (칸이 많고 이름이 길수록 작게)
               const fontSize = useRadialLabels
                 ? menus.length >= 11
                   ? menu.name.length >= 7
@@ -194,6 +202,7 @@ export function RouletteWheel({
 
             {/* 경계 핀(못) */}
             {menus.map((menu, index) => {
+              // 칸 경계마다 작은 원(핀)을 찍는다. 이 핀이 바늘 아래를 지날 때 틱 소리가 난다
               const pegPos = polarToCartesian(CENTER, CENTER, PEG_RADIUS, index * sliceAngle);
               return (
                 <g key={`peg-${menu.id}`}>

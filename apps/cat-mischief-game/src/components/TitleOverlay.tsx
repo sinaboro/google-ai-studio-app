@@ -1,3 +1,4 @@
+// TitleOverlay : 게임 시작 화면. 고양이 얼굴(SVG) · 게임 방법 · 최고 점수 · 시작 버튼
 import React from 'react';
 import { MISCHIEF_CONFIGS, MISCHIEF_ORDER } from '../types/game';
 
@@ -8,6 +9,7 @@ interface TitleOverlayProps {
 
 export const TitleOverlay: React.FC<TitleOverlayProps> = ({ bestScore, onStart }) => {
   return (
+    // fixed inset-0 : 화면 전체를 덮는 반투명 배경 위에 가운데 카드를 띄운다
     <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#2C241E]/45 backdrop-blur-[2px] p-4">
       <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto bg-[#FFFDF8] border border-[#DED2BE] rounded-2xl shadow-xl p-5 sm:p-7 text-center">
         <div className="mx-auto mb-3 w-20 h-16 flex items-center justify-center">

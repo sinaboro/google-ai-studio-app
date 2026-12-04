@@ -1,11 +1,15 @@
+// menus.ts : 룰렛에 쓰는 데이터 (탭 종류, 색 팔레트, 탭별 기본 메뉴)
+// 메뉴를 바꾸고 싶으면 아래 MEAL_TABS 의 defaultMenus 를 고치면 된다
 export type MealTabId = 'lunch' | 'dinner' | 'snack';
 
+// 룰렛 칸 색 한 벌 : 칸 색 · 그 위 글자 색(어두운 칸엔 흰 글자) · 연한 배경색
 export interface WheelColor {
   color: string;
   textColor: string;
   surfaceTint: string;
 }
 
+// 메뉴 하나. ? 가 붙은 항목은 없어도 된다
 export interface LunchMenu {
   id: string;
   name: string;
@@ -16,6 +20,7 @@ export interface LunchMenu {
   tagline?: string;
 }
 
+// 탭(점심·저녁·간식)마다 다른 문구 · 색 · 기본 메뉴
 export interface MealTabConfig {
   id: MealTabId;
   label: string;
@@ -32,9 +37,11 @@ export interface MealTabConfig {
   defaultMenus: LunchMenu[];
 }
 
+// 메뉴는 최소 2개, 최대 12개 (칸이 너무 많으면 글자가 안 보인다)
 export const MIN_MENU_COUNT = 2;
 export const MAX_MENU_COUNT = 12;
 
+// 탭별 색 팔레트 12색. 칸이 늘어나면 앞에서부터 차례로 쓴다
 const LUNCH_PALETTE: WheelColor[] = [
   {color: '#E11D48', textColor: '#FFFFFF', surfaceTint: '#FFF1F2'},
   {color: '#FBBF24', textColor: '#1C1917', surfaceTint: '#FFFBEB'},
@@ -80,6 +87,7 @@ const SNACK_PALETTE: WheelColor[] = [
   {color: '#DB2777', textColor: '#FFFFFF', surfaceTint: '#FDF2F8'},
 ];
 
+// 탭 설정 3개. ...LUNCH_PALETTE[0] 처럼 펼침 연산자로 색 3개 값을 메뉴 객체에 한 번에 넣는다
 export const MEAL_TABS: MealTabConfig[] = [
   {
     id: 'lunch',
@@ -285,10 +293,12 @@ export const MEAL_TABS: MealTabConfig[] = [
   },
 ];
 
+// id 로 탭 설정 찾기. 못 찾으면 첫 탭(점심)
 export function getTabConfig(tabId: MealTabId): MealTabConfig {
   return MEAL_TABS.find((t) => t.id === tabId) ?? MEAL_TABS[0];
 }
 
+// 새 메뉴에 줄 색 : 아직 안 쓴 색 중 첫 번째, 모두 썼으면 개수에 맞춰 돌려 쓴다
 export function pickNextWheelColor(existingMenus: LunchMenu[], palette: WheelColor[]): WheelColor {
   const usedColors = new Set(existingMenus.map((m) => m.color.toUpperCase()));
   const available = palette.find((c) => !usedColors.has(c.color.toUpperCase()));

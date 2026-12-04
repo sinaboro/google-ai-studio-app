@@ -1,3 +1,4 @@
+// HudBar : 화면 위 상태 막대. 점수 · 최고 점수 · 단계 · 콤보 · 집사 분노 게이지 · 소리 켜기/끄기
 import React from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { ButlerState } from '../types/game';
@@ -23,8 +24,10 @@ export const HudBar: React.FC<HudBarProps> = ({
   muted,
   onToggleMute,
 }) => {
+  // 분노 값을 0~100 사이 정수로 맞춘다
   const clampedAnger = Math.min(100, Math.max(0, Math.round(anger)));
 
+  // 분노 구간(0~39 평온, 40~74 거슬림, 75~ 폭발 직전)에 따라 글자와 게이지 색을 바꾼다
   const angerLabel =
     clampedAnger >= 75
       ? '폭발 직전'
@@ -46,6 +49,7 @@ export const HudBar: React.FC<HudBarProps> = ({
         ? 'text-amber-700'
         : 'text-emerald-700';
 
+  // 집사 상태에 맞는 한 줄 안내
   const butlerHint =
     butlerState === 'LOOKING'
       ? '집사가 쳐다보는 중 · 들키면 애교!'

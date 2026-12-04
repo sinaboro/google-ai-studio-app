@@ -1,3 +1,6 @@
+// GameSceneSvg : 거실 장면 전체를 SVG(900×490 좌표)로 그린다. 그림 파일 없이 도형으로만 그렸다
+// 화분·컵·소파·휴지·키보드를 직접 눌러도 장난이 된다. 집사와 고양이는 아래쪽 작은 컴포넌트로 나눠 그린다
+// 게임 상태는 모두 App 에서 props 로 받고, 이 컴포넌트는 받은 값대로 그리기만 한다
 import React from 'react';
 import {
   ButlerState,
@@ -27,6 +30,7 @@ interface GameSceneSvgProps {
   onCollectChuru: () => void;
 }
 
+// 말풍선 대사가 13자보다 길면 가운데에 가장 가까운 띄어쓰기에서 두 줄로 나눈다 (띄어쓰기가 없으면 반으로)
 function splitBubbleLines(text: string): [string, string?] {
   if (text.length <= 13) return [text];
   const mid = Math.floor(text.length / 2);
@@ -66,7 +70,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
   onTriggerMischief,
   onCollectChuru,
 }) => {
-  const isLooking = butlerState === 'LOOKING';
+  const isLooking = butlerState === 'LOOKING';  // 집사가 쳐다보는 중이면 빨간 시선 영역을 그린다
 
   return (
     <div className="relative w-full h-full flex items-center justify-center select-none overflow-hidden">
@@ -77,6 +81,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
         aria-label="고양이가 집사 몰래 사고 치는 거실 화면"
       >
         <defs>
+          {/* <defs> : 아래에서 url(#이름) 으로 불러 쓸 그라데이션 색을 미리 정의한다 */}
           <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FAF6EC" />
             <stop offset="100%" stopColor="#EFE7D6" />
@@ -103,12 +108,12 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           </linearGradient>
         </defs>
 
-        {/* Wall & Baseboard */}
+        {/* 벽과 걸레받이 */}
         <rect x="0" y="0" width="900" height="332" fill="url(#wallGrad)" />
         <rect x="0" y="324" width="900" height="10" fill="#DFD4BE" />
         <line x1="0" y1="334" x2="900" y2="334" stroke="#C5B69B" strokeWidth="2" />
 
-        {/* Floor & Wood Planks */}
+        {/* 나무 바닥 */}
         <rect x="0" y="334" width="900" height="156" fill="url(#floorGrad)" />
         <g stroke="#C6A174" strokeWidth="1.5" opacity="0.55">
           <line x1="0" y1="365" x2="900" y2="365" />
@@ -122,7 +127,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <line x1="780" y1="444" x2="770" y2="490" />
         </g>
 
-        {/* Window with Sunbeam */}
+        {/* 햇살이 들어오는 창문 */}
         <g>
           <rect x="74" y="38" width="176" height="162" rx="8" fill="url(#skyGrad)" stroke="#C8B69A" strokeWidth="6" />
           <ellipse cx="132" cy="92" rx="26" ry="11" fill="#FFFFFF" opacity="0.88" />
@@ -136,7 +141,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <polygon points="78,200 246,200 390,420 120,420" fill="url(#sunBeam)" pointerEvents="none" />
         </g>
 
-        {/* Framed Picture & Wall Clock */}
+        {/* 액자와 벽시계 */}
         <g>
           <rect x="308" y="64" width="96" height="72" rx="6" fill="#FFFDF9" stroke="#B69B7D" strokeWidth="4" />
           <rect x="318" y="74" width="76" height="52" rx="2" fill="#F3E9D7" />
@@ -150,13 +155,13 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <line x1="500" y1="92" x2="513" y2="96" stroke="#E86A33" strokeWidth="2" strokeLinecap="round" />
         </g>
 
-        {/* Cozy Woven Rug */}
+        {/* 러그 */}
         <g>
           <ellipse cx="442" cy="426" rx="188" ry="42" fill="#58776D" />
           <ellipse cx="442" cy="426" rx="170" ry="33" fill="none" stroke="#86A399" strokeWidth="2.5" strokeDasharray="8 6" />
         </g>
 
-        {/* Butler Gaze Warning Cone when Looking */}
+        {/* 집사가 쳐다볼 때 보이는 빨간 시선 영역 */}
         {isLooking && (
           <polygon
             points="750,248 40,200 40,470 750,310"
@@ -165,7 +170,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           />
         )}
 
-        {/* ==================== 1. POTTED PLANT (+150) ==================== */}
+        {/* ==================== 1. 화분 (+150점) : 눌러도 장난 ==================== */}
         <g
           onClick={() => isPlaying && onTriggerMischief('pot')}
           className={isPlaying ? 'cursor-pointer' : ''}
@@ -228,7 +233,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <rect x="16" y="198" width="108" height="205" fill="transparent" />
         </g>
 
-        {/* ==================== 2. SIDE TABLE & CUP (+100) ==================== */}
+        {/* ==================== 2. 협탁과 컵 (+100점) ==================== */}
         <g
           onClick={() => isPlaying && onTriggerMischief('cup')}
           className={isPlaying ? 'cursor-pointer' : ''}
@@ -307,7 +312,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <rect x="130" y="232" width="110" height="198" fill="transparent" />
         </g>
 
-        {/* ==================== 3. COZY SOFA (+250) ==================== */}
+        {/* ==================== 3. 소파 (+250점) ==================== */}
         <g
           onClick={() => isPlaying && onTriggerMischief('sofa')}
           className={isPlaying ? 'cursor-pointer' : ''}
@@ -392,7 +397,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <rect x="248" y="210" width="200" height="145" fill="transparent" />
         </g>
 
-        {/* ==================== 4. TISSUE STAND & ROLL (+200) ==================== */}
+        {/* ==================== 4. 휴지 걸이와 두루마리 (+200점) ==================== */}
         <g
           onClick={() => isPlaying && onTriggerMischief('tissue')}
           className={isPlaying ? 'cursor-pointer' : ''}
@@ -485,7 +490,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <rect x="448" y="264" width="106" height="175" fill="transparent" />
         </g>
 
-        {/* ==================== 5. DESK, MONITOR, KEYBOARD (+300) & BUTLER ==================== */}
+        {/* ==================== 5. 책상·모니터·키보드 (+300점) 와 집사 ==================== */}
         <g>
           <ellipse cx="705" cy="408" rx="135" ry="15" fill="#B59369" opacity="0.5" />
 
@@ -577,7 +582,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <ButlerCharacter state={butlerState} nagLine={butlerNagLine} anger={anger} />
         </g>
 
-        {/* ==================== BONUS CHURU TREAT ITEM ==================== */}
+        {/* ==================== 보너스 츄르 (누르면 분노 -20) ==================== */}
         {churuItem && isPlaying && (
           <g
             transform={`translate(${churuItem.x}, ${churuItem.y})`}
@@ -593,31 +598,32 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
               }
             }}
           >
-            {/* Glowing Pulse Ring */}
+            {/* 깜빡이는 빛 테두리 */}
             <circle cx="0" cy="0" r="32" fill="#FDF2F8" opacity="0.65" stroke="#EC4899" strokeWidth="2" strokeDasharray="4 4" className="animate-sparkle" />
-            {/* Churu Packet */}
+            {/* 츄르 봉지 */}
             <g transform="rotate(-18)">
               <rect x="-24" y="-8" width="40" height="16" rx="4" fill="#F43F5E" stroke="#9F1239" strokeWidth="2" />
               <rect x="-18" y="-5" width="22" height="10" rx="2" fill="#FFF1F2" />
               <text x="-7" y="2.5" textAnchor="middle" fontSize="8" className="font-bold" fill="#BE123C">
                 츄르
               </text>
-              {/* Creamy Treat Tip */}
+              {/* 봉지 끝으로 나온 츄르 */}
               <path d="M16 -4 Q26 -3 25 2 Q22 5 16 4 Z" fill="#FDE68A" stroke="#D97706" strokeWidth="1.5" />
             </g>
-            {/* Label */}
+            {/* 글자 */}
             <g transform="translate(0, -34)">
               <rect x="-52" y="-12" width="104" height="22" rx="6" fill="#FDF2F8" stroke="#EC4899" strokeWidth="1.8" />
               <text x="0" y="3" textAnchor="middle" fontSize="11.5" className="font-bold" fill="#9D174D">
                 츄르 · 분노 -20%
               </text>
             </g>
-            {/* Large Touch Hitbox */}
+            {/* 손가락으로 누르기 쉽게 넓힌 투명 터치 영역 */}
             <rect x="-48" y="-44" width="96" height="84" fill="transparent" />
           </g>
         )}
 
-        {/* ==================== CAT CHARACTER ==================== */}
+        {/* 고양이 : catPos 로 옮기고, 위치가 바뀌면 0.22초 동안 부드럽게 미끄러진다 (CSS transition) */}
+        {/* ==================== 고양이 ==================== */}
         <g
           style={{
             transform: `translate(${catPos.x}px, ${catPos.y}px)`,
@@ -627,7 +633,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
           <CatCharacter pose={catPose} />
         </g>
 
-        {/* ==================== FLOATING SCORE / SFX POPUPS ==================== */}
+        {/* ==================== 떠오르는 점수·효과음 말풍선 ==================== */}
         {popups.map((popup) => (
           <g key={popup.id} transform={`translate(${popup.x}, ${popup.y})`} pointerEvents="none">
             <g className="animate-float-up">
@@ -686,7 +692,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
         ))}
       </svg>
 
-      {/* Big Center Combo Display */}
+      {/* 화면 가운데 큰 콤보 표시 */}
       {comboBanner && comboBanner.combo >= 2 && (
         <div
           key={`combo-${comboBanner.key}`}
@@ -704,7 +710,7 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
         </div>
       )}
 
-      {/* Stage Up Banner (top-center subtle callout when advancing stage) */}
+      {/* 단계가 오를 때 위쪽 가운데에 잠깐 뜨는 알림 */}
       {stageBanner && (!comboBanner || comboBanner.combo < 2) && (
         <div
           key={`stage-${stageBanner.key}`}
@@ -725,16 +731,17 @@ export const GameSceneSvg: React.FC<GameSceneSvgProps> = ({
   );
 };
 
-/* -------------------- Sub-component: Butler SVG -------------------- */
+/* -------------------- 작은 컴포넌트 : 집사 그림 -------------------- */
 
 const ButlerCharacter: React.FC<{ state: ButlerState; nagLine: string; anger: number }> = ({
   state,
   nagLine,
   anger,
 }) => {
+  // 쳐다보기·녹음·폭발 상태에서는 얼굴을 왼쪽(고양이 쪽)으로 돌린다
   const isLookingLeft = state === 'LOOKING' || state === 'MELTED' || state === 'EXPLODED';
   const isWarning = state === 'WARNING';
-  const [nagLine1, nagLine2] = splitBubbleLines(nagLine || '아이고... 귀여워서 봐준다');
+  const [nagLine1, nagLine2] = splitBubbleLines(nagLine || '아이고... 귀여워서 봐준다');  // 잔소리 대사를 두 줄로 나눠 말풍선에 넣는다
 
   return (
     <g transform="translate(795, 305)">
@@ -919,10 +926,11 @@ const ButlerCharacter: React.FC<{ state: ButlerState; nagLine: string; anger: nu
   );
 };
 
-/* -------------------- Sub-component: Cat SVG -------------------- */
+/* -------------------- 작은 컴포넌트 : 고양이 그림 -------------------- */
 
 const CatCharacter: React.FC<{ pose: CatPose }> = ({ pose }) => {
   const isCute = pose === 'CUTE_CAUGHT';
+  // 자세에 따라 꼬리·눈·발 모양을 바꾼다. 장난 중에는 앞발 휘두르기, 평소에는 숨쉬기 애니메이션
   const isChuru = pose === 'CHURU_EATING';
   const isAction =
     pose === 'CUP_ACTION' ||
