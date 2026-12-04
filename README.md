@@ -23,7 +23,7 @@
 
 두 앱의 코드는 이 저장소의 [apps/](apps/) 에 있고, Render 는 Root Directory(`apps/앱폴더`)로 이 저장소에서 바로 배포한다. (학생은 교안대로 앱마다 자기 저장소를 따로 만든다.)
 
-> 예전 판(여행 일정 앱 '여정노트' — 실행에 API 키 필요, GitHub Actions 배포)의 원고는 `tools/old_chapters/v1_여행앱판/` 에 남겨 두었습니다.
+> 예전 판(여행 일정 앱 '여정노트' — 실행에 API 키 필요, GitHub Actions 배포)의 원고는 저장소에서 지웠습니다. 필요하면 커밋 [6c7cb35](https://github.com/sinaboro/google-ai-studio-app/tree/6c7cb35/tools/old_chapters/v1_여행앱판) 에서 볼 수 있습니다.
 
 ## 다시 만들기
 
